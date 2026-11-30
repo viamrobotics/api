@@ -47,6 +47,14 @@ message DeviceAgentConfigResponse {
   google.protobuf.Struct network_configuration = 6;
   google.protobuf.Struct additional_networks = 7;
   google.protobuf.Struct system_configuration = 8;
+
+  // revision identifies this agent-config snapshot. It mirrors the machine-config revision and
+  // changes whenever the underlying robot_part is edited.
+  string revision = 9;
+  // forced_revision is the revision number that was force-saved, i.e. must be applied without
+  // consulting the maintenance window. It is only honored when it equals `revision`; a stale value
+  // (pointing at an earlier revision) is naturally ignored once a non-forced save rolls out.
+  string forced_revision = 10;
 }
 
 // DEPRECATED as of January 2025

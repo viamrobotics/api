@@ -1004,6 +1004,11 @@ message UpdateRobotPartRequest {
   // robot_config_json is the raw JSON string of the robot config, preserving user-defined key order.
   // When set, this takes precedence over robot_config for storage purposes.
   optional string robot_config_json = 5;
+  // force_save, when true, marks this save as a maintenance-window bypass. The server records the
+  // resulting revision as the part's forced_revision; viam-server (RDK) applies that revision
+  // without consulting the maintenance sensor. A later non-forced save clears the flag so the
+  // forced_revision stops matching the current revision.
+  bool force_save = 6;
 }
 
 message UpdateRobotPartResponse {
