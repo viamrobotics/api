@@ -247,6 +247,10 @@ type AppServiceClient interface {
 	GetAssistantConversation(ctx context.Context, in *GetAssistantConversationRequest, opts ...grpc.CallOption) (*GetAssistantConversationResponse, error)
 	// The models an App assistant conversation can use, in display order.
 	ListAssistantModels(ctx context.Context, in *ListAssistantModelsRequest, opts ...grpc.CallOption) (*ListAssistantModelsResponse, error)
+	// Grades one of the caller's App assistant conversations. A conversation can be graded more than once.
+	SubmitAssistantFeedback(ctx context.Context, in *SubmitAssistantFeedbackRequest, opts ...grpc.CallOption) (*SubmitAssistantFeedbackResponse, error)
+	// The month's AI cost for the organization that pays for a context, before any turn runs.
+	GetAssistantUsage(ctx context.Context, in *GetAssistantUsageRequest, opts ...grpc.CallOption) (*GetAssistantUsageResponse, error)
 }
 
 type appServiceClient struct {
@@ -1489,6 +1493,24 @@ func (c *appServiceClient) ListAssistantModels(ctx context.Context, in *ListAssi
 	return out, nil
 }
 
+func (c *appServiceClient) SubmitAssistantFeedback(ctx context.Context, in *SubmitAssistantFeedbackRequest, opts ...grpc.CallOption) (*SubmitAssistantFeedbackResponse, error) {
+	out := new(SubmitAssistantFeedbackResponse)
+	err := c.cc.Invoke(ctx, "/viam.app.v1.AppService/SubmitAssistantFeedback", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *appServiceClient) GetAssistantUsage(ctx context.Context, in *GetAssistantUsageRequest, opts ...grpc.CallOption) (*GetAssistantUsageResponse, error) {
+	out := new(GetAssistantUsageResponse)
+	err := c.cc.Invoke(ctx, "/viam.app.v1.AppService/GetAssistantUsage", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AppServiceServer is the server API for AppService service.
 // All implementations must embed UnimplementedAppServiceServer
 // for forward compatibility
@@ -1718,6 +1740,10 @@ type AppServiceServer interface {
 	GetAssistantConversation(context.Context, *GetAssistantConversationRequest) (*GetAssistantConversationResponse, error)
 	// The models an App assistant conversation can use, in display order.
 	ListAssistantModels(context.Context, *ListAssistantModelsRequest) (*ListAssistantModelsResponse, error)
+	// Grades one of the caller's App assistant conversations. A conversation can be graded more than once.
+	SubmitAssistantFeedback(context.Context, *SubmitAssistantFeedbackRequest) (*SubmitAssistantFeedbackResponse, error)
+	// The month's AI cost for the organization that pays for a context, before any turn runs.
+	GetAssistantUsage(context.Context, *GetAssistantUsageRequest) (*GetAssistantUsageResponse, error)
 	mustEmbedUnimplementedAppServiceServer()
 }
 
@@ -2111,6 +2137,12 @@ func (UnimplementedAppServiceServer) GetAssistantConversation(context.Context, *
 }
 func (UnimplementedAppServiceServer) ListAssistantModels(context.Context, *ListAssistantModelsRequest) (*ListAssistantModelsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListAssistantModels not implemented")
+}
+func (UnimplementedAppServiceServer) SubmitAssistantFeedback(context.Context, *SubmitAssistantFeedbackRequest) (*SubmitAssistantFeedbackResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SubmitAssistantFeedback not implemented")
+}
+func (UnimplementedAppServiceServer) GetAssistantUsage(context.Context, *GetAssistantUsageRequest) (*GetAssistantUsageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetAssistantUsage not implemented")
 }
 func (UnimplementedAppServiceServer) mustEmbedUnimplementedAppServiceServer() {}
 
@@ -4461,6 +4493,42 @@ func _AppService_ListAssistantModels_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AppService_SubmitAssistantFeedback_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitAssistantFeedbackRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AppServiceServer).SubmitAssistantFeedback(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/viam.app.v1.AppService/SubmitAssistantFeedback",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AppServiceServer).SubmitAssistantFeedback(ctx, req.(*SubmitAssistantFeedbackRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AppService_GetAssistantUsage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAssistantUsageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AppServiceServer).GetAssistantUsage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/viam.app.v1.AppService/GetAssistantUsage",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AppServiceServer).GetAssistantUsage(ctx, req.(*GetAssistantUsageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AppService_ServiceDesc is the grpc.ServiceDesc for AppService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -4971,6 +5039,14 @@ var AppService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListAssistantModels",
 			Handler:    _AppService_ListAssistantModels_Handler,
+		},
+		{
+			MethodName: "SubmitAssistantFeedback",
+			Handler:    _AppService_SubmitAssistantFeedback_Handler,
+		},
+		{
+			MethodName: "GetAssistantUsage",
+			Handler:    _AppService_GetAssistantUsage_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

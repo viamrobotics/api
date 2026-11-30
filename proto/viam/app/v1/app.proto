@@ -372,6 +372,12 @@ service AppService {
 
   // The models an App assistant conversation can use, in display order.
   rpc ListAssistantModels(ListAssistantModelsRequest) returns (ListAssistantModelsResponse);
+
+  // Grades one of the caller's App assistant conversations. A conversation can be graded more than once.
+  rpc SubmitAssistantFeedback(SubmitAssistantFeedbackRequest) returns (SubmitAssistantFeedbackResponse);
+
+  // The month's AI cost for the organization that pays for a context, before any turn runs.
+  rpc GetAssistantUsage(GetAssistantUsageRequest) returns (GetAssistantUsageResponse);
 }
 
 enum OnlineState {

@@ -39,6 +39,9 @@ message StreamAssistantTurnRequest {
   // A model id from ListAssistantModels. The conversation keeps it for later turns. Empty keeps the
   // conversation's model; a new conversation then uses the default.
   string model = 5;
+  // The client tools this caller runs, by name. The model is offered only these, and the server
+  // sends client_tool only for them. Empty offers none. Names the server does not know are ignored.
+  repeated string client_tools = 6;
 }
 
 // Result of a client tool the caller ran after a client_tool response.
@@ -56,12 +59,14 @@ message StreamAssistantTurnResponse {
     AssistantTextDelta text_delta = 2;
     // A backend tool running inside this turn, such as "Reading logs".
     AssistantToolStatus tool_status = 3;
-    // A tool only the client can run. The client that sent the context runs it.
+    // A tool from the request's client_tools. The caller runs it and sends client_tool_result.
     AssistantClientTool client_tool = 4;
     AssistantTurnComplete complete = 5;
     // The model that served the turn and the organization's AI cost this month. Sent after the
     // model ran, before complete or client_tool.
     AssistantTurnUsage usage = 6;
+    // A backend tool from an earlier tool_status finished.
+    AssistantToolResult tool_result = 7;
   }
 }
 
@@ -80,6 +85,23 @@ message AssistantTextDelta {
 message AssistantToolStatus {
   string tool_name = 1;
   string label = 2;
+  // Matches the tool_result that follows.
+  string tool_use_id = 3;
+}
+
+// A finished tool call: its input and what it returned.
+message AssistantToolResult {
+  string tool_use_id = 1;
+  string tool_name = 2;
+  // The marker text once the call finished, such as "Read the machine's logs" or "Couldn't read the
+  // machine's logs".
+  string label = 3;
+  // The input the model passed, as JSON.
+  string input_json = 4;
+  // What the tool returned, usually JSON. Cut to 64 KiB; truncated is then true.
+  string content = 5;
+  bool truncated = 6;
+  bool is_error = 7;
 }
 
 message AssistantClientTool {
@@ -123,6 +145,10 @@ message ListAssistantConversationsRequest {
   uint32 page_size = 2;
   // next_page_token from the previous page. Empty starts at the newest conversation.
   string page_token = 3;
+  // Optional filter: only conversations opened on this machine.
+  string robot_id = 4;
+  // Optional filter: only conversations opened on this fragment.
+  string fragment_id = 5;
 }
 
 message AssistantConversationListItem {
@@ -175,14 +201,17 @@ message AssistantTranscriptStep {
   oneof step {
     // Text the assistant wrote between tool calls.
     string narration = 1;
-    // A tool the assistant called. The label matches the stream's tool_status.
+    // A tool call that has no result yet: still running, or waiting on the client.
     AssistantToolStatus tool = 2;
+    // A tool call that finished, whether the server or the client ran it.
+    AssistantToolResult tool_result = 3;
   }
 }
 
 message GetAssistantConversationResponse {
   repeated AssistantTranscriptMessage messages = 1;
-  // Set when a turn is waiting on the client to run a tool. Empty otherwise.
+  // Set when the conversation is waiting on the client to run a tool. Only set while running is
+  // false: a client that reopens the conversation runs it and sends client_tool_result.
   AssistantClientTool open_client_tool = 2;
   // The context stored with the conversation. Empty fields were never set.
   AssistantConversationContext context = 3;
@@ -191,6 +220,8 @@ message GetAssistantConversationResponse {
   // A turn is running. Its steps so far are in messages. Poll until it is false; a new message
   // sent meanwhile fails with ASSISTANT_ERROR_REASON_TURN_RUNNING.
   bool running = 5;
+  // How the last finished turn ended. Unspecified while a turn runs or before the first one ends.
+  AssistantStopReason stop_reason = 6;
 }
 
 message ListAssistantModelsRequest {
@@ -209,6 +240,32 @@ message ListAssistantModelsResponse {
   repeated AssistantModel models = 1;
   // The id a conversation uses until the caller picks another.
   string default_model = 2;
+}
+
+message SubmitAssistantFeedbackRequest {
+  string conversation_id = 1;
+  AssistantFeedbackGrade grade = 2;
+  // What went right or wrong. Required.
+  string comment = 3;
+}
+
+enum AssistantFeedbackGrade {
+  ASSISTANT_FEEDBACK_GRADE_UNSPECIFIED = 0;
+  ASSISTANT_FEEDBACK_GRADE_POSITIVE = 1;
+  ASSISTANT_FEEDBACK_GRADE_NEGATIVE = 2;
+}
+
+message SubmitAssistantFeedbackResponse {}
+
+message GetAssistantUsageRequest {
+  // The context whose paying organization to report, as on StreamAssistantTurnRequest.
+  AssistantConversationContext context = 1;
+}
+
+message GetAssistantUsageResponse {
+  // Month-to-date USD of AI usage for the organization that pays for this context, after the
+  // tier's credit. Unset when the caller may not see that organization's billing.
+  optional double organization_month_cost_usd = 1;
 }
 
 // The gRPC status detail of a failed assistant RPC.
