@@ -142,10 +142,16 @@ message GetAssistantConversationRequest {
   string conversation_id = 1;
 }
 
+// Who wrote a transcript message.
+enum AssistantMessageRole {
+  ASSISTANT_MESSAGE_ROLE_UNSPECIFIED = 0;
+  ASSISTANT_MESSAGE_ROLE_USER = 1;
+  ASSISTANT_MESSAGE_ROLE_ASSISTANT = 2;
+}
+
 // One user message, or the assistant's whole reply to one.
 message AssistantTranscriptMessage {
-  // "user" or "assistant".
-  string role = 1;
+  AssistantMessageRole role = 1;
   // What the user typed, or the assistant's final answer. Empty while the reply is unfinished.
   string text = 2;
   // When the message was sent. For a reply, when its last step was stored.
