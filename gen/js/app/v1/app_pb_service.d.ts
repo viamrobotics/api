@@ -2,6 +2,7 @@
 // file: app/v1/app.proto
 
 import * as app_v1_app_pb from "../../app/v1/app_pb";
+import * as app_v1_assistant_pb from "../../app/v1/assistant_pb";
 import {grpc} from "@improbable-eng/grpc-web";
 
 type AppServiceGetUserIDByEmail = {
@@ -1120,6 +1121,51 @@ type AppServiceDeleteFirebaseConfig = {
   readonly responseType: typeof app_v1_app_pb.DeleteFirebaseConfigResponse;
 };
 
+type AppServiceStreamAssistantTurn = {
+  readonly methodName: string;
+  readonly service: typeof AppService;
+  readonly requestStream: false;
+  readonly responseStream: true;
+  readonly requestType: typeof app_v1_assistant_pb.StreamAssistantTurnRequest;
+  readonly responseType: typeof app_v1_assistant_pb.StreamAssistantTurnResponse;
+};
+
+type AppServiceStopAssistantTurn = {
+  readonly methodName: string;
+  readonly service: typeof AppService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof app_v1_assistant_pb.StopAssistantTurnRequest;
+  readonly responseType: typeof app_v1_assistant_pb.StopAssistantTurnResponse;
+};
+
+type AppServiceListAssistantConversations = {
+  readonly methodName: string;
+  readonly service: typeof AppService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof app_v1_assistant_pb.ListAssistantConversationsRequest;
+  readonly responseType: typeof app_v1_assistant_pb.ListAssistantConversationsResponse;
+};
+
+type AppServiceGetAssistantConversation = {
+  readonly methodName: string;
+  readonly service: typeof AppService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof app_v1_assistant_pb.GetAssistantConversationRequest;
+  readonly responseType: typeof app_v1_assistant_pb.GetAssistantConversationResponse;
+};
+
+type AppServiceListAssistantModels = {
+  readonly methodName: string;
+  readonly service: typeof AppService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof app_v1_assistant_pb.ListAssistantModelsRequest;
+  readonly responseType: typeof app_v1_assistant_pb.ListAssistantModelsResponse;
+};
+
 export class AppService {
   static readonly serviceName: string;
   static readonly GetUserIDByEmail: AppServiceGetUserIDByEmail;
@@ -1246,6 +1292,11 @@ export class AppService {
   static readonly SetFirebaseConfig: AppServiceSetFirebaseConfig;
   static readonly GetFirebaseConfig: AppServiceGetFirebaseConfig;
   static readonly DeleteFirebaseConfig: AppServiceDeleteFirebaseConfig;
+  static readonly StreamAssistantTurn: AppServiceStreamAssistantTurn;
+  static readonly StopAssistantTurn: AppServiceStopAssistantTurn;
+  static readonly ListAssistantConversations: AppServiceListAssistantConversations;
+  static readonly GetAssistantConversation: AppServiceGetAssistantConversation;
+  static readonly ListAssistantModels: AppServiceListAssistantModels;
 }
 
 export type ServiceError = { message: string, code: number; metadata: grpc.Metadata }
@@ -2379,6 +2430,43 @@ export class AppServiceClient {
   deleteFirebaseConfig(
     requestMessage: app_v1_app_pb.DeleteFirebaseConfigRequest,
     callback: (error: ServiceError|null, responseMessage: app_v1_app_pb.DeleteFirebaseConfigResponse|null) => void
+  ): UnaryResponse;
+  streamAssistantTurn(requestMessage: app_v1_assistant_pb.StreamAssistantTurnRequest, metadata?: grpc.Metadata): ResponseStream<app_v1_assistant_pb.StreamAssistantTurnResponse>;
+  stopAssistantTurn(
+    requestMessage: app_v1_assistant_pb.StopAssistantTurnRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: app_v1_assistant_pb.StopAssistantTurnResponse|null) => void
+  ): UnaryResponse;
+  stopAssistantTurn(
+    requestMessage: app_v1_assistant_pb.StopAssistantTurnRequest,
+    callback: (error: ServiceError|null, responseMessage: app_v1_assistant_pb.StopAssistantTurnResponse|null) => void
+  ): UnaryResponse;
+  listAssistantConversations(
+    requestMessage: app_v1_assistant_pb.ListAssistantConversationsRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: app_v1_assistant_pb.ListAssistantConversationsResponse|null) => void
+  ): UnaryResponse;
+  listAssistantConversations(
+    requestMessage: app_v1_assistant_pb.ListAssistantConversationsRequest,
+    callback: (error: ServiceError|null, responseMessage: app_v1_assistant_pb.ListAssistantConversationsResponse|null) => void
+  ): UnaryResponse;
+  getAssistantConversation(
+    requestMessage: app_v1_assistant_pb.GetAssistantConversationRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: app_v1_assistant_pb.GetAssistantConversationResponse|null) => void
+  ): UnaryResponse;
+  getAssistantConversation(
+    requestMessage: app_v1_assistant_pb.GetAssistantConversationRequest,
+    callback: (error: ServiceError|null, responseMessage: app_v1_assistant_pb.GetAssistantConversationResponse|null) => void
+  ): UnaryResponse;
+  listAssistantModels(
+    requestMessage: app_v1_assistant_pb.ListAssistantModelsRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: app_v1_assistant_pb.ListAssistantModelsResponse|null) => void
+  ): UnaryResponse;
+  listAssistantModels(
+    requestMessage: app_v1_assistant_pb.ListAssistantModelsRequest,
+    callback: (error: ServiceError|null, responseMessage: app_v1_assistant_pb.ListAssistantModelsResponse|null) => void
   ): UnaryResponse;
 }
 
