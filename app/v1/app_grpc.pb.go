@@ -237,6 +237,10 @@ type AppServiceClient interface {
 	// One turn of an App assistant conversation. Responses arrive as the model writes. The stream
 	// ends on complete or on client_tool.
 	StreamAssistantTurn(ctx context.Context, in *StreamAssistantTurnRequest, opts ...grpc.CallOption) (AppService_StreamAssistantTurnClient, error)
+	// Stops the turn running in one of the caller's App assistant conversations. A tool call already
+	// running finishes; nothing after it starts. The stopped turn ends with
+	// ASSISTANT_STOP_REASON_STOPPED. Stopping a conversation with no turn running does nothing.
+	StopAssistantTurn(ctx context.Context, in *StopAssistantTurnRequest, opts ...grpc.CallOption) (*StopAssistantTurnResponse, error)
 	// The caller's App assistant conversations.
 	ListAssistantConversations(ctx context.Context, in *ListAssistantConversationsRequest, opts ...grpc.CallOption) (*ListAssistantConversationsResponse, error)
 	// One of the caller's App assistant conversations.
@@ -1449,6 +1453,15 @@ func (x *appServiceStreamAssistantTurnClient) Recv() (*StreamAssistantTurnRespon
 	return m, nil
 }
 
+func (c *appServiceClient) StopAssistantTurn(ctx context.Context, in *StopAssistantTurnRequest, opts ...grpc.CallOption) (*StopAssistantTurnResponse, error) {
+	out := new(StopAssistantTurnResponse)
+	err := c.cc.Invoke(ctx, "/viam.app.v1.AppService/StopAssistantTurn", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *appServiceClient) ListAssistantConversations(ctx context.Context, in *ListAssistantConversationsRequest, opts ...grpc.CallOption) (*ListAssistantConversationsResponse, error) {
 	out := new(ListAssistantConversationsResponse)
 	err := c.cc.Invoke(ctx, "/viam.app.v1.AppService/ListAssistantConversations", in, out, opts...)
@@ -1695,6 +1708,10 @@ type AppServiceServer interface {
 	// One turn of an App assistant conversation. Responses arrive as the model writes. The stream
 	// ends on complete or on client_tool.
 	StreamAssistantTurn(*StreamAssistantTurnRequest, AppService_StreamAssistantTurnServer) error
+	// Stops the turn running in one of the caller's App assistant conversations. A tool call already
+	// running finishes; nothing after it starts. The stopped turn ends with
+	// ASSISTANT_STOP_REASON_STOPPED. Stopping a conversation with no turn running does nothing.
+	StopAssistantTurn(context.Context, *StopAssistantTurnRequest) (*StopAssistantTurnResponse, error)
 	// The caller's App assistant conversations.
 	ListAssistantConversations(context.Context, *ListAssistantConversationsRequest) (*ListAssistantConversationsResponse, error)
 	// One of the caller's App assistant conversations.
@@ -2082,6 +2099,9 @@ func (UnimplementedAppServiceServer) DeleteFirebaseConfig(context.Context, *Dele
 }
 func (UnimplementedAppServiceServer) StreamAssistantTurn(*StreamAssistantTurnRequest, AppService_StreamAssistantTurnServer) error {
 	return status.Errorf(codes.Unimplemented, "method StreamAssistantTurn not implemented")
+}
+func (UnimplementedAppServiceServer) StopAssistantTurn(context.Context, *StopAssistantTurnRequest) (*StopAssistantTurnResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method StopAssistantTurn not implemented")
 }
 func (UnimplementedAppServiceServer) ListAssistantConversations(context.Context, *ListAssistantConversationsRequest) (*ListAssistantConversationsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListAssistantConversations not implemented")
@@ -4369,6 +4389,24 @@ func (x *appServiceStreamAssistantTurnServer) Send(m *StreamAssistantTurnRespons
 	return x.ServerStream.SendMsg(m)
 }
 
+func _AppService_StopAssistantTurn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StopAssistantTurnRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AppServiceServer).StopAssistantTurn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/viam.app.v1.AppService/StopAssistantTurn",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AppServiceServer).StopAssistantTurn(ctx, req.(*StopAssistantTurnRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AppService_ListAssistantConversations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListAssistantConversationsRequest)
 	if err := dec(in); err != nil {
@@ -4917,6 +4955,10 @@ var AppService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteFirebaseConfig",
 			Handler:    _AppService_DeleteFirebaseConfig_Handler,
+		},
+		{
+			MethodName: "StopAssistantTurn",
+			Handler:    _AppService_StopAssistantTurn_Handler,
 		},
 		{
 			MethodName: "ListAssistantConversations",

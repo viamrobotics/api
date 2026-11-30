@@ -21200,7 +21200,7 @@ var file_app_v1_app_proto_rawDesc = []byte{
 	0x42, 0x4c, 0x45, 0x44, 0x5f, 0x47, 0x52, 0x41, 0x4e, 0x54, 0x5f, 0x52, 0x45, 0x46, 0x52, 0x45,
 	0x53, 0x48, 0x5f, 0x54, 0x4f, 0x4b, 0x45, 0x4e, 0x10, 0x04, 0x12, 0x1d, 0x0a, 0x19, 0x45, 0x4e,
 	0x41, 0x42, 0x4c, 0x45, 0x44, 0x5f, 0x47, 0x52, 0x41, 0x4e, 0x54, 0x5f, 0x44, 0x45, 0x56, 0x49,
-	0x43, 0x45, 0x5f, 0x43, 0x4f, 0x44, 0x45, 0x10, 0x05, 0x32, 0xce, 0x66, 0x0a, 0x0a, 0x41, 0x70,
+	0x43, 0x45, 0x5f, 0x43, 0x4f, 0x44, 0x45, 0x10, 0x05, 0x32, 0xb2, 0x67, 0x0a, 0x0a, 0x41, 0x70,
 	0x70, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x12, 0x5f, 0x0a, 0x10, 0x47, 0x65, 0x74, 0x55,
 	0x73, 0x65, 0x72, 0x49, 0x44, 0x42, 0x79, 0x45, 0x6d, 0x61, 0x69, 0x6c, 0x12, 0x24, 0x2e, 0x76,
 	0x69, 0x61, 0x6d, 0x2e, 0x61, 0x70, 0x70, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x55, 0x73,
@@ -21999,31 +21999,37 @@ var file_app_v1_app_proto_rawDesc = []byte{
 	0x74, 0x54, 0x75, 0x72, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x76,
 	0x69, 0x61, 0x6d, 0x2e, 0x61, 0x70, 0x70, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x72, 0x65, 0x61,
 	0x6d, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74, 0x54, 0x75, 0x72, 0x6e, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x30, 0x01, 0x12, 0x7d, 0x0a, 0x1a, 0x4c, 0x69, 0x73, 0x74,
-	0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74, 0x43, 0x6f, 0x6e, 0x76, 0x65, 0x72, 0x73,
-	0x61, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x12, 0x2e, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x61, 0x70,
-	0x70, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61,
-	0x6e, 0x74, 0x43, 0x6f, 0x6e, 0x76, 0x65, 0x72, 0x73, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x52,
-	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2f, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x61, 0x70,
-	0x70, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61,
-	0x6e, 0x74, 0x43, 0x6f, 0x6e, 0x76, 0x65, 0x72, 0x73, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x52,
-	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x77, 0x0a, 0x18, 0x47, 0x65, 0x74, 0x41, 0x73,
-	0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74, 0x43, 0x6f, 0x6e, 0x76, 0x65, 0x72, 0x73, 0x61, 0x74,
-	0x69, 0x6f, 0x6e, 0x12, 0x2c, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x61, 0x70, 0x70, 0x2e, 0x76,
-	0x31, 0x2e, 0x47, 0x65, 0x74, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74, 0x43, 0x6f,
-	0x6e, 0x76, 0x65, 0x72, 0x73, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x2d, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x61, 0x70, 0x70, 0x2e, 0x76, 0x31, 0x2e,
-	0x47, 0x65, 0x74, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74, 0x43, 0x6f, 0x6e, 0x76,
-	0x65, 0x72, 0x73, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
-	0x12, 0x68, 0x0a, 0x13, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61, 0x6e,
-	0x74, 0x4d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x12, 0x27, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x61,
-	0x70, 0x70, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74,
-	0x61, 0x6e, 0x74, 0x4d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x1a, 0x28, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x61, 0x70, 0x70, 0x2e, 0x76, 0x31, 0x2e, 0x4c,
-	0x69, 0x73, 0x74, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74, 0x4d, 0x6f, 0x64, 0x65,
-	0x6c, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0x18, 0x5a, 0x16, 0x67, 0x6f,
-	0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x63, 0x6f, 0x6d, 0x2f, 0x61, 0x70, 0x69, 0x2f, 0x61, 0x70,
-	0x70, 0x2f, 0x76, 0x31, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x30, 0x01, 0x12, 0x62, 0x0a, 0x11, 0x53, 0x74, 0x6f, 0x70,
+	0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74, 0x54, 0x75, 0x72, 0x6e, 0x12, 0x25, 0x2e,
+	0x76, 0x69, 0x61, 0x6d, 0x2e, 0x61, 0x70, 0x70, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x6f, 0x70,
+	0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74, 0x54, 0x75, 0x72, 0x6e, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x26, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x61, 0x70, 0x70, 0x2e,
+	0x76, 0x31, 0x2e, 0x53, 0x74, 0x6f, 0x70, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74,
+	0x54, 0x75, 0x72, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x7d, 0x0a, 0x1a,
+	0x4c, 0x69, 0x73, 0x74, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74, 0x43, 0x6f, 0x6e,
+	0x76, 0x65, 0x72, 0x73, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x12, 0x2e, 0x2e, 0x76, 0x69, 0x61,
+	0x6d, 0x2e, 0x61, 0x70, 0x70, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x73, 0x73,
+	0x69, 0x73, 0x74, 0x61, 0x6e, 0x74, 0x43, 0x6f, 0x6e, 0x76, 0x65, 0x72, 0x73, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2f, 0x2e, 0x76, 0x69, 0x61,
+	0x6d, 0x2e, 0x61, 0x70, 0x70, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x73, 0x73,
+	0x69, 0x73, 0x74, 0x61, 0x6e, 0x74, 0x43, 0x6f, 0x6e, 0x76, 0x65, 0x72, 0x73, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x77, 0x0a, 0x18, 0x47,
+	0x65, 0x74, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74, 0x43, 0x6f, 0x6e, 0x76, 0x65,
+	0x72, 0x73, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x2c, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x61,
+	0x70, 0x70, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61,
+	0x6e, 0x74, 0x43, 0x6f, 0x6e, 0x76, 0x65, 0x72, 0x73, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65,
+	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2d, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x61, 0x70, 0x70,
+	0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74,
+	0x43, 0x6f, 0x6e, 0x76, 0x65, 0x72, 0x73, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x68, 0x0a, 0x13, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x73, 0x73, 0x69,
+	0x73, 0x74, 0x61, 0x6e, 0x74, 0x4d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x12, 0x27, 0x2e, 0x76, 0x69,
+	0x61, 0x6d, 0x2e, 0x61, 0x70, 0x70, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x73,
+	0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74, 0x4d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x61, 0x70, 0x70, 0x2e,
+	0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x73, 0x73, 0x69, 0x73, 0x74, 0x61, 0x6e, 0x74,
+	0x4d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0x18,
+	0x5a, 0x16, 0x67, 0x6f, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x63, 0x6f, 0x6d, 0x2f, 0x61, 0x70,
+	0x69, 0x2f, 0x61, 0x70, 0x70, 0x2f, 0x76, 0x31, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -22381,13 +22387,15 @@ var file_app_v1_app_proto_goTypes = []any{
 	(v11.ModelFramework)(0),                                // 337: viam.app.mltraining.v1.ModelFramework
 	(v12.PackageType)(0),                                   // 338: viam.app.packages.v1.PackageType
 	(*StreamAssistantTurnRequest)(nil),                     // 339: viam.app.v1.StreamAssistantTurnRequest
-	(*ListAssistantConversationsRequest)(nil),              // 340: viam.app.v1.ListAssistantConversationsRequest
-	(*GetAssistantConversationRequest)(nil),                // 341: viam.app.v1.GetAssistantConversationRequest
-	(*ListAssistantModelsRequest)(nil),                     // 342: viam.app.v1.ListAssistantModelsRequest
-	(*StreamAssistantTurnResponse)(nil),                    // 343: viam.app.v1.StreamAssistantTurnResponse
-	(*ListAssistantConversationsResponse)(nil),             // 344: viam.app.v1.ListAssistantConversationsResponse
-	(*GetAssistantConversationResponse)(nil),               // 345: viam.app.v1.GetAssistantConversationResponse
-	(*ListAssistantModelsResponse)(nil),                    // 346: viam.app.v1.ListAssistantModelsResponse
+	(*StopAssistantTurnRequest)(nil),                       // 340: viam.app.v1.StopAssistantTurnRequest
+	(*ListAssistantConversationsRequest)(nil),              // 341: viam.app.v1.ListAssistantConversationsRequest
+	(*GetAssistantConversationRequest)(nil),                // 342: viam.app.v1.GetAssistantConversationRequest
+	(*ListAssistantModelsRequest)(nil),                     // 343: viam.app.v1.ListAssistantModelsRequest
+	(*StreamAssistantTurnResponse)(nil),                    // 344: viam.app.v1.StreamAssistantTurnResponse
+	(*StopAssistantTurnResponse)(nil),                      // 345: viam.app.v1.StopAssistantTurnResponse
+	(*ListAssistantConversationsResponse)(nil),             // 346: viam.app.v1.ListAssistantConversationsResponse
+	(*GetAssistantConversationResponse)(nil),               // 347: viam.app.v1.GetAssistantConversationResponse
+	(*ListAssistantModelsResponse)(nil),                    // 348: viam.app.v1.ListAssistantModelsResponse
 }
 var file_app_v1_app_proto_depIdxs = []int32{
 	332, // 0: viam.app.v1.Robot.last_access:type_name -> google.protobuf.Timestamp
@@ -22752,139 +22760,141 @@ var file_app_v1_app_proto_depIdxs = []int32{
 	325, // 359: viam.app.v1.AppService.GetFirebaseConfig:input_type -> viam.app.v1.GetFirebaseConfigRequest
 	327, // 360: viam.app.v1.AppService.DeleteFirebaseConfig:input_type -> viam.app.v1.DeleteFirebaseConfigRequest
 	339, // 361: viam.app.v1.AppService.StreamAssistantTurn:input_type -> viam.app.v1.StreamAssistantTurnRequest
-	340, // 362: viam.app.v1.AppService.ListAssistantConversations:input_type -> viam.app.v1.ListAssistantConversationsRequest
-	341, // 363: viam.app.v1.AppService.GetAssistantConversation:input_type -> viam.app.v1.GetAssistantConversationRequest
-	342, // 364: viam.app.v1.AppService.ListAssistantModels:input_type -> viam.app.v1.ListAssistantModelsRequest
-	269, // 365: viam.app.v1.AppService.GetUserIDByEmail:output_type -> viam.app.v1.GetUserIDByEmailResponse
-	27,  // 366: viam.app.v1.AppService.CreateOrganization:output_type -> viam.app.v1.CreateOrganizationResponse
-	24,  // 367: viam.app.v1.AppService.ListOrganizations:output_type -> viam.app.v1.ListOrganizationsResponse
-	87,  // 368: viam.app.v1.AppService.GetOrganizationsWithAccessToLocation:output_type -> viam.app.v1.GetOrganizationsWithAccessToLocationResponse
-	272, // 369: viam.app.v1.AppService.ListOrganizationsByUser:output_type -> viam.app.v1.ListOrganizationsByUserResponse
-	274, // 370: viam.app.v1.AppService.SearchOrganizations:output_type -> viam.app.v1.SearchOrganizationsResponse
-	29,  // 371: viam.app.v1.AppService.GetOrganization:output_type -> viam.app.v1.GetOrganizationResponse
-	31,  // 372: viam.app.v1.AppService.GetOrganizationNamespaceAvailability:output_type -> viam.app.v1.GetOrganizationNamespaceAvailabilityResponse
-	34,  // 373: viam.app.v1.AppService.UpdateOrganization:output_type -> viam.app.v1.UpdateOrganizationResponse
-	36,  // 374: viam.app.v1.AppService.UpdateOrganizationNamespace:output_type -> viam.app.v1.UpdateOrganizationNamespaceResponse
-	38,  // 375: viam.app.v1.AppService.DeleteOrganization:output_type -> viam.app.v1.DeleteOrganizationResponse
-	40,  // 376: viam.app.v1.AppService.GetOrganizationMetadata:output_type -> viam.app.v1.GetOrganizationMetadataResponse
-	42,  // 377: viam.app.v1.AppService.UpdateOrganizationMetadata:output_type -> viam.app.v1.UpdateOrganizationMetadataResponse
-	44,  // 378: viam.app.v1.AppService.ListOrganizationMembers:output_type -> viam.app.v1.ListOrganizationMembersResponse
-	46,  // 379: viam.app.v1.AppService.CreateOrganizationInvite:output_type -> viam.app.v1.CreateOrganizationInviteResponse
-	48,  // 380: viam.app.v1.AppService.UpdateOrganizationInviteAuthorizations:output_type -> viam.app.v1.UpdateOrganizationInviteAuthorizationsResponse
-	54,  // 381: viam.app.v1.AppService.DeleteOrganizationMember:output_type -> viam.app.v1.DeleteOrganizationMemberResponse
-	50,  // 382: viam.app.v1.AppService.DeleteOrganizationInvite:output_type -> viam.app.v1.DeleteOrganizationInviteResponse
-	52,  // 383: viam.app.v1.AppService.ResendOrganizationInvite:output_type -> viam.app.v1.ResendOrganizationInviteResponse
-	57,  // 384: viam.app.v1.AppService.EnableBillingService:output_type -> viam.app.v1.EnableBillingServiceResponse
-	63,  // 385: viam.app.v1.AppService.DisableBillingService:output_type -> viam.app.v1.DisableBillingServiceResponse
-	59,  // 386: viam.app.v1.AppService.UpdateBillingService:output_type -> viam.app.v1.UpdateBillingServiceResponse
-	61,  // 387: viam.app.v1.AppService.GetBillingServiceConfig:output_type -> viam.app.v1.GetBillingServiceConfigResponse
-	65,  // 388: viam.app.v1.AppService.OrganizationSetSupportEmail:output_type -> viam.app.v1.OrganizationSetSupportEmailResponse
-	67,  // 389: viam.app.v1.AppService.OrganizationGetSupportEmail:output_type -> viam.app.v1.OrganizationGetSupportEmailResponse
-	292, // 390: viam.app.v1.AppService.OrganizationSetLogo:output_type -> viam.app.v1.OrganizationSetLogoResponse
-	294, // 391: viam.app.v1.AppService.OrganizationGetLogo:output_type -> viam.app.v1.OrganizationGetLogoResponse
-	296, // 392: viam.app.v1.AppService.EnableAuthService:output_type -> viam.app.v1.EnableAuthServiceResponse
-	298, // 393: viam.app.v1.AppService.DisableAuthService:output_type -> viam.app.v1.DisableAuthServiceResponse
-	300, // 394: viam.app.v1.AppService.CreateOAuthApp:output_type -> viam.app.v1.CreateOAuthAppResponse
-	302, // 395: viam.app.v1.AppService.ReadOAuthApp:output_type -> viam.app.v1.ReadOAuthAppResponse
-	304, // 396: viam.app.v1.AppService.UpdateOAuthApp:output_type -> viam.app.v1.UpdateOAuthAppResponse
-	306, // 397: viam.app.v1.AppService.DeleteOAuthApp:output_type -> viam.app.v1.DeleteOAuthAppResponse
-	308, // 398: viam.app.v1.AppService.ListOAuthApps:output_type -> viam.app.v1.ListOAuthAppsResponse
-	310, // 399: viam.app.v1.AppService.CreateOAuthAppUser:output_type -> viam.app.v1.CreateOAuthAppUserResponse
-	75,  // 400: viam.app.v1.AppService.CreateLocation:output_type -> viam.app.v1.CreateLocationResponse
-	77,  // 401: viam.app.v1.AppService.GetLocation:output_type -> viam.app.v1.GetLocationResponse
-	79,  // 402: viam.app.v1.AppService.UpdateLocation:output_type -> viam.app.v1.UpdateLocationResponse
-	81,  // 403: viam.app.v1.AppService.DeleteLocation:output_type -> viam.app.v1.DeleteLocationResponse
-	83,  // 404: viam.app.v1.AppService.GetLocationMetadata:output_type -> viam.app.v1.GetLocationMetadataResponse
-	85,  // 405: viam.app.v1.AppService.UpdateLocationMetadata:output_type -> viam.app.v1.UpdateLocationMetadataResponse
-	93,  // 406: viam.app.v1.AppService.ListLocations:output_type -> viam.app.v1.ListLocationsResponse
-	90,  // 407: viam.app.v1.AppService.ShareLocation:output_type -> viam.app.v1.ShareLocationResponse
-	92,  // 408: viam.app.v1.AppService.UnshareLocation:output_type -> viam.app.v1.UnshareLocationResponse
-	99,  // 409: viam.app.v1.AppService.LocationAuth:output_type -> viam.app.v1.LocationAuthResponse
-	95,  // 410: viam.app.v1.AppService.CreateLocationSecret:output_type -> viam.app.v1.CreateLocationSecretResponse
-	97,  // 411: viam.app.v1.AppService.DeleteLocationSecret:output_type -> viam.app.v1.DeleteLocationSecretResponse
-	104, // 412: viam.app.v1.AppService.GetRobot:output_type -> viam.app.v1.GetRobotResponse
-	193, // 413: viam.app.v1.AppService.GetRobotMetadata:output_type -> viam.app.v1.GetRobotMetadataResponse
-	195, // 414: viam.app.v1.AppService.UpdateRobotMetadata:output_type -> viam.app.v1.UpdateRobotMetadataResponse
-	103, // 415: viam.app.v1.AppService.GetRoverRentalRobots:output_type -> viam.app.v1.GetRoverRentalRobotsResponse
-	106, // 416: viam.app.v1.AppService.GetRobotParts:output_type -> viam.app.v1.GetRobotPartsResponse
-	108, // 417: viam.app.v1.AppService.GetRobotPart:output_type -> viam.app.v1.GetRobotPartResponse
-	110, // 418: viam.app.v1.AppService.GetRobotPartByNameAndLocation:output_type -> viam.app.v1.GetRobotPartByNameAndLocationResponse
-	112, // 419: viam.app.v1.AppService.GetRobotPartLogs:output_type -> viam.app.v1.GetRobotPartLogsResponse
-	114, // 420: viam.app.v1.AppService.TailRobotPartLogs:output_type -> viam.app.v1.TailRobotPartLogsResponse
-	116, // 421: viam.app.v1.AppService.GetRobotPartHistory:output_type -> viam.app.v1.GetRobotPartHistoryResponse
-	118, // 422: viam.app.v1.AppService.UpdateRobotPart:output_type -> viam.app.v1.UpdateRobotPartResponse
-	122, // 423: viam.app.v1.AppService.SetConfigProperty:output_type -> viam.app.v1.SetConfigPropertyResponse
-	124, // 424: viam.app.v1.AppService.NewRobotPart:output_type -> viam.app.v1.NewRobotPartResponse
-	133, // 425: viam.app.v1.AppService.DeleteRobotPart:output_type -> viam.app.v1.DeleteRobotPartResponse
-	127, // 426: viam.app.v1.AppService.GetRobotPartMetadata:output_type -> viam.app.v1.GetRobotPartMetadataResponse
-	129, // 427: viam.app.v1.AppService.UpdateRobotPartMetadata:output_type -> viam.app.v1.UpdateRobotPartMetadataResponse
-	132, // 428: viam.app.v1.AppService.GetRobotAPIKeys:output_type -> viam.app.v1.GetRobotAPIKeysResponse
-	197, // 429: viam.app.v1.AppService.MarkPartAsMain:output_type -> viam.app.v1.MarkPartAsMainResponse
-	199, // 430: viam.app.v1.AppService.MarkPartForRestart:output_type -> viam.app.v1.MarkPartForRestartResponse
-	201, // 431: viam.app.v1.AppService.CreateRobotPartSecret:output_type -> viam.app.v1.CreateRobotPartSecretResponse
-	203, // 432: viam.app.v1.AppService.DeleteRobotPartSecret:output_type -> viam.app.v1.DeleteRobotPartSecretResponse
-	176, // 433: viam.app.v1.AppService.ListRobots:output_type -> viam.app.v1.ListRobotsResponse
-	177, // 434: viam.app.v1.AppService.ListRobotsForLocations:output_type -> viam.app.v1.ListRobotsForLocationsResponse
-	178, // 435: viam.app.v1.AppService.ListRobotsForOrg:output_type -> viam.app.v1.ListRobotsForOrgResponse
-	180, // 436: viam.app.v1.AppService.NewRobot:output_type -> viam.app.v1.NewRobotResponse
-	182, // 437: viam.app.v1.AppService.UpdateRobot:output_type -> viam.app.v1.UpdateRobotResponse
-	184, // 438: viam.app.v1.AppService.DeleteRobot:output_type -> viam.app.v1.DeleteRobotResponse
-	187, // 439: viam.app.v1.AppService.AddFavoriteMachine:output_type -> viam.app.v1.AddFavoriteMachineResponse
-	189, // 440: viam.app.v1.AppService.RemoveFavoriteMachine:output_type -> viam.app.v1.RemoveFavoriteMachineResponse
-	191, // 441: viam.app.v1.AppService.ListFavoriteMachines:output_type -> viam.app.v1.ListFavoriteMachinesResponse
-	143, // 442: viam.app.v1.AppService.ListFragments:output_type -> viam.app.v1.ListFragmentsResponse
-	145, // 443: viam.app.v1.AppService.GetFragment:output_type -> viam.app.v1.GetFragmentResponse
-	147, // 444: viam.app.v1.AppService.CreateFragment:output_type -> viam.app.v1.CreateFragmentResponse
-	149, // 445: viam.app.v1.AppService.UpdateFragment:output_type -> viam.app.v1.UpdateFragmentResponse
-	151, // 446: viam.app.v1.AppService.DeleteFragment:output_type -> viam.app.v1.DeleteFragmentResponse
-	165, // 447: viam.app.v1.AppService.ListNestedFragments:output_type -> viam.app.v1.ListNestedFragmentsResponse
-	167, // 448: viam.app.v1.AppService.ListMachineFragments:output_type -> viam.app.v1.ListMachineFragmentsResponse
-	169, // 449: viam.app.v1.AppService.ListMachineSummaries:output_type -> viam.app.v1.ListMachineSummariesResponse
-	153, // 450: viam.app.v1.AppService.GetFragmentHistory:output_type -> viam.app.v1.GetFragmentHistoryResponse
-	155, // 451: viam.app.v1.AppService.GetFragmentUsage:output_type -> viam.app.v1.GetFragmentUsageResponse
-	157, // 452: viam.app.v1.AppService.SetFragmentTag:output_type -> viam.app.v1.SetFragmentTagResponse
-	159, // 453: viam.app.v1.AppService.DeleteFragmentTag:output_type -> viam.app.v1.DeleteFragmentTagResponse
-	206, // 454: viam.app.v1.AppService.AddRole:output_type -> viam.app.v1.AddRoleResponse
-	208, // 455: viam.app.v1.AppService.RemoveRole:output_type -> viam.app.v1.RemoveRoleResponse
-	210, // 456: viam.app.v1.AppService.ChangeRole:output_type -> viam.app.v1.ChangeRoleResponse
-	212, // 457: viam.app.v1.AppService.ListAuthorizations:output_type -> viam.app.v1.ListAuthorizationsResponse
-	215, // 458: viam.app.v1.AppService.CheckPermissions:output_type -> viam.app.v1.CheckPermissionsResponse
-	227, // 459: viam.app.v1.AppService.GetRegistryItem:output_type -> viam.app.v1.GetRegistryItemResponse
-	229, // 460: viam.app.v1.AppService.CreateRegistryItem:output_type -> viam.app.v1.CreateRegistryItemResponse
-	231, // 461: viam.app.v1.AppService.UpdateRegistryItem:output_type -> viam.app.v1.UpdateRegistryItemResponse
-	233, // 462: viam.app.v1.AppService.ListRegistryItems:output_type -> viam.app.v1.ListRegistryItemsResponse
-	235, // 463: viam.app.v1.AppService.DeleteRegistryItem:output_type -> viam.app.v1.DeleteRegistryItemResponse
-	237, // 464: viam.app.v1.AppService.RenameRegistryItem:output_type -> viam.app.v1.RenameRegistryItemResponse
-	239, // 465: viam.app.v1.AppService.TransferRegistryItem:output_type -> viam.app.v1.TransferRegistryItemResponse
-	241, // 466: viam.app.v1.AppService.DeprecateRegistryItem:output_type -> viam.app.v1.DeprecateRegistryItemResponse
-	243, // 467: viam.app.v1.AppService.UndeprecateRegistryItem:output_type -> viam.app.v1.UndeprecateRegistryItemResponse
-	245, // 468: viam.app.v1.AppService.CreateModule:output_type -> viam.app.v1.CreateModuleResponse
-	249, // 469: viam.app.v1.AppService.UpdateModule:output_type -> viam.app.v1.UpdateModuleResponse
-	256, // 470: viam.app.v1.AppService.UploadModuleFile:output_type -> viam.app.v1.UploadModuleFileResponse
-	258, // 471: viam.app.v1.AppService.GetModule:output_type -> viam.app.v1.GetModuleResponse
-	263, // 472: viam.app.v1.AppService.ListModules:output_type -> viam.app.v1.ListModulesResponse
-	265, // 473: viam.app.v1.AppService.DeprecateRegistryItemVersion:output_type -> viam.app.v1.DeprecateRegistryItemVersionResponse
-	267, // 474: viam.app.v1.AppService.UndeprecateRegistryItemVersion:output_type -> viam.app.v1.UndeprecateRegistryItemVersionResponse
-	276, // 475: viam.app.v1.AppService.CreateKey:output_type -> viam.app.v1.CreateKeyResponse
-	278, // 476: viam.app.v1.AppService.DeleteKey:output_type -> viam.app.v1.DeleteKeyResponse
-	284, // 477: viam.app.v1.AppService.ListKeys:output_type -> viam.app.v1.ListKeysResponse
-	280, // 478: viam.app.v1.AppService.RenameKey:output_type -> viam.app.v1.RenameKeyResponse
-	286, // 479: viam.app.v1.AppService.RotateKey:output_type -> viam.app.v1.RotateKeyResponse
-	288, // 480: viam.app.v1.AppService.CreateKeyFromExistingKeyAuthorizations:output_type -> viam.app.v1.CreateKeyFromExistingKeyAuthorizationsResponse
-	290, // 481: viam.app.v1.AppService.GetAppContent:output_type -> viam.app.v1.GetAppContentResponse
-	314, // 482: viam.app.v1.AppService.GetAppBranding:output_type -> viam.app.v1.GetAppBrandingResponse
-	318, // 483: viam.app.v1.AppService.UploadDevicePushToken:output_type -> viam.app.v1.UploadDevicePushTokenResponse
-	320, // 484: viam.app.v1.AppService.DeleteDevicePushToken:output_type -> viam.app.v1.DeleteDevicePushTokenResponse
-	322, // 485: viam.app.v1.AppService.GetDevicePushTokens:output_type -> viam.app.v1.GetDevicePushTokensResponse
-	324, // 486: viam.app.v1.AppService.SetFirebaseConfig:output_type -> viam.app.v1.SetFirebaseConfigResponse
-	326, // 487: viam.app.v1.AppService.GetFirebaseConfig:output_type -> viam.app.v1.GetFirebaseConfigResponse
-	328, // 488: viam.app.v1.AppService.DeleteFirebaseConfig:output_type -> viam.app.v1.DeleteFirebaseConfigResponse
-	343, // 489: viam.app.v1.AppService.StreamAssistantTurn:output_type -> viam.app.v1.StreamAssistantTurnResponse
-	344, // 490: viam.app.v1.AppService.ListAssistantConversations:output_type -> viam.app.v1.ListAssistantConversationsResponse
-	345, // 491: viam.app.v1.AppService.GetAssistantConversation:output_type -> viam.app.v1.GetAssistantConversationResponse
-	346, // 492: viam.app.v1.AppService.ListAssistantModels:output_type -> viam.app.v1.ListAssistantModelsResponse
-	365, // [365:493] is the sub-list for method output_type
-	237, // [237:365] is the sub-list for method input_type
+	340, // 362: viam.app.v1.AppService.StopAssistantTurn:input_type -> viam.app.v1.StopAssistantTurnRequest
+	341, // 363: viam.app.v1.AppService.ListAssistantConversations:input_type -> viam.app.v1.ListAssistantConversationsRequest
+	342, // 364: viam.app.v1.AppService.GetAssistantConversation:input_type -> viam.app.v1.GetAssistantConversationRequest
+	343, // 365: viam.app.v1.AppService.ListAssistantModels:input_type -> viam.app.v1.ListAssistantModelsRequest
+	269, // 366: viam.app.v1.AppService.GetUserIDByEmail:output_type -> viam.app.v1.GetUserIDByEmailResponse
+	27,  // 367: viam.app.v1.AppService.CreateOrganization:output_type -> viam.app.v1.CreateOrganizationResponse
+	24,  // 368: viam.app.v1.AppService.ListOrganizations:output_type -> viam.app.v1.ListOrganizationsResponse
+	87,  // 369: viam.app.v1.AppService.GetOrganizationsWithAccessToLocation:output_type -> viam.app.v1.GetOrganizationsWithAccessToLocationResponse
+	272, // 370: viam.app.v1.AppService.ListOrganizationsByUser:output_type -> viam.app.v1.ListOrganizationsByUserResponse
+	274, // 371: viam.app.v1.AppService.SearchOrganizations:output_type -> viam.app.v1.SearchOrganizationsResponse
+	29,  // 372: viam.app.v1.AppService.GetOrganization:output_type -> viam.app.v1.GetOrganizationResponse
+	31,  // 373: viam.app.v1.AppService.GetOrganizationNamespaceAvailability:output_type -> viam.app.v1.GetOrganizationNamespaceAvailabilityResponse
+	34,  // 374: viam.app.v1.AppService.UpdateOrganization:output_type -> viam.app.v1.UpdateOrganizationResponse
+	36,  // 375: viam.app.v1.AppService.UpdateOrganizationNamespace:output_type -> viam.app.v1.UpdateOrganizationNamespaceResponse
+	38,  // 376: viam.app.v1.AppService.DeleteOrganization:output_type -> viam.app.v1.DeleteOrganizationResponse
+	40,  // 377: viam.app.v1.AppService.GetOrganizationMetadata:output_type -> viam.app.v1.GetOrganizationMetadataResponse
+	42,  // 378: viam.app.v1.AppService.UpdateOrganizationMetadata:output_type -> viam.app.v1.UpdateOrganizationMetadataResponse
+	44,  // 379: viam.app.v1.AppService.ListOrganizationMembers:output_type -> viam.app.v1.ListOrganizationMembersResponse
+	46,  // 380: viam.app.v1.AppService.CreateOrganizationInvite:output_type -> viam.app.v1.CreateOrganizationInviteResponse
+	48,  // 381: viam.app.v1.AppService.UpdateOrganizationInviteAuthorizations:output_type -> viam.app.v1.UpdateOrganizationInviteAuthorizationsResponse
+	54,  // 382: viam.app.v1.AppService.DeleteOrganizationMember:output_type -> viam.app.v1.DeleteOrganizationMemberResponse
+	50,  // 383: viam.app.v1.AppService.DeleteOrganizationInvite:output_type -> viam.app.v1.DeleteOrganizationInviteResponse
+	52,  // 384: viam.app.v1.AppService.ResendOrganizationInvite:output_type -> viam.app.v1.ResendOrganizationInviteResponse
+	57,  // 385: viam.app.v1.AppService.EnableBillingService:output_type -> viam.app.v1.EnableBillingServiceResponse
+	63,  // 386: viam.app.v1.AppService.DisableBillingService:output_type -> viam.app.v1.DisableBillingServiceResponse
+	59,  // 387: viam.app.v1.AppService.UpdateBillingService:output_type -> viam.app.v1.UpdateBillingServiceResponse
+	61,  // 388: viam.app.v1.AppService.GetBillingServiceConfig:output_type -> viam.app.v1.GetBillingServiceConfigResponse
+	65,  // 389: viam.app.v1.AppService.OrganizationSetSupportEmail:output_type -> viam.app.v1.OrganizationSetSupportEmailResponse
+	67,  // 390: viam.app.v1.AppService.OrganizationGetSupportEmail:output_type -> viam.app.v1.OrganizationGetSupportEmailResponse
+	292, // 391: viam.app.v1.AppService.OrganizationSetLogo:output_type -> viam.app.v1.OrganizationSetLogoResponse
+	294, // 392: viam.app.v1.AppService.OrganizationGetLogo:output_type -> viam.app.v1.OrganizationGetLogoResponse
+	296, // 393: viam.app.v1.AppService.EnableAuthService:output_type -> viam.app.v1.EnableAuthServiceResponse
+	298, // 394: viam.app.v1.AppService.DisableAuthService:output_type -> viam.app.v1.DisableAuthServiceResponse
+	300, // 395: viam.app.v1.AppService.CreateOAuthApp:output_type -> viam.app.v1.CreateOAuthAppResponse
+	302, // 396: viam.app.v1.AppService.ReadOAuthApp:output_type -> viam.app.v1.ReadOAuthAppResponse
+	304, // 397: viam.app.v1.AppService.UpdateOAuthApp:output_type -> viam.app.v1.UpdateOAuthAppResponse
+	306, // 398: viam.app.v1.AppService.DeleteOAuthApp:output_type -> viam.app.v1.DeleteOAuthAppResponse
+	308, // 399: viam.app.v1.AppService.ListOAuthApps:output_type -> viam.app.v1.ListOAuthAppsResponse
+	310, // 400: viam.app.v1.AppService.CreateOAuthAppUser:output_type -> viam.app.v1.CreateOAuthAppUserResponse
+	75,  // 401: viam.app.v1.AppService.CreateLocation:output_type -> viam.app.v1.CreateLocationResponse
+	77,  // 402: viam.app.v1.AppService.GetLocation:output_type -> viam.app.v1.GetLocationResponse
+	79,  // 403: viam.app.v1.AppService.UpdateLocation:output_type -> viam.app.v1.UpdateLocationResponse
+	81,  // 404: viam.app.v1.AppService.DeleteLocation:output_type -> viam.app.v1.DeleteLocationResponse
+	83,  // 405: viam.app.v1.AppService.GetLocationMetadata:output_type -> viam.app.v1.GetLocationMetadataResponse
+	85,  // 406: viam.app.v1.AppService.UpdateLocationMetadata:output_type -> viam.app.v1.UpdateLocationMetadataResponse
+	93,  // 407: viam.app.v1.AppService.ListLocations:output_type -> viam.app.v1.ListLocationsResponse
+	90,  // 408: viam.app.v1.AppService.ShareLocation:output_type -> viam.app.v1.ShareLocationResponse
+	92,  // 409: viam.app.v1.AppService.UnshareLocation:output_type -> viam.app.v1.UnshareLocationResponse
+	99,  // 410: viam.app.v1.AppService.LocationAuth:output_type -> viam.app.v1.LocationAuthResponse
+	95,  // 411: viam.app.v1.AppService.CreateLocationSecret:output_type -> viam.app.v1.CreateLocationSecretResponse
+	97,  // 412: viam.app.v1.AppService.DeleteLocationSecret:output_type -> viam.app.v1.DeleteLocationSecretResponse
+	104, // 413: viam.app.v1.AppService.GetRobot:output_type -> viam.app.v1.GetRobotResponse
+	193, // 414: viam.app.v1.AppService.GetRobotMetadata:output_type -> viam.app.v1.GetRobotMetadataResponse
+	195, // 415: viam.app.v1.AppService.UpdateRobotMetadata:output_type -> viam.app.v1.UpdateRobotMetadataResponse
+	103, // 416: viam.app.v1.AppService.GetRoverRentalRobots:output_type -> viam.app.v1.GetRoverRentalRobotsResponse
+	106, // 417: viam.app.v1.AppService.GetRobotParts:output_type -> viam.app.v1.GetRobotPartsResponse
+	108, // 418: viam.app.v1.AppService.GetRobotPart:output_type -> viam.app.v1.GetRobotPartResponse
+	110, // 419: viam.app.v1.AppService.GetRobotPartByNameAndLocation:output_type -> viam.app.v1.GetRobotPartByNameAndLocationResponse
+	112, // 420: viam.app.v1.AppService.GetRobotPartLogs:output_type -> viam.app.v1.GetRobotPartLogsResponse
+	114, // 421: viam.app.v1.AppService.TailRobotPartLogs:output_type -> viam.app.v1.TailRobotPartLogsResponse
+	116, // 422: viam.app.v1.AppService.GetRobotPartHistory:output_type -> viam.app.v1.GetRobotPartHistoryResponse
+	118, // 423: viam.app.v1.AppService.UpdateRobotPart:output_type -> viam.app.v1.UpdateRobotPartResponse
+	122, // 424: viam.app.v1.AppService.SetConfigProperty:output_type -> viam.app.v1.SetConfigPropertyResponse
+	124, // 425: viam.app.v1.AppService.NewRobotPart:output_type -> viam.app.v1.NewRobotPartResponse
+	133, // 426: viam.app.v1.AppService.DeleteRobotPart:output_type -> viam.app.v1.DeleteRobotPartResponse
+	127, // 427: viam.app.v1.AppService.GetRobotPartMetadata:output_type -> viam.app.v1.GetRobotPartMetadataResponse
+	129, // 428: viam.app.v1.AppService.UpdateRobotPartMetadata:output_type -> viam.app.v1.UpdateRobotPartMetadataResponse
+	132, // 429: viam.app.v1.AppService.GetRobotAPIKeys:output_type -> viam.app.v1.GetRobotAPIKeysResponse
+	197, // 430: viam.app.v1.AppService.MarkPartAsMain:output_type -> viam.app.v1.MarkPartAsMainResponse
+	199, // 431: viam.app.v1.AppService.MarkPartForRestart:output_type -> viam.app.v1.MarkPartForRestartResponse
+	201, // 432: viam.app.v1.AppService.CreateRobotPartSecret:output_type -> viam.app.v1.CreateRobotPartSecretResponse
+	203, // 433: viam.app.v1.AppService.DeleteRobotPartSecret:output_type -> viam.app.v1.DeleteRobotPartSecretResponse
+	176, // 434: viam.app.v1.AppService.ListRobots:output_type -> viam.app.v1.ListRobotsResponse
+	177, // 435: viam.app.v1.AppService.ListRobotsForLocations:output_type -> viam.app.v1.ListRobotsForLocationsResponse
+	178, // 436: viam.app.v1.AppService.ListRobotsForOrg:output_type -> viam.app.v1.ListRobotsForOrgResponse
+	180, // 437: viam.app.v1.AppService.NewRobot:output_type -> viam.app.v1.NewRobotResponse
+	182, // 438: viam.app.v1.AppService.UpdateRobot:output_type -> viam.app.v1.UpdateRobotResponse
+	184, // 439: viam.app.v1.AppService.DeleteRobot:output_type -> viam.app.v1.DeleteRobotResponse
+	187, // 440: viam.app.v1.AppService.AddFavoriteMachine:output_type -> viam.app.v1.AddFavoriteMachineResponse
+	189, // 441: viam.app.v1.AppService.RemoveFavoriteMachine:output_type -> viam.app.v1.RemoveFavoriteMachineResponse
+	191, // 442: viam.app.v1.AppService.ListFavoriteMachines:output_type -> viam.app.v1.ListFavoriteMachinesResponse
+	143, // 443: viam.app.v1.AppService.ListFragments:output_type -> viam.app.v1.ListFragmentsResponse
+	145, // 444: viam.app.v1.AppService.GetFragment:output_type -> viam.app.v1.GetFragmentResponse
+	147, // 445: viam.app.v1.AppService.CreateFragment:output_type -> viam.app.v1.CreateFragmentResponse
+	149, // 446: viam.app.v1.AppService.UpdateFragment:output_type -> viam.app.v1.UpdateFragmentResponse
+	151, // 447: viam.app.v1.AppService.DeleteFragment:output_type -> viam.app.v1.DeleteFragmentResponse
+	165, // 448: viam.app.v1.AppService.ListNestedFragments:output_type -> viam.app.v1.ListNestedFragmentsResponse
+	167, // 449: viam.app.v1.AppService.ListMachineFragments:output_type -> viam.app.v1.ListMachineFragmentsResponse
+	169, // 450: viam.app.v1.AppService.ListMachineSummaries:output_type -> viam.app.v1.ListMachineSummariesResponse
+	153, // 451: viam.app.v1.AppService.GetFragmentHistory:output_type -> viam.app.v1.GetFragmentHistoryResponse
+	155, // 452: viam.app.v1.AppService.GetFragmentUsage:output_type -> viam.app.v1.GetFragmentUsageResponse
+	157, // 453: viam.app.v1.AppService.SetFragmentTag:output_type -> viam.app.v1.SetFragmentTagResponse
+	159, // 454: viam.app.v1.AppService.DeleteFragmentTag:output_type -> viam.app.v1.DeleteFragmentTagResponse
+	206, // 455: viam.app.v1.AppService.AddRole:output_type -> viam.app.v1.AddRoleResponse
+	208, // 456: viam.app.v1.AppService.RemoveRole:output_type -> viam.app.v1.RemoveRoleResponse
+	210, // 457: viam.app.v1.AppService.ChangeRole:output_type -> viam.app.v1.ChangeRoleResponse
+	212, // 458: viam.app.v1.AppService.ListAuthorizations:output_type -> viam.app.v1.ListAuthorizationsResponse
+	215, // 459: viam.app.v1.AppService.CheckPermissions:output_type -> viam.app.v1.CheckPermissionsResponse
+	227, // 460: viam.app.v1.AppService.GetRegistryItem:output_type -> viam.app.v1.GetRegistryItemResponse
+	229, // 461: viam.app.v1.AppService.CreateRegistryItem:output_type -> viam.app.v1.CreateRegistryItemResponse
+	231, // 462: viam.app.v1.AppService.UpdateRegistryItem:output_type -> viam.app.v1.UpdateRegistryItemResponse
+	233, // 463: viam.app.v1.AppService.ListRegistryItems:output_type -> viam.app.v1.ListRegistryItemsResponse
+	235, // 464: viam.app.v1.AppService.DeleteRegistryItem:output_type -> viam.app.v1.DeleteRegistryItemResponse
+	237, // 465: viam.app.v1.AppService.RenameRegistryItem:output_type -> viam.app.v1.RenameRegistryItemResponse
+	239, // 466: viam.app.v1.AppService.TransferRegistryItem:output_type -> viam.app.v1.TransferRegistryItemResponse
+	241, // 467: viam.app.v1.AppService.DeprecateRegistryItem:output_type -> viam.app.v1.DeprecateRegistryItemResponse
+	243, // 468: viam.app.v1.AppService.UndeprecateRegistryItem:output_type -> viam.app.v1.UndeprecateRegistryItemResponse
+	245, // 469: viam.app.v1.AppService.CreateModule:output_type -> viam.app.v1.CreateModuleResponse
+	249, // 470: viam.app.v1.AppService.UpdateModule:output_type -> viam.app.v1.UpdateModuleResponse
+	256, // 471: viam.app.v1.AppService.UploadModuleFile:output_type -> viam.app.v1.UploadModuleFileResponse
+	258, // 472: viam.app.v1.AppService.GetModule:output_type -> viam.app.v1.GetModuleResponse
+	263, // 473: viam.app.v1.AppService.ListModules:output_type -> viam.app.v1.ListModulesResponse
+	265, // 474: viam.app.v1.AppService.DeprecateRegistryItemVersion:output_type -> viam.app.v1.DeprecateRegistryItemVersionResponse
+	267, // 475: viam.app.v1.AppService.UndeprecateRegistryItemVersion:output_type -> viam.app.v1.UndeprecateRegistryItemVersionResponse
+	276, // 476: viam.app.v1.AppService.CreateKey:output_type -> viam.app.v1.CreateKeyResponse
+	278, // 477: viam.app.v1.AppService.DeleteKey:output_type -> viam.app.v1.DeleteKeyResponse
+	284, // 478: viam.app.v1.AppService.ListKeys:output_type -> viam.app.v1.ListKeysResponse
+	280, // 479: viam.app.v1.AppService.RenameKey:output_type -> viam.app.v1.RenameKeyResponse
+	286, // 480: viam.app.v1.AppService.RotateKey:output_type -> viam.app.v1.RotateKeyResponse
+	288, // 481: viam.app.v1.AppService.CreateKeyFromExistingKeyAuthorizations:output_type -> viam.app.v1.CreateKeyFromExistingKeyAuthorizationsResponse
+	290, // 482: viam.app.v1.AppService.GetAppContent:output_type -> viam.app.v1.GetAppContentResponse
+	314, // 483: viam.app.v1.AppService.GetAppBranding:output_type -> viam.app.v1.GetAppBrandingResponse
+	318, // 484: viam.app.v1.AppService.UploadDevicePushToken:output_type -> viam.app.v1.UploadDevicePushTokenResponse
+	320, // 485: viam.app.v1.AppService.DeleteDevicePushToken:output_type -> viam.app.v1.DeleteDevicePushTokenResponse
+	322, // 486: viam.app.v1.AppService.GetDevicePushTokens:output_type -> viam.app.v1.GetDevicePushTokensResponse
+	324, // 487: viam.app.v1.AppService.SetFirebaseConfig:output_type -> viam.app.v1.SetFirebaseConfigResponse
+	326, // 488: viam.app.v1.AppService.GetFirebaseConfig:output_type -> viam.app.v1.GetFirebaseConfigResponse
+	328, // 489: viam.app.v1.AppService.DeleteFirebaseConfig:output_type -> viam.app.v1.DeleteFirebaseConfigResponse
+	344, // 490: viam.app.v1.AppService.StreamAssistantTurn:output_type -> viam.app.v1.StreamAssistantTurnResponse
+	345, // 491: viam.app.v1.AppService.StopAssistantTurn:output_type -> viam.app.v1.StopAssistantTurnResponse
+	346, // 492: viam.app.v1.AppService.ListAssistantConversations:output_type -> viam.app.v1.ListAssistantConversationsResponse
+	347, // 493: viam.app.v1.AppService.GetAssistantConversation:output_type -> viam.app.v1.GetAssistantConversationResponse
+	348, // 494: viam.app.v1.AppService.ListAssistantModels:output_type -> viam.app.v1.ListAssistantModelsResponse
+	366, // [366:495] is the sub-list for method output_type
+	237, // [237:366] is the sub-list for method input_type
 	237, // [237:237] is the sub-list for extension type_name
 	237, // [237:237] is the sub-list for extension extendee
 	0,   // [0:237] is the sub-list for field type_name

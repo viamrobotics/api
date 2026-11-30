@@ -39,6 +39,19 @@ message StreamAssistantTurnRequest {
   // A model id from ListAssistantModels. The conversation keeps it for later turns. Empty keeps the
   // conversation's model; a new conversation then uses the default.
   string model = 5;
+  // The app the user is chatting from. It decides how the assistant describes where it is and
+  // which client tools it may ask for. Unset is a client that runs no client tools.
+  AssistantClient client = 6;
+}
+
+// An app the assistant is used from.
+enum AssistantClient {
+  // A client that runs no client tools.
+  ASSISTANT_CLIENT_UNSPECIFIED = 0;
+  // The web app's machine and fragment builder, which runs the builder's client tools.
+  ASSISTANT_CLIENT_WEB_BUILDER = 1;
+  // The Viam mobile app. It runs no client tools yet.
+  ASSISTANT_CLIENT_MOBILE_APP = 2;
 }
 
 // Result of a client tool the caller ran after a client_tool response.
@@ -103,6 +116,8 @@ enum AssistantStopReason {
   ASSISTANT_STOP_REASON_MAX_TOKENS = 2;
   // The conversation no longer fits the model's context. Offer a new conversation.
   ASSISTANT_STOP_REASON_CONTEXT_WINDOW_EXCEEDED = 3;
+  // StopAssistantTurn stopped the turn. The steps it finished are kept.
+  ASSISTANT_STOP_REASON_STOPPED = 4;
 }
 
 message AssistantTurnUsage {
@@ -137,6 +152,12 @@ message ListAssistantConversationsResponse {
   // Pass as page_token for the next page. Empty on the last page.
   string next_page_token = 2;
 }
+
+message StopAssistantTurnRequest {
+  string conversation_id = 1;
+}
+
+message StopAssistantTurnResponse {}
 
 message GetAssistantConversationRequest {
   string conversation_id = 1;

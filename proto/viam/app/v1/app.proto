@@ -359,6 +359,11 @@ service AppService {
   // ends on complete or on client_tool.
   rpc StreamAssistantTurn(StreamAssistantTurnRequest) returns (stream StreamAssistantTurnResponse);
 
+  // Stops the turn running in one of the caller's App assistant conversations. A tool call already
+  // running finishes; nothing after it starts. The stopped turn ends with
+  // ASSISTANT_STOP_REASON_STOPPED. Stopping a conversation with no turn running does nothing.
+  rpc StopAssistantTurn(StopAssistantTurnRequest) returns (StopAssistantTurnResponse);
+
   // The caller's App assistant conversations.
   rpc ListAssistantConversations(ListAssistantConversationsRequest) returns (ListAssistantConversationsResponse);
 
