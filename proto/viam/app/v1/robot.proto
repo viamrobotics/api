@@ -50,6 +50,11 @@ message RobotConfig {
   bool disable_log_deduplication = 17;
   repeated JobConfig jobs = 18;
   optional TracingConfig tracing = 19;
+  // forced_revision carries the revision number that was force-saved, i.e. must be applied
+  // immediately regardless of what the MaintenanceConfig is telling viam-server. The field is
+  // only honored when it matches `revision` above; a stale value from an earlier force-save
+  // is naturally ignored when a subsequent non-forced revision rolls out.
+  string forced_revision = 20;
 }
 
 // LogPatternConfig allows you to specify a 2-tuple consisting
