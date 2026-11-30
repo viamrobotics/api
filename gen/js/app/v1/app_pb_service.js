@@ -1172,6 +1172,24 @@ AppService.ListAssistantModels = {
   responseType: app_v1_assistant_pb.ListAssistantModelsResponse
 };
 
+AppService.SubmitAssistantFeedback = {
+  methodName: "SubmitAssistantFeedback",
+  service: AppService,
+  requestStream: false,
+  responseStream: false,
+  requestType: app_v1_assistant_pb.SubmitAssistantFeedbackRequest,
+  responseType: app_v1_assistant_pb.SubmitAssistantFeedbackResponse
+};
+
+AppService.GetAssistantUsage = {
+  methodName: "GetAssistantUsage",
+  service: AppService,
+  requestStream: false,
+  responseStream: false,
+  requestType: app_v1_assistant_pb.GetAssistantUsageRequest,
+  responseType: app_v1_assistant_pb.GetAssistantUsageResponse
+};
+
 exports.AppService = AppService;
 
 function AppServiceClient(serviceHost, options) {
@@ -5178,6 +5196,68 @@ AppServiceClient.prototype.listAssistantModels = function listAssistantModels(re
     callback = arguments[1];
   }
   var client = grpc.unary(AppService.ListAssistantModels, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
+AppServiceClient.prototype.submitAssistantFeedback = function submitAssistantFeedback(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(AppService.SubmitAssistantFeedback, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
+AppServiceClient.prototype.getAssistantUsage = function getAssistantUsage(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(AppService.GetAssistantUsage, {
     request: requestMessage,
     host: this.serviceHost,
     metadata: metadata,

@@ -63,6 +63,11 @@ export class StreamAssistantTurnRequest extends jspb.Message {
   getModel(): string;
   setModel(value: string): void;
 
+  clearClientToolsList(): void;
+  getClientToolsList(): Array<string>;
+  setClientToolsList(value: Array<string>): void;
+  addClientTools(value: string, index?: number): string;
+
   getInputCase(): StreamAssistantTurnRequest.InputCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): StreamAssistantTurnRequest.AsObject;
@@ -81,6 +86,7 @@ export namespace StreamAssistantTurnRequest {
     userMessage: string,
     clientToolResult?: AssistantClientToolResult.AsObject,
     model: string,
+    clientToolsList: Array<string>,
   }
 
   export enum InputCase {
@@ -149,6 +155,11 @@ export class StreamAssistantTurnResponse extends jspb.Message {
   getUsage(): AssistantTurnUsage | undefined;
   setUsage(value?: AssistantTurnUsage): void;
 
+  hasToolResult(): boolean;
+  clearToolResult(): void;
+  getToolResult(): AssistantToolResult | undefined;
+  setToolResult(value?: AssistantToolResult): void;
+
   getEventCase(): StreamAssistantTurnResponse.EventCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): StreamAssistantTurnResponse.AsObject;
@@ -168,6 +179,7 @@ export namespace StreamAssistantTurnResponse {
     clientTool?: AssistantClientTool.AsObject,
     complete?: AssistantTurnComplete.AsObject,
     usage?: AssistantTurnUsage.AsObject,
+    toolResult?: AssistantToolResult.AsObject,
   }
 
   export enum EventCase {
@@ -178,6 +190,7 @@ export namespace StreamAssistantTurnResponse {
     CLIENT_TOOL = 4,
     COMPLETE = 5,
     USAGE = 6,
+    TOOL_RESULT = 7,
   }
 }
 
@@ -232,6 +245,9 @@ export class AssistantToolStatus extends jspb.Message {
   getLabel(): string;
   setLabel(value: string): void;
 
+  getToolUseId(): string;
+  setToolUseId(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): AssistantToolStatus.AsObject;
   static toObject(includeInstance: boolean, msg: AssistantToolStatus): AssistantToolStatus.AsObject;
@@ -246,6 +262,51 @@ export namespace AssistantToolStatus {
   export type AsObject = {
     toolName: string,
     label: string,
+    toolUseId: string,
+  }
+}
+
+export class AssistantToolResult extends jspb.Message {
+  getToolUseId(): string;
+  setToolUseId(value: string): void;
+
+  getToolName(): string;
+  setToolName(value: string): void;
+
+  getLabel(): string;
+  setLabel(value: string): void;
+
+  getInputJson(): string;
+  setInputJson(value: string): void;
+
+  getContent(): string;
+  setContent(value: string): void;
+
+  getTruncated(): boolean;
+  setTruncated(value: boolean): void;
+
+  getIsError(): boolean;
+  setIsError(value: boolean): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): AssistantToolResult.AsObject;
+  static toObject(includeInstance: boolean, msg: AssistantToolResult): AssistantToolResult.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: AssistantToolResult, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): AssistantToolResult;
+  static deserializeBinaryFromReader(message: AssistantToolResult, reader: jspb.BinaryReader): AssistantToolResult;
+}
+
+export namespace AssistantToolResult {
+  export type AsObject = {
+    toolUseId: string,
+    toolName: string,
+    label: string,
+    inputJson: string,
+    content: string,
+    truncated: boolean,
+    isError: boolean,
   }
 }
 
@@ -339,6 +400,12 @@ export class ListAssistantConversationsRequest extends jspb.Message {
   getPageToken(): string;
   setPageToken(value: string): void;
 
+  getRobotId(): string;
+  setRobotId(value: string): void;
+
+  getFragmentId(): string;
+  setFragmentId(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ListAssistantConversationsRequest.AsObject;
   static toObject(includeInstance: boolean, msg: ListAssistantConversationsRequest): ListAssistantConversationsRequest.AsObject;
@@ -354,6 +421,8 @@ export namespace ListAssistantConversationsRequest {
     organizationId: string,
     pageSize: number,
     pageToken: string,
+    robotId: string,
+    fragmentId: string,
   }
 }
 
@@ -526,6 +595,11 @@ export class AssistantTranscriptStep extends jspb.Message {
   getTool(): AssistantToolStatus | undefined;
   setTool(value?: AssistantToolStatus): void;
 
+  hasToolResult(): boolean;
+  clearToolResult(): void;
+  getToolResult(): AssistantToolResult | undefined;
+  setToolResult(value?: AssistantToolResult): void;
+
   getStepCase(): AssistantTranscriptStep.StepCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): AssistantTranscriptStep.AsObject;
@@ -541,12 +615,14 @@ export namespace AssistantTranscriptStep {
   export type AsObject = {
     narration: string,
     tool?: AssistantToolStatus.AsObject,
+    toolResult?: AssistantToolResult.AsObject,
   }
 
   export enum StepCase {
     STEP_NOT_SET = 0,
     NARRATION = 1,
     TOOL = 2,
+    TOOL_RESULT = 3,
   }
 }
 
@@ -572,6 +648,9 @@ export class GetAssistantConversationResponse extends jspb.Message {
   getRunning(): boolean;
   setRunning(value: boolean): void;
 
+  getStopReason(): AssistantStopReasonMap[keyof AssistantStopReasonMap];
+  setStopReason(value: AssistantStopReasonMap[keyof AssistantStopReasonMap]): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): GetAssistantConversationResponse.AsObject;
   static toObject(includeInstance: boolean, msg: GetAssistantConversationResponse): GetAssistantConversationResponse.AsObject;
@@ -589,6 +668,7 @@ export namespace GetAssistantConversationResponse {
     context?: AssistantConversationContext.AsObject,
     model: string,
     running: boolean,
+    stopReason: AssistantStopReasonMap[keyof AssistantStopReasonMap],
   }
 }
 
@@ -666,6 +746,94 @@ export namespace ListAssistantModelsResponse {
   }
 }
 
+export class SubmitAssistantFeedbackRequest extends jspb.Message {
+  getConversationId(): string;
+  setConversationId(value: string): void;
+
+  getGrade(): AssistantFeedbackGradeMap[keyof AssistantFeedbackGradeMap];
+  setGrade(value: AssistantFeedbackGradeMap[keyof AssistantFeedbackGradeMap]): void;
+
+  getComment(): string;
+  setComment(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): SubmitAssistantFeedbackRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: SubmitAssistantFeedbackRequest): SubmitAssistantFeedbackRequest.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: SubmitAssistantFeedbackRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): SubmitAssistantFeedbackRequest;
+  static deserializeBinaryFromReader(message: SubmitAssistantFeedbackRequest, reader: jspb.BinaryReader): SubmitAssistantFeedbackRequest;
+}
+
+export namespace SubmitAssistantFeedbackRequest {
+  export type AsObject = {
+    conversationId: string,
+    grade: AssistantFeedbackGradeMap[keyof AssistantFeedbackGradeMap],
+    comment: string,
+  }
+}
+
+export class SubmitAssistantFeedbackResponse extends jspb.Message {
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): SubmitAssistantFeedbackResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: SubmitAssistantFeedbackResponse): SubmitAssistantFeedbackResponse.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: SubmitAssistantFeedbackResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): SubmitAssistantFeedbackResponse;
+  static deserializeBinaryFromReader(message: SubmitAssistantFeedbackResponse, reader: jspb.BinaryReader): SubmitAssistantFeedbackResponse;
+}
+
+export namespace SubmitAssistantFeedbackResponse {
+  export type AsObject = {
+  }
+}
+
+export class GetAssistantUsageRequest extends jspb.Message {
+  hasContext(): boolean;
+  clearContext(): void;
+  getContext(): AssistantConversationContext | undefined;
+  setContext(value?: AssistantConversationContext): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): GetAssistantUsageRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: GetAssistantUsageRequest): GetAssistantUsageRequest.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: GetAssistantUsageRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): GetAssistantUsageRequest;
+  static deserializeBinaryFromReader(message: GetAssistantUsageRequest, reader: jspb.BinaryReader): GetAssistantUsageRequest;
+}
+
+export namespace GetAssistantUsageRequest {
+  export type AsObject = {
+    context?: AssistantConversationContext.AsObject,
+  }
+}
+
+export class GetAssistantUsageResponse extends jspb.Message {
+  hasOrganizationMonthCostUsd(): boolean;
+  clearOrganizationMonthCostUsd(): void;
+  getOrganizationMonthCostUsd(): number;
+  setOrganizationMonthCostUsd(value: number): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): GetAssistantUsageResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: GetAssistantUsageResponse): GetAssistantUsageResponse.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: GetAssistantUsageResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): GetAssistantUsageResponse;
+  static deserializeBinaryFromReader(message: GetAssistantUsageResponse, reader: jspb.BinaryReader): GetAssistantUsageResponse;
+}
+
+export namespace GetAssistantUsageResponse {
+  export type AsObject = {
+    organizationMonthCostUsd: number,
+  }
+}
+
 export class AssistantError extends jspb.Message {
   getReason(): AssistantErrorReasonMap[keyof AssistantErrorReasonMap];
   setReason(value: AssistantErrorReasonMap[keyof AssistantErrorReasonMap]): void;
@@ -703,6 +871,14 @@ export interface AssistantMessageRoleMap {
 }
 
 export const AssistantMessageRole: AssistantMessageRoleMap;
+
+export interface AssistantFeedbackGradeMap {
+  ASSISTANT_FEEDBACK_GRADE_UNSPECIFIED: 0;
+  ASSISTANT_FEEDBACK_GRADE_POSITIVE: 1;
+  ASSISTANT_FEEDBACK_GRADE_NEGATIVE: 2;
+}
+
+export const AssistantFeedbackGrade: AssistantFeedbackGradeMap;
 
 export interface AssistantErrorReasonMap {
   ASSISTANT_ERROR_REASON_UNSPECIFIED: 0;
