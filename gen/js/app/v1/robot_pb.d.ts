@@ -529,6 +529,11 @@ export class ServiceConfig extends jspb.Message {
   getLogConfiguration(): LogConfiguration | undefined;
   setLogConfiguration(value?: LogConfiguration): void;
 
+  hasFrame(): boolean;
+  clearFrame(): void;
+  getFrame(): Frame | undefined;
+  setFrame(value?: Frame): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ServiceConfig.AsObject;
   static toObject(includeInstance: boolean, msg: ServiceConfig): ServiceConfig.AsObject;
@@ -550,6 +555,7 @@ export namespace ServiceConfig {
     api: string,
     serviceConfigsList: Array<ResourceLevelServiceConfig.AsObject>,
     logConfiguration?: LogConfiguration.AsObject,
+    frame?: Frame.AsObject,
   }
 }
 
