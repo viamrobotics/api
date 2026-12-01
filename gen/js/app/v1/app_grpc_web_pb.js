@@ -7888,5 +7888,127 @@ proto.viam.app.v1.AppServicePromiseClient.prototype.listAssistantModels =
 };
 
 
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.viam.app.v1.SubmitAssistantFeedbackRequest,
+ *   !proto.viam.app.v1.SubmitAssistantFeedbackResponse>}
+ */
+const methodDescriptor_AppService_SubmitAssistantFeedback = new grpc.web.MethodDescriptor(
+  '/viam.app.v1.AppService/SubmitAssistantFeedback',
+  grpc.web.MethodType.UNARY,
+  app_v1_assistant_pb.SubmitAssistantFeedbackRequest,
+  app_v1_assistant_pb.SubmitAssistantFeedbackResponse,
+  /**
+   * @param {!proto.viam.app.v1.SubmitAssistantFeedbackRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  app_v1_assistant_pb.SubmitAssistantFeedbackResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.viam.app.v1.SubmitAssistantFeedbackRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.viam.app.v1.SubmitAssistantFeedbackResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.viam.app.v1.SubmitAssistantFeedbackResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.viam.app.v1.AppServiceClient.prototype.submitAssistantFeedback =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/viam.app.v1.AppService/SubmitAssistantFeedback',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_SubmitAssistantFeedback,
+      callback);
+};
+
+
+/**
+ * @param {!proto.viam.app.v1.SubmitAssistantFeedbackRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.viam.app.v1.SubmitAssistantFeedbackResponse>}
+ *     Promise that resolves to the response
+ */
+proto.viam.app.v1.AppServicePromiseClient.prototype.submitAssistantFeedback =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/viam.app.v1.AppService/SubmitAssistantFeedback',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_SubmitAssistantFeedback);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.viam.app.v1.GetAssistantUsageRequest,
+ *   !proto.viam.app.v1.GetAssistantUsageResponse>}
+ */
+const methodDescriptor_AppService_GetAssistantUsage = new grpc.web.MethodDescriptor(
+  '/viam.app.v1.AppService/GetAssistantUsage',
+  grpc.web.MethodType.UNARY,
+  app_v1_assistant_pb.GetAssistantUsageRequest,
+  app_v1_assistant_pb.GetAssistantUsageResponse,
+  /**
+   * @param {!proto.viam.app.v1.GetAssistantUsageRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  app_v1_assistant_pb.GetAssistantUsageResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.viam.app.v1.GetAssistantUsageRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.viam.app.v1.GetAssistantUsageResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.viam.app.v1.GetAssistantUsageResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.viam.app.v1.AppServiceClient.prototype.getAssistantUsage =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/viam.app.v1.AppService/GetAssistantUsage',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_GetAssistantUsage,
+      callback);
+};
+
+
+/**
+ * @param {!proto.viam.app.v1.GetAssistantUsageRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.viam.app.v1.GetAssistantUsageResponse>}
+ *     Promise that resolves to the response
+ */
+proto.viam.app.v1.AppServicePromiseClient.prototype.getAssistantUsage =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/viam.app.v1.AppService/GetAssistantUsage',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_GetAssistantUsage);
+};
+
+
 module.exports = proto.viam.app.v1;
 

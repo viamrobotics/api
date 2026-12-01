@@ -1166,6 +1166,24 @@ type AppServiceListAssistantModels = {
   readonly responseType: typeof app_v1_assistant_pb.ListAssistantModelsResponse;
 };
 
+type AppServiceSubmitAssistantFeedback = {
+  readonly methodName: string;
+  readonly service: typeof AppService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof app_v1_assistant_pb.SubmitAssistantFeedbackRequest;
+  readonly responseType: typeof app_v1_assistant_pb.SubmitAssistantFeedbackResponse;
+};
+
+type AppServiceGetAssistantUsage = {
+  readonly methodName: string;
+  readonly service: typeof AppService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof app_v1_assistant_pb.GetAssistantUsageRequest;
+  readonly responseType: typeof app_v1_assistant_pb.GetAssistantUsageResponse;
+};
+
 export class AppService {
   static readonly serviceName: string;
   static readonly GetUserIDByEmail: AppServiceGetUserIDByEmail;
@@ -1297,6 +1315,8 @@ export class AppService {
   static readonly ListAssistantConversations: AppServiceListAssistantConversations;
   static readonly GetAssistantConversation: AppServiceGetAssistantConversation;
   static readonly ListAssistantModels: AppServiceListAssistantModels;
+  static readonly SubmitAssistantFeedback: AppServiceSubmitAssistantFeedback;
+  static readonly GetAssistantUsage: AppServiceGetAssistantUsage;
 }
 
 export type ServiceError = { message: string, code: number; metadata: grpc.Metadata }
@@ -2467,6 +2487,24 @@ export class AppServiceClient {
   listAssistantModels(
     requestMessage: app_v1_assistant_pb.ListAssistantModelsRequest,
     callback: (error: ServiceError|null, responseMessage: app_v1_assistant_pb.ListAssistantModelsResponse|null) => void
+  ): UnaryResponse;
+  submitAssistantFeedback(
+    requestMessage: app_v1_assistant_pb.SubmitAssistantFeedbackRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: app_v1_assistant_pb.SubmitAssistantFeedbackResponse|null) => void
+  ): UnaryResponse;
+  submitAssistantFeedback(
+    requestMessage: app_v1_assistant_pb.SubmitAssistantFeedbackRequest,
+    callback: (error: ServiceError|null, responseMessage: app_v1_assistant_pb.SubmitAssistantFeedbackResponse|null) => void
+  ): UnaryResponse;
+  getAssistantUsage(
+    requestMessage: app_v1_assistant_pb.GetAssistantUsageRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: app_v1_assistant_pb.GetAssistantUsageResponse|null) => void
+  ): UnaryResponse;
+  getAssistantUsage(
+    requestMessage: app_v1_assistant_pb.GetAssistantUsageRequest,
+    callback: (error: ServiceError|null, responseMessage: app_v1_assistant_pb.GetAssistantUsageResponse|null) => void
   ): UnaryResponse;
 }
 
