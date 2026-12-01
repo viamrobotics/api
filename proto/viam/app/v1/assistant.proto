@@ -39,9 +39,28 @@ message StreamAssistantTurnRequest {
   // A model id from ListAssistantModels. The conversation keeps it for later turns. Empty keeps the
   // conversation's model; a new conversation then uses the default.
   string model = 5;
-  // The client tools this caller runs, by name. The model is offered only these, and the server
-  // sends client_tool only for them. Empty offers none. Names the server does not know are ignored.
-  repeated string client_tools = 6;
+  // Tools this caller defines and runs, such as taking a photo. The model is offered them beside
+  // the server's tools, and the server sends client_tool when it calls one. Send them on every
+  // request, including client_tool_result: the server does not keep them. Empty offers none.
+  repeated AssistantClientToolDefinition client_tools = 6;
+  // Guidance the server adds to the model's instructions, such as when to use the caller's tools.
+  // It cannot change the server's rules. At most 32 KiB.
+  string client_instructions = 7;
+}
+
+// A tool the caller defines. At most 64 tools, 256 KiB in all. A definition that is malformed or
+// that reuses a server tool's name fails the request with INVALID_ARGUMENT and
+// ASSISTANT_ERROR_REASON_INVALID_CLIENT_TOOLS. What the tool returns is shown to the model as
+// untrusted tool output.
+message AssistantClientToolDefinition {
+  // Letters, digits, "_" and "-", at most 64 characters.
+  string name = 1;
+  // What the tool does and when to use it, as the model reads it. At most 16 KiB.
+  string description = 2;
+  // A JSON Schema object for the tool's input. At most 32 KiB.
+  string input_schema_json = 3;
+  // Optional label for the tool's steps in a conversation's transcript, such as "Took a photo".
+  string title = 4;
 }
 
 // Result of a client tool the caller ran after a client_tool response.
@@ -59,7 +78,8 @@ message StreamAssistantTurnResponse {
     AssistantTextDelta text_delta = 2;
     // A backend tool running inside this turn, such as "Reading logs".
     AssistantToolStatus tool_status = 3;
-    // A tool from the request's client_tools. The caller runs it and sends client_tool_result.
+    // A call to one of the request's client_tools, from the model or from a tool-chain subagent.
+    // The caller runs it and sends client_tool_result.
     AssistantClientTool client_tool = 4;
     AssistantTurnComplete complete = 5;
     // The model that served the turn and the organization's AI cost this month. Sent after the
@@ -294,4 +314,7 @@ enum AssistantErrorReason {
   ASSISTANT_ERROR_REASON_NO_CLIENT_TOOL_WAITING = 8;
   // The request has neither a user_message nor a client_tool_result, or the message is empty.
   ASSISTANT_ERROR_REASON_EMPTY_INPUT = 9;
+  // A client_tools definition is malformed, too large, or reuses a server tool's name, or
+  // client_instructions is too large.
+  ASSISTANT_ERROR_REASON_INVALID_CLIENT_TOOLS = 10;
 }
