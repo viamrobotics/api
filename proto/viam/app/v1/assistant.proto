@@ -26,6 +26,9 @@ message AssistantConversationContext {
   string robot_id = 3;
   string part_id = 4;
   string fragment_id = 5;
+  // A Viam-hosted inline module (namespace:name), for a chat on that module's own page. Its
+  // organization pays. It cannot be combined with a location, machine, part or fragment.
+  string inline_module_id = 6;
 }
 
 message StreamAssistantTurnRequest {
@@ -169,6 +172,8 @@ message ListAssistantConversationsRequest {
   string robot_id = 4;
   // Optional filter: only conversations opened on this fragment.
   string fragment_id = 5;
+  // Optional filter: only conversations opened on this inline module's page.
+  string inline_module_id = 6;
 }
 
 message AssistantConversationListItem {
