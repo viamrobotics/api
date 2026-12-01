@@ -64,9 +64,12 @@ export class StreamAssistantTurnRequest extends jspb.Message {
   setModel(value: string): void;
 
   clearClientToolsList(): void;
-  getClientToolsList(): Array<string>;
-  setClientToolsList(value: Array<string>): void;
-  addClientTools(value: string, index?: number): string;
+  getClientToolsList(): Array<AssistantClientToolDefinition>;
+  setClientToolsList(value: Array<AssistantClientToolDefinition>): void;
+  addClientTools(value?: AssistantClientToolDefinition, index?: number): AssistantClientToolDefinition;
+
+  getClientInstructions(): string;
+  setClientInstructions(value: string): void;
 
   getInputCase(): StreamAssistantTurnRequest.InputCase;
   serializeBinary(): Uint8Array;
@@ -86,13 +89,46 @@ export namespace StreamAssistantTurnRequest {
     userMessage: string,
     clientToolResult?: AssistantClientToolResult.AsObject,
     model: string,
-    clientToolsList: Array<string>,
+    clientToolsList: Array<AssistantClientToolDefinition.AsObject>,
+    clientInstructions: string,
   }
 
   export enum InputCase {
     INPUT_NOT_SET = 0,
     USER_MESSAGE = 3,
     CLIENT_TOOL_RESULT = 4,
+  }
+}
+
+export class AssistantClientToolDefinition extends jspb.Message {
+  getName(): string;
+  setName(value: string): void;
+
+  getDescription(): string;
+  setDescription(value: string): void;
+
+  getInputSchemaJson(): string;
+  setInputSchemaJson(value: string): void;
+
+  getTitle(): string;
+  setTitle(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): AssistantClientToolDefinition.AsObject;
+  static toObject(includeInstance: boolean, msg: AssistantClientToolDefinition): AssistantClientToolDefinition.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: AssistantClientToolDefinition, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): AssistantClientToolDefinition;
+  static deserializeBinaryFromReader(message: AssistantClientToolDefinition, reader: jspb.BinaryReader): AssistantClientToolDefinition;
+}
+
+export namespace AssistantClientToolDefinition {
+  export type AsObject = {
+    name: string,
+    description: string,
+    inputSchemaJson: string,
+    title: string,
   }
 }
 
@@ -891,6 +927,7 @@ export interface AssistantErrorReasonMap {
   ASSISTANT_ERROR_REASON_UNKNOWN_MODEL: 7;
   ASSISTANT_ERROR_REASON_NO_CLIENT_TOOL_WAITING: 8;
   ASSISTANT_ERROR_REASON_EMPTY_INPUT: 9;
+  ASSISTANT_ERROR_REASON_INVALID_CLIENT_TOOLS: 10;
 }
 
 export const AssistantErrorReason: AssistantErrorReasonMap;
