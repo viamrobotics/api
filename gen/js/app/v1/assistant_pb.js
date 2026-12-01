@@ -700,7 +700,8 @@ proto.viam.app.v1.AssistantConversationContext.toObject = function(includeInstan
     locationId: jspb.Message.getFieldWithDefault(msg, 2, ""),
     robotId: jspb.Message.getFieldWithDefault(msg, 3, ""),
     partId: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    fragmentId: jspb.Message.getFieldWithDefault(msg, 5, "")
+    fragmentId: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    inlineModuleId: jspb.Message.getFieldWithDefault(msg, 6, "")
   };
 
   if (includeInstance) {
@@ -756,6 +757,10 @@ proto.viam.app.v1.AssistantConversationContext.deserializeBinaryFromReader = fun
     case 5:
       var value = /** @type {string} */ (reader.readString());
       msg.setFragmentId(value);
+      break;
+    case 6:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setInlineModuleId(value);
       break;
     default:
       reader.skipField();
@@ -818,6 +823,13 @@ proto.viam.app.v1.AssistantConversationContext.serializeBinaryToWriter = functio
   if (f.length > 0) {
     writer.writeString(
       5,
+      f
+    );
+  }
+  f = message.getInlineModuleId();
+  if (f.length > 0) {
+    writer.writeString(
+      6,
       f
     );
   }
@@ -911,6 +923,24 @@ proto.viam.app.v1.AssistantConversationContext.prototype.getFragmentId = functio
  */
 proto.viam.app.v1.AssistantConversationContext.prototype.setFragmentId = function(value) {
   return jspb.Message.setProto3StringField(this, 5, value);
+};
+
+
+/**
+ * optional string inline_module_id = 6;
+ * @return {string}
+ */
+proto.viam.app.v1.AssistantConversationContext.prototype.getInlineModuleId = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 6, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.viam.app.v1.AssistantConversationContext} returns this
+ */
+proto.viam.app.v1.AssistantConversationContext.prototype.setInlineModuleId = function(value) {
+  return jspb.Message.setProto3StringField(this, 6, value);
 };
 
 
@@ -3610,7 +3640,8 @@ proto.viam.app.v1.ListAssistantConversationsRequest.toObject = function(includeI
     pageSize: jspb.Message.getFieldWithDefault(msg, 2, 0),
     pageToken: jspb.Message.getFieldWithDefault(msg, 3, ""),
     robotId: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    fragmentId: jspb.Message.getFieldWithDefault(msg, 5, "")
+    fragmentId: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    inlineModuleId: jspb.Message.getFieldWithDefault(msg, 6, "")
   };
 
   if (includeInstance) {
@@ -3666,6 +3697,10 @@ proto.viam.app.v1.ListAssistantConversationsRequest.deserializeBinaryFromReader 
     case 5:
       var value = /** @type {string} */ (reader.readString());
       msg.setFragmentId(value);
+      break;
+    case 6:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setInlineModuleId(value);
       break;
     default:
       reader.skipField();
@@ -3728,6 +3763,13 @@ proto.viam.app.v1.ListAssistantConversationsRequest.serializeBinaryToWriter = fu
   if (f.length > 0) {
     writer.writeString(
       5,
+      f
+    );
+  }
+  f = message.getInlineModuleId();
+  if (f.length > 0) {
+    writer.writeString(
+      6,
       f
     );
   }
@@ -3821,6 +3863,24 @@ proto.viam.app.v1.ListAssistantConversationsRequest.prototype.getFragmentId = fu
  */
 proto.viam.app.v1.ListAssistantConversationsRequest.prototype.setFragmentId = function(value) {
   return jspb.Message.setProto3StringField(this, 5, value);
+};
+
+
+/**
+ * optional string inline_module_id = 6;
+ * @return {string}
+ */
+proto.viam.app.v1.ListAssistantConversationsRequest.prototype.getInlineModuleId = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 6, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.viam.app.v1.ListAssistantConversationsRequest} returns this
+ */
+proto.viam.app.v1.ListAssistantConversationsRequest.prototype.setInlineModuleId = function(value) {
+  return jspb.Message.setProto3StringField(this, 6, value);
 };
 
 

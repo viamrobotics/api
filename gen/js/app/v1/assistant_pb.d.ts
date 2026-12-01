@@ -21,6 +21,9 @@ export class AssistantConversationContext extends jspb.Message {
   getFragmentId(): string;
   setFragmentId(value: string): void;
 
+  getInlineModuleId(): string;
+  setInlineModuleId(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): AssistantConversationContext.AsObject;
   static toObject(includeInstance: boolean, msg: AssistantConversationContext): AssistantConversationContext.AsObject;
@@ -38,6 +41,7 @@ export namespace AssistantConversationContext {
     robotId: string,
     partId: string,
     fragmentId: string,
+    inlineModuleId: string,
   }
 }
 
@@ -442,6 +446,9 @@ export class ListAssistantConversationsRequest extends jspb.Message {
   getFragmentId(): string;
   setFragmentId(value: string): void;
 
+  getInlineModuleId(): string;
+  setInlineModuleId(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ListAssistantConversationsRequest.AsObject;
   static toObject(includeInstance: boolean, msg: ListAssistantConversationsRequest): ListAssistantConversationsRequest.AsObject;
@@ -459,6 +466,7 @@ export namespace ListAssistantConversationsRequest {
     pageToken: string,
     robotId: string,
     fragmentId: string,
+    inlineModuleId: string,
   }
 }
 
