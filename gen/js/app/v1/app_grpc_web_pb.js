@@ -24,6 +24,8 @@ var app_mltraining_v1_ml_training_pb = require('../../app/mltraining/v1/ml_train
 
 var app_packages_v1_packages_pb = require('../../app/packages/v1/packages_pb.js')
 
+var app_v1_assistant_pb = require('../../app/v1/assistant_pb.js')
+
 var common_v1_common_pb = require('../../common/v1/common_pb.js')
 
 var google_protobuf_struct_pb = require('google-protobuf/google/protobuf/struct_pb.js')
@@ -7583,6 +7585,428 @@ proto.viam.app.v1.AppServicePromiseClient.prototype.deleteFirebaseConfig =
       request,
       metadata || {},
       methodDescriptor_AppService_DeleteFirebaseConfig);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.viam.app.v1.StreamAssistantTurnRequest,
+ *   !proto.viam.app.v1.StreamAssistantTurnResponse>}
+ */
+const methodDescriptor_AppService_StreamAssistantTurn = new grpc.web.MethodDescriptor(
+  '/viam.app.v1.AppService/StreamAssistantTurn',
+  grpc.web.MethodType.SERVER_STREAMING,
+  app_v1_assistant_pb.StreamAssistantTurnRequest,
+  app_v1_assistant_pb.StreamAssistantTurnResponse,
+  /**
+   * @param {!proto.viam.app.v1.StreamAssistantTurnRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  app_v1_assistant_pb.StreamAssistantTurnResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.viam.app.v1.StreamAssistantTurnRequest} request The request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!grpc.web.ClientReadableStream<!proto.viam.app.v1.StreamAssistantTurnResponse>}
+ *     The XHR Node Readable Stream
+ */
+proto.viam.app.v1.AppServiceClient.prototype.streamAssistantTurn =
+    function(request, metadata) {
+  return this.client_.serverStreaming(this.hostname_ +
+      '/viam.app.v1.AppService/StreamAssistantTurn',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_StreamAssistantTurn);
+};
+
+
+/**
+ * @param {!proto.viam.app.v1.StreamAssistantTurnRequest} request The request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!grpc.web.ClientReadableStream<!proto.viam.app.v1.StreamAssistantTurnResponse>}
+ *     The XHR Node Readable Stream
+ */
+proto.viam.app.v1.AppServicePromiseClient.prototype.streamAssistantTurn =
+    function(request, metadata) {
+  return this.client_.serverStreaming(this.hostname_ +
+      '/viam.app.v1.AppService/StreamAssistantTurn',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_StreamAssistantTurn);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.viam.app.v1.StopAssistantTurnRequest,
+ *   !proto.viam.app.v1.StopAssistantTurnResponse>}
+ */
+const methodDescriptor_AppService_StopAssistantTurn = new grpc.web.MethodDescriptor(
+  '/viam.app.v1.AppService/StopAssistantTurn',
+  grpc.web.MethodType.UNARY,
+  app_v1_assistant_pb.StopAssistantTurnRequest,
+  app_v1_assistant_pb.StopAssistantTurnResponse,
+  /**
+   * @param {!proto.viam.app.v1.StopAssistantTurnRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  app_v1_assistant_pb.StopAssistantTurnResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.viam.app.v1.StopAssistantTurnRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.viam.app.v1.StopAssistantTurnResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.viam.app.v1.StopAssistantTurnResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.viam.app.v1.AppServiceClient.prototype.stopAssistantTurn =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/viam.app.v1.AppService/StopAssistantTurn',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_StopAssistantTurn,
+      callback);
+};
+
+
+/**
+ * @param {!proto.viam.app.v1.StopAssistantTurnRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.viam.app.v1.StopAssistantTurnResponse>}
+ *     Promise that resolves to the response
+ */
+proto.viam.app.v1.AppServicePromiseClient.prototype.stopAssistantTurn =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/viam.app.v1.AppService/StopAssistantTurn',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_StopAssistantTurn);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.viam.app.v1.ListAssistantConversationsRequest,
+ *   !proto.viam.app.v1.ListAssistantConversationsResponse>}
+ */
+const methodDescriptor_AppService_ListAssistantConversations = new grpc.web.MethodDescriptor(
+  '/viam.app.v1.AppService/ListAssistantConversations',
+  grpc.web.MethodType.UNARY,
+  app_v1_assistant_pb.ListAssistantConversationsRequest,
+  app_v1_assistant_pb.ListAssistantConversationsResponse,
+  /**
+   * @param {!proto.viam.app.v1.ListAssistantConversationsRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  app_v1_assistant_pb.ListAssistantConversationsResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.viam.app.v1.ListAssistantConversationsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.viam.app.v1.ListAssistantConversationsResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.viam.app.v1.ListAssistantConversationsResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.viam.app.v1.AppServiceClient.prototype.listAssistantConversations =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/viam.app.v1.AppService/ListAssistantConversations',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_ListAssistantConversations,
+      callback);
+};
+
+
+/**
+ * @param {!proto.viam.app.v1.ListAssistantConversationsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.viam.app.v1.ListAssistantConversationsResponse>}
+ *     Promise that resolves to the response
+ */
+proto.viam.app.v1.AppServicePromiseClient.prototype.listAssistantConversations =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/viam.app.v1.AppService/ListAssistantConversations',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_ListAssistantConversations);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.viam.app.v1.GetAssistantConversationRequest,
+ *   !proto.viam.app.v1.GetAssistantConversationResponse>}
+ */
+const methodDescriptor_AppService_GetAssistantConversation = new grpc.web.MethodDescriptor(
+  '/viam.app.v1.AppService/GetAssistantConversation',
+  grpc.web.MethodType.UNARY,
+  app_v1_assistant_pb.GetAssistantConversationRequest,
+  app_v1_assistant_pb.GetAssistantConversationResponse,
+  /**
+   * @param {!proto.viam.app.v1.GetAssistantConversationRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  app_v1_assistant_pb.GetAssistantConversationResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.viam.app.v1.GetAssistantConversationRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.viam.app.v1.GetAssistantConversationResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.viam.app.v1.GetAssistantConversationResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.viam.app.v1.AppServiceClient.prototype.getAssistantConversation =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/viam.app.v1.AppService/GetAssistantConversation',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_GetAssistantConversation,
+      callback);
+};
+
+
+/**
+ * @param {!proto.viam.app.v1.GetAssistantConversationRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.viam.app.v1.GetAssistantConversationResponse>}
+ *     Promise that resolves to the response
+ */
+proto.viam.app.v1.AppServicePromiseClient.prototype.getAssistantConversation =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/viam.app.v1.AppService/GetAssistantConversation',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_GetAssistantConversation);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.viam.app.v1.ListAssistantModelsRequest,
+ *   !proto.viam.app.v1.ListAssistantModelsResponse>}
+ */
+const methodDescriptor_AppService_ListAssistantModels = new grpc.web.MethodDescriptor(
+  '/viam.app.v1.AppService/ListAssistantModels',
+  grpc.web.MethodType.UNARY,
+  app_v1_assistant_pb.ListAssistantModelsRequest,
+  app_v1_assistant_pb.ListAssistantModelsResponse,
+  /**
+   * @param {!proto.viam.app.v1.ListAssistantModelsRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  app_v1_assistant_pb.ListAssistantModelsResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.viam.app.v1.ListAssistantModelsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.viam.app.v1.ListAssistantModelsResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.viam.app.v1.ListAssistantModelsResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.viam.app.v1.AppServiceClient.prototype.listAssistantModels =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/viam.app.v1.AppService/ListAssistantModels',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_ListAssistantModels,
+      callback);
+};
+
+
+/**
+ * @param {!proto.viam.app.v1.ListAssistantModelsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.viam.app.v1.ListAssistantModelsResponse>}
+ *     Promise that resolves to the response
+ */
+proto.viam.app.v1.AppServicePromiseClient.prototype.listAssistantModels =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/viam.app.v1.AppService/ListAssistantModels',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_ListAssistantModels);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.viam.app.v1.SubmitAssistantFeedbackRequest,
+ *   !proto.viam.app.v1.SubmitAssistantFeedbackResponse>}
+ */
+const methodDescriptor_AppService_SubmitAssistantFeedback = new grpc.web.MethodDescriptor(
+  '/viam.app.v1.AppService/SubmitAssistantFeedback',
+  grpc.web.MethodType.UNARY,
+  app_v1_assistant_pb.SubmitAssistantFeedbackRequest,
+  app_v1_assistant_pb.SubmitAssistantFeedbackResponse,
+  /**
+   * @param {!proto.viam.app.v1.SubmitAssistantFeedbackRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  app_v1_assistant_pb.SubmitAssistantFeedbackResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.viam.app.v1.SubmitAssistantFeedbackRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.viam.app.v1.SubmitAssistantFeedbackResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.viam.app.v1.SubmitAssistantFeedbackResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.viam.app.v1.AppServiceClient.prototype.submitAssistantFeedback =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/viam.app.v1.AppService/SubmitAssistantFeedback',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_SubmitAssistantFeedback,
+      callback);
+};
+
+
+/**
+ * @param {!proto.viam.app.v1.SubmitAssistantFeedbackRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.viam.app.v1.SubmitAssistantFeedbackResponse>}
+ *     Promise that resolves to the response
+ */
+proto.viam.app.v1.AppServicePromiseClient.prototype.submitAssistantFeedback =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/viam.app.v1.AppService/SubmitAssistantFeedback',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_SubmitAssistantFeedback);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.viam.app.v1.GetAssistantUsageRequest,
+ *   !proto.viam.app.v1.GetAssistantUsageResponse>}
+ */
+const methodDescriptor_AppService_GetAssistantUsage = new grpc.web.MethodDescriptor(
+  '/viam.app.v1.AppService/GetAssistantUsage',
+  grpc.web.MethodType.UNARY,
+  app_v1_assistant_pb.GetAssistantUsageRequest,
+  app_v1_assistant_pb.GetAssistantUsageResponse,
+  /**
+   * @param {!proto.viam.app.v1.GetAssistantUsageRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  app_v1_assistant_pb.GetAssistantUsageResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.viam.app.v1.GetAssistantUsageRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.viam.app.v1.GetAssistantUsageResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.viam.app.v1.GetAssistantUsageResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.viam.app.v1.AppServiceClient.prototype.getAssistantUsage =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/viam.app.v1.AppService/GetAssistantUsage',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_GetAssistantUsage,
+      callback);
+};
+
+
+/**
+ * @param {!proto.viam.app.v1.GetAssistantUsageRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.viam.app.v1.GetAssistantUsageResponse>}
+ *     Promise that resolves to the response
+ */
+proto.viam.app.v1.AppServicePromiseClient.prototype.getAssistantUsage =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/viam.app.v1.AppService/GetAssistantUsage',
+      request,
+      metadata || {},
+      methodDescriptor_AppService_GetAssistantUsage);
 };
 
 
