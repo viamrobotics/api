@@ -4,6 +4,7 @@
 import * as jspb from "google-protobuf";
 import * as app_mltraining_v1_ml_training_pb from "../../app/mltraining/v1/ml_training_pb";
 import * as app_packages_v1_packages_pb from "../../app/packages/v1/packages_pb";
+import * as app_v1_assistant_pb from "../../app/v1/assistant_pb";
 import * as common_v1_common_pb from "../../common/v1/common_pb";
 import * as google_protobuf_struct_pb from "google-protobuf/google/protobuf/struct_pb";
 import * as google_protobuf_timestamp_pb from "google-protobuf/google/protobuf/timestamp_pb";
