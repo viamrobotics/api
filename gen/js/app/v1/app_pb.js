@@ -19,6 +19,8 @@ var app_mltraining_v1_ml_training_pb = require('../../app/mltraining/v1/ml_train
 goog.object.extend(proto, app_mltraining_v1_ml_training_pb);
 var app_packages_v1_packages_pb = require('../../app/packages/v1/packages_pb.js');
 goog.object.extend(proto, app_packages_v1_packages_pb);
+var app_v1_assistant_pb = require('../../app/v1/assistant_pb.js');
+goog.object.extend(proto, app_v1_assistant_pb);
 var common_v1_common_pb = require('../../common/v1/common_pb.js');
 goog.object.extend(proto, common_v1_common_pb);
 var google_protobuf_struct_pb = require('google-protobuf/google/protobuf/struct_pb.js');

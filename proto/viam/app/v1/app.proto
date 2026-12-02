@@ -4,6 +4,7 @@ package viam.app.v1;
 
 import "app/mltraining/v1/ml_training.proto";
 import "app/packages/v1/packages.proto";
+import "app/v1/assistant.proto";
 import "common/v1/common.proto";
 import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
@@ -351,6 +352,32 @@ service AppService {
 
   // Deletes a Firebase config JSON for a specific app id.
   rpc DeleteFirebaseConfig(DeleteFirebaseConfigRequest) returns (DeleteFirebaseConfigResponse);
+
+  // App assistant
+
+  // One turn of an App assistant conversation. Responses arrive as the model writes. The stream
+  // ends on complete or on client_tool.
+  rpc StreamAssistantTurn(StreamAssistantTurnRequest) returns (stream StreamAssistantTurnResponse);
+
+  // Stops the turn running in one of the caller's App assistant conversations. A tool call already
+  // running finishes; nothing after it starts. The stopped turn ends with
+  // ASSISTANT_STOP_REASON_STOPPED. Stopping a conversation with no turn running does nothing.
+  rpc StopAssistantTurn(StopAssistantTurnRequest) returns (StopAssistantTurnResponse);
+
+  // The caller's App assistant conversations.
+  rpc ListAssistantConversations(ListAssistantConversationsRequest) returns (ListAssistantConversationsResponse);
+
+  // One of the caller's App assistant conversations.
+  rpc GetAssistantConversation(GetAssistantConversationRequest) returns (GetAssistantConversationResponse);
+
+  // The models an App assistant conversation can use, in display order.
+  rpc ListAssistantModels(ListAssistantModelsRequest) returns (ListAssistantModelsResponse);
+
+  // Grades one of the caller's App assistant conversations. A conversation can be graded more than once.
+  rpc SubmitAssistantFeedback(SubmitAssistantFeedbackRequest) returns (SubmitAssistantFeedbackResponse);
+
+  // The month's AI cost for the organization that pays for a context, before any turn runs.
+  rpc GetAssistantUsage(GetAssistantUsageRequest) returns (GetAssistantUsageResponse);
 }
 
 enum OnlineState {
