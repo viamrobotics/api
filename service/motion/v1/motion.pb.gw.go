@@ -565,16 +565,16 @@ func request_MotionService_TempStreamArmJointPositions_0(ctx context.Context, ma
 	return stream, metadata, nil
 }
 
-func request_MotionService_StreamServo_0(ctx context.Context, marshaler runtime.Marshaler, client MotionServiceClient, req *http.Request, pathParams map[string]string) (MotionService_StreamServoClient, runtime.ServerMetadata, error) {
+func request_MotionService_StreamMove_0(ctx context.Context, marshaler runtime.Marshaler, client MotionServiceClient, req *http.Request, pathParams map[string]string) (MotionService_StreamMoveClient, runtime.ServerMetadata, error) {
 	var metadata runtime.ServerMetadata
-	stream, err := client.StreamServo(ctx)
+	stream, err := client.StreamMove(ctx)
 	if err != nil {
 		grpclog.Errorf("Failed to start streaming: %v", err)
 		return nil, metadata, err
 	}
 	dec := marshaler.NewDecoder(req.Body)
 	handleSend := func() error {
-		var protoReq StreamServoRequest
+		var protoReq StreamMoveRequest
 		err := dec.Decode(&protoReq)
 		if err == io.EOF {
 			return err
@@ -918,7 +918,7 @@ func RegisterMotionServiceHandlerServer(ctx context.Context, mux *runtime.ServeM
 		return
 	})
 
-	mux.Handle("POST", pattern_MotionService_StreamServo_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+	mux.Handle("POST", pattern_MotionService_StreamMove_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		err := status.Error(codes.Unimplemented, "streaming calls are not yet supported in the in-process transport")
 		_, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
 		runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
@@ -1192,25 +1192,25 @@ func RegisterMotionServiceHandlerClient(ctx context.Context, mux *runtime.ServeM
 
 	})
 
-	mux.Handle("POST", pattern_MotionService_StreamServo_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+	mux.Handle("POST", pattern_MotionService_StreamMove_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
 		var err error
 		var annotatedContext context.Context
-		annotatedContext, err = runtime.AnnotateContext(ctx, mux, req, "/viam.service.motion.v1.MotionService/StreamServo", runtime.WithHTTPPathPattern("/viam.service.motion.v1.MotionService/StreamServo"))
+		annotatedContext, err = runtime.AnnotateContext(ctx, mux, req, "/viam.service.motion.v1.MotionService/StreamMove", runtime.WithHTTPPathPattern("/viam.service.motion.v1.MotionService/StreamMove"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
 		}
-		resp, md, err := request_MotionService_StreamServo_0(annotatedContext, inboundMarshaler, client, req, pathParams)
+		resp, md, err := request_MotionService_StreamMove_0(annotatedContext, inboundMarshaler, client, req, pathParams)
 		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
 		if err != nil {
 			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
 			return
 		}
 
-		forward_MotionService_StreamServo_0(annotatedContext, mux, outboundMarshaler, w, req, func() (proto.Message, error) { return resp.Recv() }, mux.GetForwardResponseOptions()...)
+		forward_MotionService_StreamMove_0(annotatedContext, mux, outboundMarshaler, w, req, func() (proto.Message, error) { return resp.Recv() }, mux.GetForwardResponseOptions()...)
 
 	})
 
@@ -1278,7 +1278,7 @@ var (
 
 	pattern_MotionService_TempStreamArmJointPositions_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"viam.service.motion.v1.MotionService", "TempStreamArmJointPositions"}, ""))
 
-	pattern_MotionService_StreamServo_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"viam.service.motion.v1.MotionService", "StreamServo"}, ""))
+	pattern_MotionService_StreamMove_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"viam.service.motion.v1.MotionService", "StreamMove"}, ""))
 
 	pattern_MotionService_DoCommand_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3, 2, 4, 1, 0, 4, 1, 5, 5, 2, 6}, []string{"viam", "api", "v1", "service", "motion", "name", "do_command"}, ""))
 
@@ -1302,7 +1302,7 @@ var (
 
 	forward_MotionService_TempStreamArmJointPositions_0 = runtime.ForwardResponseStream
 
-	forward_MotionService_StreamServo_0 = runtime.ForwardResponseStream
+	forward_MotionService_StreamMove_0 = runtime.ForwardResponseStream
 
 	forward_MotionService_DoCommand_0 = runtime.ForwardResponseMessage
 
