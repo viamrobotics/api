@@ -26,7 +26,10 @@ service StateMachineService {
 
   // SendEvent delivers an external event. An event with no matching transition
   // in the current state or any ancestor is dropped and logged; the response
-  // then says handled: false. Events are never queued.
+  // then says handled: false. Events are never queued. A client that acts on
+  // a state it has just read sets expected_seq from that read, so an event
+  // meant for a state the machine has since left fails with ABORTED instead
+  // of matching the new state.
   rpc SendEvent(SendEventRequest) returns (SendEventResponse) {
     option (google.api.http) = {post: "/viam/api/v1/service/state_machine/{name}/event"};
   }
@@ -44,15 +47,10 @@ service StateMachineService {
     option (google.api.http) = {get: "/viam/api/v1/service/state_machine/{name}/definition"};
   }
 
-  // GetCurrentJobId returns the id of the machine's current job. A new job
-  // starts each time the machine enters its initial state from the outside:
-  // at startup and on Reset.
-  rpc GetCurrentJobId(GetCurrentJobIdRequest) returns (GetCurrentJobIdResponse) {
-    option (google.api.http) = {get: "/viam/api/v1/service/state_machine/{name}/job_id"};
-  }
-
-  // Stop cancels the current task and holds the machine in its current state
-  // until Reset or an event with a transition out.
+  // Stop cancels the current task, pauses the state's watchers and holds the
+  // machine in its current state. Only Reset, or an event sent through
+  // SendEvent with a transition out, moves it again. Stop on a machine that
+  // is already stopped or faulted changes nothing.
   rpc Stop(StopRequest) returns (StopResponse) {
     option (google.api.http) = {post: "/viam/api/v1/service/state_machine/{name}/stop"};
   }
@@ -79,11 +77,14 @@ enum Status {
   STATUS_UNSPECIFIED = 0;
   // The machine enters states and runs their tasks.
   STATUS_RUNNING = 1;
-  // Stop was called: the machine holds its state and runs nothing until Reset
-  // or an event with a transition out.
+  // Stop was called: the machine holds its state, its watchers are paused and
+  // it runs nothing until Reset or an event sent through SendEvent with a
+  // transition out.
   STATUS_STOPPED = 2;
   // A task returned an outcome no state handles, or would not cancel in time.
-  // The machine runs nothing until Reset or an event with a transition out.
+  // The machine holds its state, its watchers are paused and it runs nothing
+  // until Reset or an event sent through SendEvent with a transition out.
+  // Stop does not clear a fault.
   STATUS_FAULTED = 3;
 }
 
@@ -94,34 +95,42 @@ enum TransitionSource {
   TRANSITION_SOURCE_INITIAL = 1;
   // The task running in the from state returned the outcome named by trigger.
   TRANSITION_SOURCE_OUTCOME = 2;
-  // SendEvent, or a watcher, raised the event named by trigger.
+  // SendEvent raised the event named by trigger.
   TRANSITION_SOURCE_EVENT = 3;
   // The from state's timeout elapsed; trigger is "timeout".
   TRANSITION_SOURCE_TIMEOUT = 4;
-  // Stop held the machine; from and to are equal and trigger is "stop".
+  // Stop held the machine; from_path and to_path are equal and trigger is
+  // "stop".
   TRANSITION_SOURCE_STOP = 5;
   // Reset re-entered the initial state; trigger is "reset".
   TRANSITION_SOURCE_RESET = 6;
-  // The machine faulted; from and to are equal, trigger is "fault" and
-  // task_result carries the reason.
+  // The machine faulted; from_path and to_path are equal, trigger is "fault"
+  // and task_result carries the reason.
   TRANSITION_SOURCE_FAULT = 7;
+  // One of the active state's watchers raised the event named by trigger.
+  TRANSITION_SOURCE_WATCHER = 8;
 }
 
 // Transition is one recorded change of active state.
 message Transition {
   // The active state path before the transition. Empty for the initial entry.
-  repeated string from = 1;
+  repeated string from_path = 1;
   // The active state path after the transition.
-  repeated string to = 2;
+  repeated string to_path = 2;
   // The outcome or event name that caused it, or "initial", "timeout",
   // "stop", "reset" or "fault" as source says.
   string trigger = 3;
   google.protobuf.Timestamp timestamp = 4;
-  // The result of the task that was running in the from state, if it finished.
+  // The result of the task that was running in the from_path state, if it
+  // finished.
   viam.service.task.v1.Result task_result = 5;
   // What kind of thing caused the transition. An outcome name sent through
   // SendEvent is recorded as an event, so history shows the override.
   TransitionSource source = 6;
+  // The machine's sequence number once this transition was recorded. It
+  // increments by one per recorded transition over the machine's lifetime,
+  // across jobs, so it orders history and matches GetStateResponse.seq.
+  uint64 seq = 7;
 }
 
 // JobHistory is every retained transition of one job, oldest first. A job
@@ -153,6 +162,11 @@ message GetStateResponse {
   // The current job, read together with the state so the two cannot straddle
   // a Reset.
   string job_id = 6;
+  // The sequence number of the last recorded transition. It increments on
+  // every recorded transition, including stop, reset and fault, so it changes
+  // whenever the machine does. Pass it as SendEventRequest.expected_seq to
+  // send an event only if the machine is still where this read saw it.
+  uint64 seq = 7;
 }
 
 message SendEventRequest {
@@ -164,6 +178,10 @@ message SendEventRequest {
   // shallowly merged with this payload, payload keys winning, as its input.
   // The payload is not stored in the context: it reaches that one task only.
   google.protobuf.Struct payload = 3;
+  // If set and not equal to the machine's current seq, the call fails with
+  // ABORTED and nothing changes. Unset applies the event wherever the machine
+  // is, for events like an abort that must land regardless.
+  optional uint64 expected_seq = 4;
   // Additional arguments to the method
   google.protobuf.Struct extra = 99;
 }
@@ -173,6 +191,9 @@ message SendEventResponse {
   bool handled = 1;
   // The active state path after the event was processed.
   repeated string path = 2;
+  // The machine's seq after the event was processed. Equal to the request's
+  // expected_seq when handled is false.
+  uint64 seq = 3;
 }
 
 message GetHistoryRequest {
@@ -199,6 +220,29 @@ message GetDefinitionRequest {
   google.protobuf.Struct extra = 99;
 }
 
+// TransitionTargetKind is what a transition's target refers to.
+enum TransitionTargetKind {
+  TRANSITION_TARGET_KIND_UNSPECIFIED = 0;
+  // A state: path is its path from the root.
+  TRANSITION_TARGET_KIND_STATE = 1;
+  // "$history": path is the compound state whose last active child is
+  // re-entered.
+  TRANSITION_TARGET_KIND_HISTORY = 2;
+  // "$done": path is the compound state that exits, so its parent handles
+  // "done".
+  TRANSITION_TARGET_KIND_DONE = 3;
+}
+
+// TransitionTarget is where a transition goes, resolved by the server so
+// clients need not know how target names are scoped.
+message TransitionTarget {
+  TransitionTargetKind kind = 1;
+  // The path from the root of the state kind refers to.
+  repeated string path = 2;
+  // The target as written in config, e.g. "pour" or "$done".
+  string name = 3;
+}
+
 // StateDefinition is one state of the machine as configured.
 message StateDefinition {
   // The state's path from the root, e.g. ["auto", "pour", "picking_glass"].
@@ -206,9 +250,8 @@ message StateDefinition {
   // The child state entered first, for a compound state. Empty for a leaf.
   string initial = 2;
   // The triggers (task outcomes and event names) this state handles, mapped
-  // to the target state name as written in config ("$history" and "$done"
-  // are the special targets).
-  map<string, string> on = 3;
+  // to their resolved targets.
+  map<string, TransitionTarget> on = 3;
   // The task the state runs: a task resource's name, on which GetTaskStatus
   // can be called, or a built-in task type prefixed with "$" ("$wait_for").
   // Empty when the state runs none.
@@ -228,19 +271,9 @@ message GetDefinitionResponse {
   // through SendEvent forces the transition a task would have caused, and
   // history records it with source EVENT so the override is visible.
   repeated string events = 3;
-  // Triggers the machine handles at its top level, mapped to target state names.
-  map<string, string> on = 4;
-}
-
-message GetCurrentJobIdRequest {
-  // Name of the state machine service
-  string name = 1;
-  // Additional arguments to the method
-  google.protobuf.Struct extra = 99;
-}
-
-message GetCurrentJobIdResponse {
-  string job_id = 1;
+  // Triggers the machine handles at its top level, mapped to their resolved
+  // targets.
+  map<string, TransitionTarget> on = 4;
 }
 
 message StopRequest {

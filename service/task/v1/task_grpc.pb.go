@@ -33,8 +33,14 @@ type TaskServiceClient interface {
 	// under "error". Only one execution may be in flight per task resource; a
 	// concurrent Run fails with FAILED_PRECONDITION, which a state machine
 	// treats the same way, so two states must not share one task resource.
-	// Progress while it runs is read with GetTaskStatus.
+	// Progress while it runs is read with GetTaskStatus, and any client can end
+	// it early with Stop.
 	Run(ctx context.Context, in *RunRequest, opts ...grpc.CallOption) (*RunResponse, error)
+	// Stop cancels the execution in flight, if any, exactly as cancelling the
+	// Run call would: the task leaves the hardware in a safe state and Run
+	// returns the outcome "cancelled". It exists so a client that did not start
+	// the run can still end it. Stop on an idle task changes nothing.
+	Stop(ctx context.Context, in *StopRequest, opts ...grpc.CallOption) (*StopResponse, error)
 	// GetTaskStatus reports whether the task is idle or running, its progress
 	// and its last result. It never drives lifecycle; it exists so a UI or an
 	// agent can ask what is running without holding a Run call open.
@@ -56,6 +62,15 @@ func NewTaskServiceClient(cc grpc.ClientConnInterface) TaskServiceClient {
 func (c *taskServiceClient) Run(ctx context.Context, in *RunRequest, opts ...grpc.CallOption) (*RunResponse, error) {
 	out := new(RunResponse)
 	err := c.cc.Invoke(ctx, "/viam.service.task.v1.TaskService/Run", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *taskServiceClient) Stop(ctx context.Context, in *StopRequest, opts ...grpc.CallOption) (*StopResponse, error) {
+	out := new(StopResponse)
+	err := c.cc.Invoke(ctx, "/viam.service.task.v1.TaskService/Stop", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -103,8 +118,14 @@ type TaskServiceServer interface {
 	// under "error". Only one execution may be in flight per task resource; a
 	// concurrent Run fails with FAILED_PRECONDITION, which a state machine
 	// treats the same way, so two states must not share one task resource.
-	// Progress while it runs is read with GetTaskStatus.
+	// Progress while it runs is read with GetTaskStatus, and any client can end
+	// it early with Stop.
 	Run(context.Context, *RunRequest) (*RunResponse, error)
+	// Stop cancels the execution in flight, if any, exactly as cancelling the
+	// Run call would: the task leaves the hardware in a safe state and Run
+	// returns the outcome "cancelled". It exists so a client that did not start
+	// the run can still end it. Stop on an idle task changes nothing.
+	Stop(context.Context, *StopRequest) (*StopResponse, error)
 	// GetTaskStatus reports whether the task is idle or running, its progress
 	// and its last result. It never drives lifecycle; it exists so a UI or an
 	// agent can ask what is running without holding a Run call open.
@@ -122,6 +143,9 @@ type UnimplementedTaskServiceServer struct {
 
 func (UnimplementedTaskServiceServer) Run(context.Context, *RunRequest) (*RunResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Run not implemented")
+}
+func (UnimplementedTaskServiceServer) Stop(context.Context, *StopRequest) (*StopResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Stop not implemented")
 }
 func (UnimplementedTaskServiceServer) GetTaskStatus(context.Context, *GetTaskStatusRequest) (*GetTaskStatusResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetTaskStatus not implemented")
@@ -159,6 +183,24 @@ func _TaskService_Run_Handler(srv interface{}, ctx context.Context, dec func(int
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(TaskServiceServer).Run(ctx, req.(*RunRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TaskService_Stop_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StopRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TaskServiceServer).Stop(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/viam.service.task.v1.TaskService/Stop",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TaskServiceServer).Stop(ctx, req.(*StopRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -227,6 +269,10 @@ var TaskService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Run",
 			Handler:    _TaskService_Run_Handler,
+		},
+		{
+			MethodName: "Stop",
+			Handler:    _TaskService_Stop_Handler,
 		},
 		{
 			MethodName: "GetTaskStatus",

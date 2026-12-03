@@ -25,9 +25,18 @@ service TaskService {
   // under "error". Only one execution may be in flight per task resource; a
   // concurrent Run fails with FAILED_PRECONDITION, which a state machine
   // treats the same way, so two states must not share one task resource.
-  // Progress while it runs is read with GetTaskStatus.
+  // Progress while it runs is read with GetTaskStatus, and any client can end
+  // it early with Stop.
   rpc Run(RunRequest) returns (RunResponse) {
     option (google.api.http) = {post: "/viam/api/v1/service/task/{name}/run"};
+  }
+
+  // Stop cancels the execution in flight, if any, exactly as cancelling the
+  // Run call would: the task leaves the hardware in a safe state and Run
+  // returns the outcome "cancelled". It exists so a client that did not start
+  // the run can still end it. Stop on an idle task changes nothing.
+  rpc Stop(StopRequest) returns (StopResponse) {
+    option (google.api.http) = {post: "/viam/api/v1/service/task/{name}/stop"};
   }
 
   // GetTaskStatus reports whether the task is idle or running, its progress
@@ -59,8 +68,8 @@ enum Phase {
 message Progress {
   // A human readable description of what the task is doing right now.
   string message = 1;
-  // Fraction complete in [0, 1]. 0 when the task cannot estimate progress.
-  double fraction = 2;
+  // Fraction complete in [0, 1]. Unset when the task cannot estimate progress.
+  optional double fraction = 2;
 }
 
 // Result is the terminal outcome of one execution.
@@ -89,6 +98,15 @@ message RunRequest {
 message RunResponse {
   Result result = 1;
 }
+
+message StopRequest {
+  // Name of the task service
+  string name = 1;
+  // Additional arguments to the method
+  google.protobuf.Struct extra = 99;
+}
+
+message StopResponse {}
 
 message GetTaskStatusRequest {
   // Name of the task service
