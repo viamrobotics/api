@@ -58,9 +58,9 @@ type MotionServiceClient interface {
 	// This method and its associated types are named as Temp because this API is
 	// under active development, and its current shape should not be depended on.
 	TempStreamArmJointPositions(ctx context.Context, opts ...grpc.CallOption) (MotionService_TempStreamArmJointPositionsClient, error)
-	// StreamServo runs one Cartesian servo session on one arm for the life of the stream.
-	// The first request must be Init; every later request is an Update. See StreamServoRequest.
-	StreamServo(ctx context.Context, opts ...grpc.CallOption) (MotionService_StreamServoClient, error)
+	// StreamMove runs one Cartesian streaming session on one arm for the life of the stream.
+	// The first request must be Init; every later request is an Update. See StreamMoveRequest.
+	StreamMove(ctx context.Context, opts ...grpc.CallOption) (MotionService_StreamMoveClient, error)
 	// DoCommand sends/receives arbitrary commands
 	DoCommand(ctx context.Context, in *v1.DoCommandRequest, opts ...grpc.CallOption) (*v1.DoCommandResponse, error)
 	// GetStatus returns the status of the resource
@@ -170,31 +170,31 @@ func (x *motionServiceTempStreamArmJointPositionsClient) Recv() (*TempStreamArmJ
 	return m, nil
 }
 
-func (c *motionServiceClient) StreamServo(ctx context.Context, opts ...grpc.CallOption) (MotionService_StreamServoClient, error) {
-	stream, err := c.cc.NewStream(ctx, &MotionService_ServiceDesc.Streams[1], "/viam.service.motion.v1.MotionService/StreamServo", opts...)
+func (c *motionServiceClient) StreamMove(ctx context.Context, opts ...grpc.CallOption) (MotionService_StreamMoveClient, error) {
+	stream, err := c.cc.NewStream(ctx, &MotionService_ServiceDesc.Streams[1], "/viam.service.motion.v1.MotionService/StreamMove", opts...)
 	if err != nil {
 		return nil, err
 	}
-	x := &motionServiceStreamServoClient{stream}
+	x := &motionServiceStreamMoveClient{stream}
 	return x, nil
 }
 
-type MotionService_StreamServoClient interface {
-	Send(*StreamServoRequest) error
-	Recv() (*StreamServoResponse, error)
+type MotionService_StreamMoveClient interface {
+	Send(*StreamMoveRequest) error
+	Recv() (*StreamMoveResponse, error)
 	grpc.ClientStream
 }
 
-type motionServiceStreamServoClient struct {
+type motionServiceStreamMoveClient struct {
 	grpc.ClientStream
 }
 
-func (x *motionServiceStreamServoClient) Send(m *StreamServoRequest) error {
+func (x *motionServiceStreamMoveClient) Send(m *StreamMoveRequest) error {
 	return x.ClientStream.SendMsg(m)
 }
 
-func (x *motionServiceStreamServoClient) Recv() (*StreamServoResponse, error) {
-	m := new(StreamServoResponse)
+func (x *motionServiceStreamMoveClient) Recv() (*StreamMoveResponse, error) {
+	m := new(StreamMoveResponse)
 	if err := x.ClientStream.RecvMsg(m); err != nil {
 		return nil, err
 	}
@@ -258,9 +258,9 @@ type MotionServiceServer interface {
 	// This method and its associated types are named as Temp because this API is
 	// under active development, and its current shape should not be depended on.
 	TempStreamArmJointPositions(MotionService_TempStreamArmJointPositionsServer) error
-	// StreamServo runs one Cartesian servo session on one arm for the life of the stream.
-	// The first request must be Init; every later request is an Update. See StreamServoRequest.
-	StreamServo(MotionService_StreamServoServer) error
+	// StreamMove runs one Cartesian streaming session on one arm for the life of the stream.
+	// The first request must be Init; every later request is an Update. See StreamMoveRequest.
+	StreamMove(MotionService_StreamMoveServer) error
 	// DoCommand sends/receives arbitrary commands
 	DoCommand(context.Context, *v1.DoCommandRequest) (*v1.DoCommandResponse, error)
 	// GetStatus returns the status of the resource
@@ -296,8 +296,8 @@ func (UnimplementedMotionServiceServer) GetPlan(context.Context, *GetPlanRequest
 func (UnimplementedMotionServiceServer) TempStreamArmJointPositions(MotionService_TempStreamArmJointPositionsServer) error {
 	return status.Errorf(codes.Unimplemented, "method TempStreamArmJointPositions not implemented")
 }
-func (UnimplementedMotionServiceServer) StreamServo(MotionService_StreamServoServer) error {
-	return status.Errorf(codes.Unimplemented, "method StreamServo not implemented")
+func (UnimplementedMotionServiceServer) StreamMove(MotionService_StreamMoveServer) error {
+	return status.Errorf(codes.Unimplemented, "method StreamMove not implemented")
 }
 func (UnimplementedMotionServiceServer) DoCommand(context.Context, *v1.DoCommandRequest) (*v1.DoCommandResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DoCommand not implemented")
@@ -470,26 +470,26 @@ func (x *motionServiceTempStreamArmJointPositionsServer) Recv() (*TempStreamArmJ
 	return m, nil
 }
 
-func _MotionService_StreamServo_Handler(srv interface{}, stream grpc.ServerStream) error {
-	return srv.(MotionServiceServer).StreamServo(&motionServiceStreamServoServer{stream})
+func _MotionService_StreamMove_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(MotionServiceServer).StreamMove(&motionServiceStreamMoveServer{stream})
 }
 
-type MotionService_StreamServoServer interface {
-	Send(*StreamServoResponse) error
-	Recv() (*StreamServoRequest, error)
+type MotionService_StreamMoveServer interface {
+	Send(*StreamMoveResponse) error
+	Recv() (*StreamMoveRequest, error)
 	grpc.ServerStream
 }
 
-type motionServiceStreamServoServer struct {
+type motionServiceStreamMoveServer struct {
 	grpc.ServerStream
 }
 
-func (x *motionServiceStreamServoServer) Send(m *StreamServoResponse) error {
+func (x *motionServiceStreamMoveServer) Send(m *StreamMoveResponse) error {
 	return x.ServerStream.SendMsg(m)
 }
 
-func (x *motionServiceStreamServoServer) Recv() (*StreamServoRequest, error) {
-	m := new(StreamServoRequest)
+func (x *motionServiceStreamMoveServer) Recv() (*StreamMoveRequest, error) {
+	m := new(StreamMoveRequest)
 	if err := x.ServerStream.RecvMsg(m); err != nil {
 		return nil, err
 	}
@@ -584,8 +584,8 @@ var MotionService_ServiceDesc = grpc.ServiceDesc{
 			ClientStreams: true,
 		},
 		{
-			StreamName:    "StreamServo",
-			Handler:       _MotionService_StreamServo_Handler,
+			StreamName:    "StreamMove",
+			Handler:       _MotionService_StreamMove_Handler,
 			ServerStreams: true,
 			ClientStreams: true,
 		},
