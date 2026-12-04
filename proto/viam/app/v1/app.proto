@@ -1588,6 +1588,8 @@ message FileVersion {
   google.protobuf.Timestamp created_on = 2;
 }
 
+// Metadata of a registry item whose type is PACKAGE_TYPE_ARCHIVE: files to deploy to machines.
+// Each version is an archive package.
 message FileMetadata {
   // A list of package versions for a file registry item
   repeated FileVersion versions = 1;

@@ -12113,6 +12113,8 @@ func (x *FileVersion) GetCreatedOn() *timestamppb.Timestamp {
 	return nil
 }
 
+// Metadata of a registry item whose type is PACKAGE_TYPE_ARCHIVE: files to deploy to machines.
+// Each version is an archive package.
 type FileMetadata struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache

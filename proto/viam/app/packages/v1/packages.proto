@@ -40,9 +40,6 @@ enum PackageType {
   PACKAGE_TYPE_MODULE = 3;
   PACKAGE_TYPE_SLAM_MAP = 4;
   PACKAGE_TYPE_ML_TRAINING = 5;
-  // A registry item holding arbitrary files to deploy to machines. Machines receive it as an
-  // archive: a machine config references a file package with the "archive" package type.
-  PACKAGE_TYPE_FILE = 6;
 }
 
 message FileInfo {
