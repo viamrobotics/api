@@ -59,6 +59,15 @@ type AudioOutServiceGetGeometries = {
   readonly responseType: typeof common_v1_common_pb.GetGeometriesResponse;
 };
 
+type AudioOutServiceGet3DModels = {
+  readonly methodName: string;
+  readonly service: typeof AudioOutService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof common_v1_common_pb.Get3DModelsRequest;
+  readonly responseType: typeof common_v1_common_pb.Get3DModelsResponse;
+};
+
 export class AudioOutService {
   static readonly serviceName: string;
   static readonly Play: AudioOutServicePlay;
@@ -67,6 +76,7 @@ export class AudioOutService {
   static readonly DoCommand: AudioOutServiceDoCommand;
   static readonly GetStatus: AudioOutServiceGetStatus;
   static readonly GetGeometries: AudioOutServiceGetGeometries;
+  static readonly Get3DModels: AudioOutServiceGet3DModels;
 }
 
 export type ServiceError = { message: string, code: number; metadata: grpc.Metadata }
@@ -146,6 +156,15 @@ export class AudioOutServiceClient {
   getGeometries(
     requestMessage: common_v1_common_pb.GetGeometriesRequest,
     callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.GetGeometriesResponse|null) => void
+  ): UnaryResponse;
+  get3DModels(
+    requestMessage: common_v1_common_pb.Get3DModelsRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.Get3DModelsResponse|null) => void
+  ): UnaryResponse;
+  get3DModels(
+    requestMessage: common_v1_common_pb.Get3DModelsRequest,
+    callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.Get3DModelsResponse|null) => void
   ): UnaryResponse;
 }
 
