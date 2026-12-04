@@ -5465,6 +5465,54 @@ export namespace MLModelMetadata {
   }
 }
 
+export class FileVersion extends jspb.Message {
+  getVersion(): string;
+  setVersion(value: string): void;
+
+  hasCreatedOn(): boolean;
+  clearCreatedOn(): void;
+  getCreatedOn(): google_protobuf_timestamp_pb.Timestamp | undefined;
+  setCreatedOn(value?: google_protobuf_timestamp_pb.Timestamp): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): FileVersion.AsObject;
+  static toObject(includeInstance: boolean, msg: FileVersion): FileVersion.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: FileVersion, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): FileVersion;
+  static deserializeBinaryFromReader(message: FileVersion, reader: jspb.BinaryReader): FileVersion;
+}
+
+export namespace FileVersion {
+  export type AsObject = {
+    version: string,
+    createdOn?: google_protobuf_timestamp_pb.Timestamp.AsObject,
+  }
+}
+
+export class FileMetadata extends jspb.Message {
+  clearVersionsList(): void;
+  getVersionsList(): Array<FileVersion>;
+  setVersionsList(value: Array<FileVersion>): void;
+  addVersions(value?: FileVersion, index?: number): FileVersion;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): FileMetadata.AsObject;
+  static toObject(includeInstance: boolean, msg: FileMetadata): FileMetadata.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: FileMetadata, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): FileMetadata;
+  static deserializeBinaryFromReader(message: FileMetadata, reader: jspb.BinaryReader): FileMetadata;
+}
+
+export namespace FileMetadata {
+  export type AsObject = {
+    versionsList: Array<FileVersion.AsObject>,
+  }
+}
+
 export class MLTrainingVersion extends jspb.Message {
   getVersion(): string;
   setVersion(value: string): void;
@@ -5664,6 +5712,11 @@ export class RegistryItem extends jspb.Message {
   getMlTrainingMetadata(): MLTrainingMetadata | undefined;
   setMlTrainingMetadata(value?: MLTrainingMetadata): void;
 
+  hasFileMetadata(): boolean;
+  clearFileMetadata(): void;
+  getFileMetadata(): FileMetadata | undefined;
+  setFileMetadata(value?: FileMetadata): void;
+
   hasCreatedAt(): boolean;
   clearCreatedAt(): void;
   getCreatedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
@@ -5712,6 +5765,7 @@ export namespace RegistryItem {
     moduleMetadata?: ModuleMetadata.AsObject,
     mlModelMetadata?: MLModelMetadata.AsObject,
     mlTrainingMetadata?: MLTrainingMetadata.AsObject,
+    fileMetadata?: FileMetadata.AsObject,
     createdAt?: google_protobuf_timestamp_pb.Timestamp.AsObject,
     updatedAt?: google_protobuf_timestamp_pb.Timestamp.AsObject,
     deprecatedStatus?: DeprecatedStatus.AsObject,
@@ -5723,6 +5777,7 @@ export namespace RegistryItem {
     MODULE_METADATA = 11,
     ML_MODEL_METADATA = 12,
     ML_TRAINING_METADATA = 18,
+    FILE_METADATA = 20,
   }
 }
 
