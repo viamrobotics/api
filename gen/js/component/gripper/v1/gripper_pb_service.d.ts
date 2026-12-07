@@ -122,6 +122,15 @@ type GripperServiceGetGeometries = {
   readonly responseType: typeof common_v1_common_pb.GetGeometriesResponse;
 };
 
+type GripperServiceGet3DModels = {
+  readonly methodName: string;
+  readonly service: typeof GripperService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof common_v1_common_pb.Get3DModelsRequest;
+  readonly responseType: typeof common_v1_common_pb.Get3DModelsResponse;
+};
+
 type GripperServiceGetKinematics = {
   readonly methodName: string;
   readonly service: typeof GripperService;
@@ -146,6 +155,7 @@ export class GripperService {
   static readonly DoCommand: GripperServiceDoCommand;
   static readonly GetStatus: GripperServiceGetStatus;
   static readonly GetGeometries: GripperServiceGetGeometries;
+  static readonly Get3DModels: GripperServiceGet3DModels;
   static readonly GetKinematics: GripperServiceGetKinematics;
 }
 
@@ -297,6 +307,15 @@ export class GripperServiceClient {
   getGeometries(
     requestMessage: common_v1_common_pb.GetGeometriesRequest,
     callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.GetGeometriesResponse|null) => void
+  ): UnaryResponse;
+  get3DModels(
+    requestMessage: common_v1_common_pb.Get3DModelsRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.Get3DModelsResponse|null) => void
+  ): UnaryResponse;
+  get3DModels(
+    requestMessage: common_v1_common_pb.Get3DModelsRequest,
+    callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.Get3DModelsResponse|null) => void
   ): UnaryResponse;
   getKinematics(
     requestMessage: common_v1_common_pb.GetKinematicsRequest,

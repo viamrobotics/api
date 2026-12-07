@@ -91,6 +91,11 @@ service GripperService {
     option (google.api.http) = {get: "/viam/api/v1/component/gripper/{name}/geometries"};
   }
 
+  // Get3DModels returns the 3D models of the component
+  rpc Get3DModels(common.v1.Get3DModelsRequest) returns (common.v1.Get3DModelsResponse) {
+    option (google.api.http) = {get: "/viam/api/v1/component/gripper/{name}/3d_models"};
+  }
+
   // GetKinematics returns the kinematics file for the component
   rpc GetKinematics(common.v1.GetKinematicsRequest) returns (common.v1.GetKinematicsResponse) {
     option (google.api.http) = {get: "/viam/api/v1/component/gripper/{name}/kinematics"};
