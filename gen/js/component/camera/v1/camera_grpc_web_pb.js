@@ -451,5 +451,66 @@ proto.viam.component.camera.v1.CameraServicePromiseClient.prototype.getGeometrie
 };
 
 
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.viam.common.v1.Get3DModelsRequest,
+ *   !proto.viam.common.v1.Get3DModelsResponse>}
+ */
+const methodDescriptor_CameraService_Get3DModels = new grpc.web.MethodDescriptor(
+  '/viam.component.camera.v1.CameraService/Get3DModels',
+  grpc.web.MethodType.UNARY,
+  common_v1_common_pb.Get3DModelsRequest,
+  common_v1_common_pb.Get3DModelsResponse,
+  /**
+   * @param {!proto.viam.common.v1.Get3DModelsRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  common_v1_common_pb.Get3DModelsResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.viam.common.v1.Get3DModelsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.viam.common.v1.Get3DModelsResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.viam.common.v1.Get3DModelsResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.viam.component.camera.v1.CameraServiceClient.prototype.get3DModels =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/viam.component.camera.v1.CameraService/Get3DModels',
+      request,
+      metadata || {},
+      methodDescriptor_CameraService_Get3DModels,
+      callback);
+};
+
+
+/**
+ * @param {!proto.viam.common.v1.Get3DModelsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.viam.common.v1.Get3DModelsResponse>}
+ *     Promise that resolves to the response
+ */
+proto.viam.component.camera.v1.CameraServicePromiseClient.prototype.get3DModels =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/viam.component.camera.v1.CameraService/Get3DModels',
+      request,
+      metadata || {},
+      methodDescriptor_CameraService_Get3DModels);
+};
+
+
 module.exports = proto.viam.component.camera.v1;
 
