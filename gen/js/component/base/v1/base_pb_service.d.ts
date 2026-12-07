@@ -86,6 +86,15 @@ type BaseServiceGetGeometries = {
   readonly responseType: typeof common_v1_common_pb.GetGeometriesResponse;
 };
 
+type BaseServiceGet3DModels = {
+  readonly methodName: string;
+  readonly service: typeof BaseService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof common_v1_common_pb.Get3DModelsRequest;
+  readonly responseType: typeof common_v1_common_pb.Get3DModelsResponse;
+};
+
 type BaseServiceGetProperties = {
   readonly methodName: string;
   readonly service: typeof BaseService;
@@ -106,6 +115,7 @@ export class BaseService {
   static readonly DoCommand: BaseServiceDoCommand;
   static readonly GetStatus: BaseServiceGetStatus;
   static readonly GetGeometries: BaseServiceGetGeometries;
+  static readonly Get3DModels: BaseServiceGet3DModels;
   static readonly GetProperties: BaseServiceGetProperties;
 }
 
@@ -221,6 +231,15 @@ export class BaseServiceClient {
   getGeometries(
     requestMessage: common_v1_common_pb.GetGeometriesRequest,
     callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.GetGeometriesResponse|null) => void
+  ): UnaryResponse;
+  get3DModels(
+    requestMessage: common_v1_common_pb.Get3DModelsRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.Get3DModelsResponse|null) => void
+  ): UnaryResponse;
+  get3DModels(
+    requestMessage: common_v1_common_pb.Get3DModelsRequest,
+    callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.Get3DModelsResponse|null) => void
   ): UnaryResponse;
   getProperties(
     requestMessage: component_base_v1_base_pb.GetPropertiesRequest,
