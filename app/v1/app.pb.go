@@ -13135,13 +13135,15 @@ type ListRegistryItemsRequest struct {
 	unknownFields protoimpl.UnknownFields
 
 	// The id of the organization to return registry items for.
-	OrganizationId *string              `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3,oneof" json:"organization_id,omitempty"`
-	Types          []v12.PackageType    `protobuf:"varint,2,rep,packed,name=types,proto3,enum=viam.app.packages.v1.PackageType" json:"types,omitempty"`
-	Visibilities   []Visibility         `protobuf:"varint,3,rep,packed,name=visibilities,proto3,enum=viam.app.v1.Visibility" json:"visibilities,omitempty"`
-	Platforms      []string             `protobuf:"bytes,4,rep,name=platforms,proto3" json:"platforms,omitempty"`
-	Statuses       []RegistryItemStatus `protobuf:"varint,5,rep,packed,name=statuses,proto3,enum=viam.app.v1.RegistryItemStatus" json:"statuses,omitempty"`
-	SearchTerm     *string              `protobuf:"bytes,6,opt,name=search_term,json=searchTerm,proto3,oneof" json:"search_term,omitempty"`
-	PageToken      *string              `protobuf:"bytes,7,opt,name=page_token,json=pageToken,proto3,oneof" json:"page_token,omitempty"`
+	OrganizationId *string `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3,oneof" json:"organization_id,omitempty"`
+	// The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+	// file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+	Types        []v12.PackageType    `protobuf:"varint,2,rep,packed,name=types,proto3,enum=viam.app.packages.v1.PackageType" json:"types,omitempty"`
+	Visibilities []Visibility         `protobuf:"varint,3,rep,packed,name=visibilities,proto3,enum=viam.app.v1.Visibility" json:"visibilities,omitempty"`
+	Platforms    []string             `protobuf:"bytes,4,rep,name=platforms,proto3" json:"platforms,omitempty"`
+	Statuses     []RegistryItemStatus `protobuf:"varint,5,rep,packed,name=statuses,proto3,enum=viam.app.v1.RegistryItemStatus" json:"statuses,omitempty"`
+	SearchTerm   *string              `protobuf:"bytes,6,opt,name=search_term,json=searchTerm,proto3,oneof" json:"search_term,omitempty"`
+	PageToken    *string              `protobuf:"bytes,7,opt,name=page_token,json=pageToken,proto3,oneof" json:"page_token,omitempty"`
 	// One or more public namespaces to return results for.
 	PublicNamespaces             []string           `protobuf:"bytes,8,rep,name=public_namespaces,json=publicNamespaces,proto3" json:"public_namespaces,omitempty"`
 	IncludeMarkdownDocumentation *bool              `protobuf:"varint,9,opt,name=include_markdown_documentation,json=includeMarkdownDocumentation,proto3,oneof" json:"include_markdown_documentation,omitempty"`
