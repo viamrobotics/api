@@ -1583,6 +1583,18 @@ message MLModelMetadata {
   repeated string deployment_modular_resources = 5;
 }
 
+message FileVersion {
+  string version = 1;
+  google.protobuf.Timestamp created_on = 2;
+}
+
+// Metadata of a registry item whose type is PACKAGE_TYPE_ARCHIVE: files to deploy to machines.
+// Each version is an archive package.
+message FileMetadata {
+  // A list of package versions for a file registry item
+  repeated FileVersion versions = 1;
+}
+
 message MLTrainingVersion {
   string version = 1;
   google.protobuf.Timestamp created_on = 2;
@@ -1682,6 +1694,7 @@ message RegistryItem {
     ModuleMetadata module_metadata = 11;
     MLModelMetadata ml_model_metadata = 12;
     MLTrainingMetadata ml_training_metadata = 18;
+    FileMetadata file_metadata = 20;
   }
 
   // When the item was created
@@ -1748,6 +1761,8 @@ enum RegistryItemStatus {
 message ListRegistryItemsRequest {
   // The id of the organization to return registry items for.
   optional string organization_id = 1;
+  // The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+  // file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
   repeated viam.app.packages.v1.PackageType types = 2;
   repeated Visibility visibilities = 3;
   repeated string platforms = 4;
