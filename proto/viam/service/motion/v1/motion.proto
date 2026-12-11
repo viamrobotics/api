@@ -70,6 +70,10 @@ service MotionService {
   // under active development, and its current shape should not be depended on.
   rpc TempStreamArmJointPositions(stream TempStreamArmJointPositionsRequest) returns (stream TempStreamArmJointPositionsResponse);
 
+  // StreamMove runs one Cartesian streaming session on one arm for the life of the stream.
+  // The first request must be Init; every later request is an Update. See StreamMoveRequest.
+  rpc StreamMove(stream StreamMoveRequest) returns (stream StreamMoveResponse);
+
   // DoCommand sends/receives arbitrary commands
   rpc DoCommand(common.v1.DoCommandRequest) returns (common.v1.DoCommandResponse) {
     option (google.api.http) = {post: "/viam/api/v1/service/motion/{name}/do_command"};
@@ -474,4 +478,82 @@ message TempStreamArmJointPositionsResponse {
   // motion_side_current_runway_ms is sent once per target, right after the service adds it. It is how much
   // motion, in milliseconds, the service has accepted but not yet handed to the arm at that moment.
   optional int32 motion_side_current_runway_ms = 1;
+}
+
+// Why the session is not tracking the command at full rate. Several can hold at once.
+enum StreamMoveLimit {
+  STREAM_MOVE_LIMIT_UNSPECIFIED = 0;
+  STREAM_MOVE_LIMIT_JOINT_POSITION = 1; // braking for, or holding at, a joint position limit
+  STREAM_MOVE_LIMIT_JOINT_SPEED = 2; // a joint velocity or acceleration limit scaled the step
+  STREAM_MOVE_LIMIT_TCP_SPEED = 3; // the linear or angular TCP speed limit capped the command
+  STREAM_MOVE_LIMIT_SINGULARITY = 4; // damping near a singularity slowed the step
+  // Reserved: STREAM_MOVE_LIMIT_OBSTACLE, if collision enters the loop.
+}
+
+enum StreamMoveState {
+  STREAM_MOVE_STATE_UNSPECIFIED = 0;
+  STREAM_MOVE_STATE_RUNNING = 1; // tracking
+  STREAM_MOVE_STATE_CONVERGED = 2; // at the target; before the first one, holding the start pose
+  STREAM_MOVE_STATE_STALLED = 3; // limit-bound or singular; best effort
+  STREAM_MOVE_STATE_STOPPED = 4; // the client closed the stream, or Move, Stop or StopPlan took the arm
+  STREAM_MOVE_STATE_STOPPED_TIMEOUT = 5; // dead-man fired
+  STREAM_MOVE_STATE_FAULTED = 6; // arm or kinematics error, or the arm ended its stream
+}
+
+message StreamMoveRequest {
+  string name = 1; // the motion service
+  oneof message {
+    Init init = 2; // exactly once, first
+    Update update = 3; // any number of times after Init
+  }
+
+  message Init {
+    string component_name = 1; // the arm
+    // May only tighten what the arm reports; required for any limit the arm leaves unset,
+    // including the TCP linear speed limit.
+    viam.component.arm.v1.MoveOptions limits = 3;
+    optional double max_angular_vel_degs_per_sec = 4; // MoveOptions has no angular TCP limit
+    optional uint32 timeout_ms = 5; // dead-man, default 2000, max 10000
+    optional double max_target_step_mm = 6; // opt-in, off by default
+    optional double max_target_step_deg = 7; // opt-in, off by default
+    google.protobuf.Struct extra = 99;
+  }
+
+  // One command; latest wins. With pose set, it is a pose target and any velocity is the target's
+  // own velocity (feed-forward). With pose unset, it is a velocity command. With neither set, the
+  // stream ends with InvalidArgument. An unset velocity vector is zero.
+  message Update {
+    viam.common.v1.Pose pose = 1;
+    viam.common.v1.Vector3 linear_mm_per_sec = 2;
+    viam.common.v1.Vector3 angular_degs_per_sec = 3;
+    string frame = 4; // for pose and velocity alike; empty is world, as for PoseInFrame
+  }
+}
+
+message StreamMoveResponse {
+  oneof message {
+    Started started = 1; // exactly once, first
+    Status status = 2;
+  }
+
+  // The session is live and the arm's stream is open. Carries the effective limits.
+  message Started {
+    viam.component.arm.v1.MoveOptions limits = 1;
+    double max_angular_vel_degs_per_sec = 2;
+    uint32 timeout_ms = 3;
+    double rate_hz = 4; // the loop's tick rate: 50, or the arm's operating_freq_hz if lower
+  }
+
+  message Status {
+    StreamMoveState state = 1;
+    double err_mm = 2; // measured tool pose vs the current target
+    double err_deg = 3; // tool-axis angle in the pointing task
+    // Set when this Status acknowledges an Update: its 1-based position on the stream.
+    // Absent on a Status sent for a state change.
+    optional uint64 ack = 4;
+    // Set on an acknowledgement when the Update was rejected; the session keeps its last command.
+    optional string rejected = 5;
+    // What limited the last tick; empty when nothing did.
+    repeated StreamMoveLimit limited_by = 6;
+  }
 }
