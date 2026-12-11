@@ -1,0 +1,213 @@
+syntax = "proto3";
+
+package viam.component.jointgroup.v1;
+
+import "common/v1/common.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/struct.proto";
+
+option go_package = "go.viam.com/api/component/jointgroup/v1";
+option java_package = "com.viam.component.jointgroup.v1";
+
+// A JointGroupService services jointed chains that have no end effector of their own,
+// such as a humanoid's head, torso or legs, or a pan-tilt mount. Joints are addressed
+// by position, in the order GetKinematics lists them in its model's joints.
+service JointGroupService {
+  // GetJointPositions returns the position of every joint in the group
+  rpc GetJointPositions(GetJointPositionsRequest) returns (GetJointPositionsResponse) {
+    option (google.api.http) = {get: "/viam/api/v1/component/joint_group/{name}/joint_positions"};
+  }
+
+  // MoveToJointPositions moves every joint in the group to the given positions.
+  // This will block until done or a new operation cancels this one
+  rpc MoveToJointPositions(MoveToJointPositionsRequest) returns (MoveToJointPositionsResponse) {
+    option (common.v1.safety_heartbeat_monitored) = true;
+    option (google.api.http) = {put: "/viam/api/v1/component/joint_group/{name}/joint_positions"};
+  }
+
+  // MoveThroughJointPositions moves the group through the given positions in order,
+  // obeying the given velocity and acceleration limits.
+  // This will block until done or a new operation cancels this one
+  rpc MoveThroughJointPositions(MoveThroughJointPositionsRequest) returns (MoveThroughJointPositionsResponse) {
+    option (common.v1.safety_heartbeat_monitored) = true;
+    option (google.api.http) = {post: "/viam/api/v1/component/joint_group/{name}/move_through_joint_positions"};
+  }
+
+  // MoveThroughJointPositionsStreamed moves the group along a trajectory streamed in batches
+  rpc MoveThroughJointPositionsStreamed(stream MoveThroughJointPositionsStreamedRequest) returns (stream MoveThroughJointPositionsStreamedResponse) {
+    option (common.v1.safety_heartbeat_monitored) = true;
+  }
+
+  // Stop stops the group
+  rpc Stop(StopRequest) returns (StopResponse) {
+    option (google.api.http) = {post: "/viam/api/v1/component/joint_group/{name}/stop"};
+  }
+
+  // IsMoving reports if the group is in motion
+  rpc IsMoving(IsMovingRequest) returns (IsMovingResponse) {
+    option (google.api.http) = {get: "/viam/api/v1/component/joint_group/{name}/is_moving"};
+  }
+
+  // DoCommand sends/receives arbitrary commands
+  rpc DoCommand(common.v1.DoCommandRequest) returns (common.v1.DoCommandResponse) {
+    option (google.api.http) = {post: "/viam/api/v1/component/joint_group/{name}/do_command"};
+  }
+
+  // GetStatus returns the status of the resource
+  rpc GetStatus(common.v1.GetStatusRequest) returns (common.v1.GetStatusResponse) {
+    option (google.api.http) = {get: "/viam/api/v1/component/joint_group/{name}/get_status"};
+  }
+
+  // GetKinematics returns the kinematics of the group. Its model's joints list the
+  // group's joints in the order every JointPositions uses, with their types, axes and limits
+  rpc GetKinematics(common.v1.GetKinematicsRequest) returns (common.v1.GetKinematicsResponse) {
+    option (google.api.http) = {get: "/viam/api/v1/component/joint_group/{name}/kinematics"};
+  }
+
+  // GetGeometries returns the geometries of the group in their current configuration
+  rpc GetGeometries(common.v1.GetGeometriesRequest) returns (common.v1.GetGeometriesResponse) {
+    option (google.api.http) = {get: "/viam/api/v1/component/joint_group/{name}/geometries"};
+  }
+
+  // Get3DModels returns the 3D models of the group
+  rpc Get3DModels(common.v1.Get3DModelsRequest) returns (common.v1.Get3DModelsResponse) {
+    option (google.api.http) = {get: "/viam/api/v1/component/joint_group/{name}/3d_models"};
+  }
+}
+
+message JointPositions {
+  // One entry per joint, in the order of the kinematic model's joints.
+  // Revolute values are in degrees, prismatic values in mm
+  repeated double values = 1;
+}
+
+message JointVelocities {
+  // One entry per joint. Degrees per second for revolute joints, mm per second for prismatic
+  repeated double values = 1;
+}
+
+message JointAccelerations {
+  // One entry per joint. Degrees per second squared for revolute joints, mm per second squared for prismatic
+  repeated double values = 1;
+}
+
+message GetJointPositionsRequest {
+  // Name of a joint group
+  string name = 1;
+  // Additional arguments to the method
+  google.protobuf.Struct extra = 99;
+}
+
+message GetJointPositionsResponse {
+  JointPositions positions = 1;
+}
+
+message MoveToJointPositionsRequest {
+  // Name of a joint group
+  string name = 1;
+  // One entry per joint, in the order of the kinematic model's joints
+  JointPositions positions = 2;
+  // optional limits to be obeyed during the motion
+  optional MoveOptions options = 3;
+  // Additional arguments to the method
+  google.protobuf.Struct extra = 99;
+}
+
+message MoveToJointPositionsResponse {}
+
+message MoveThroughJointPositionsRequest {
+  // Name of a joint group
+  string name = 1;
+  // Joint positions to move through, in order
+  repeated JointPositions positions = 2;
+  // optional limits to be obeyed during the motion
+  optional MoveOptions options = 3;
+  // Additional arguments to the method
+  google.protobuf.Struct extra = 99;
+}
+
+message MoveThroughJointPositionsResponse {}
+
+// One waypoint in a streamed joint-space trajectory.
+message TrajectoryPoint {
+  // Time from the start of the motion at which this waypoint should be reached. Zero for the
+  // first point of the stream and strictly increasing after it
+  google.protobuf.Duration time = 1;
+  // Joint positions at this waypoint
+  JointPositions positions = 2;
+  // Optional target kinematic constraints at this waypoint
+  optional KinematicConstraints constraints = 3;
+
+  message KinematicConstraints {
+    // Target joint velocities at this waypoint. The first point of the stream must have zero velocity
+    JointVelocities velocities = 1;
+    // Optional target joint accelerations at this waypoint
+    optional JointAccelerations accelerations = 2;
+  }
+}
+
+message MoveThroughJointPositionsStreamedRequest {
+  // Name of the joint group to control
+  string name = 1;
+  oneof message {
+    // Stream initiation. Sent exactly once, as the first message on the stream
+    Init init = 2;
+    // A batch of trajectory points to append to the running motion
+    TrajectoryBatch batch = 3;
+  }
+
+  message Init {
+    // Additional sticky arguments to the method
+    google.protobuf.Struct extra = 99;
+  }
+
+  message TrajectoryBatch {
+    // Trajectory points to append to the motion, in order
+    repeated TrajectoryPoint points = 1;
+  }
+}
+
+// Streamed back to the client while a joint group performs a streamed move.
+message MoveThroughJointPositionsStreamedResponse {
+  oneof message {
+    BatchAck ack = 1;
+  }
+
+  // Acknowledges a TrajectoryBatch
+  message BatchAck {
+    // Additional reply data
+    google.protobuf.Struct extra = 99;
+  }
+}
+
+message StopRequest {
+  // Name of a joint group
+  string name = 1;
+  // Additional arguments to the method
+  google.protobuf.Struct extra = 99;
+}
+
+message StopResponse {}
+
+message IsMovingRequest {
+  string name = 1;
+}
+
+message IsMovingResponse {
+  bool is_moving = 1;
+}
+
+// MoveOptions sets limits for a joint group motion. Every field is an optional ceiling.
+message MoveOptions {
+  // Maximum velocity of any joint, in degrees per second (mm per second for prismatic joints).
+  // Ignored when max_vel_degs_per_sec_joints is set
+  optional double max_vel_degs_per_sec = 1;
+  // Maximum acceleration of any joint, in degrees per second squared (mm per second squared for prismatic joints).
+  // Ignored when max_acc_degs_per_sec2_joints is set
+  optional double max_acc_degs_per_sec2 = 2;
+  // Per-joint maximum velocity
+  repeated double max_vel_degs_per_sec_joints = 3;
+  // Per-joint maximum acceleration
+  repeated double max_acc_degs_per_sec2_joints = 4;
+}
