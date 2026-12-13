@@ -268,6 +268,38 @@ export namespace SamplingParams {
   }
 }
 
+export class ReasoningParams extends jspb.Message {
+  hasEnabled(): boolean;
+  clearEnabled(): void;
+  getEnabled(): boolean;
+  setEnabled(value: boolean): void;
+
+  getEffort(): ReasoningEffortMap[keyof ReasoningEffortMap];
+  setEffort(value: ReasoningEffortMap[keyof ReasoningEffortMap]): void;
+
+  hasBudgetTokens(): boolean;
+  clearBudgetTokens(): void;
+  getBudgetTokens(): number;
+  setBudgetTokens(value: number): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ReasoningParams.AsObject;
+  static toObject(includeInstance: boolean, msg: ReasoningParams): ReasoningParams.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: ReasoningParams, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ReasoningParams;
+  static deserializeBinaryFromReader(message: ReasoningParams, reader: jspb.BinaryReader): ReasoningParams;
+}
+
+export namespace ReasoningParams {
+  export type AsObject = {
+    enabled: boolean,
+    effort: ReasoningEffortMap[keyof ReasoningEffortMap],
+    budgetTokens: number,
+  }
+}
+
 export class ResponseFormat extends jspb.Message {
   hasJsonObject(): boolean;
   clearJsonObject(): void;
@@ -316,6 +348,9 @@ export class Usage extends jspb.Message {
   getCachedPromptTokens(): number;
   setCachedPromptTokens(value: number): void;
 
+  getReasoningTokens(): number;
+  setReasoningTokens(value: number): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Usage.AsObject;
   static toObject(includeInstance: boolean, msg: Usage): Usage.AsObject;
@@ -332,6 +367,7 @@ export namespace Usage {
     completionTokens: number,
     totalTokens: number,
     cachedPromptTokens: number,
+    reasoningTokens: number,
   }
 }
 
@@ -367,6 +403,11 @@ export class ChatRequest extends jspb.Message {
   getResponseFormat(): ResponseFormat | undefined;
   setResponseFormat(value?: ResponseFormat): void;
 
+  hasReasoning(): boolean;
+  clearReasoning(): void;
+  getReasoning(): ReasoningParams | undefined;
+  setReasoning(value?: ReasoningParams): void;
+
   hasExtra(): boolean;
   clearExtra(): void;
   getExtra(): google_protobuf_struct_pb.Struct | undefined;
@@ -391,6 +432,7 @@ export namespace ChatRequest {
     toolChoice?: ToolChoice.AsObject,
     sampling?: SamplingParams.AsObject,
     responseFormat?: ResponseFormat.AsObject,
+    reasoning?: ReasoningParams.AsObject,
     extra?: google_protobuf_struct_pb.Struct.AsObject,
   }
 }
@@ -496,6 +538,9 @@ export class ModelInfo extends jspb.Message {
   getIsDefault(): boolean;
   setIsDefault(value: boolean): void;
 
+  getMaxOutputTokens(): number;
+  setMaxOutputTokens(value: number): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ModelInfo.AsObject;
   static toObject(includeInstance: boolean, msg: ModelInfo): ModelInfo.AsObject;
@@ -516,6 +561,7 @@ export namespace ModelInfo {
     supportsEmbeddings: boolean,
     supportsReasoning: boolean,
     isDefault: boolean,
+    maxOutputTokens: number,
   }
 }
 
@@ -852,4 +898,14 @@ export interface ToolChoiceModeMap {
 }
 
 export const ToolChoiceMode: ToolChoiceModeMap;
+
+export interface ReasoningEffortMap {
+  REASONING_EFFORT_UNSPECIFIED: 0;
+  REASONING_EFFORT_MINIMAL: 1;
+  REASONING_EFFORT_LOW: 2;
+  REASONING_EFFORT_MEDIUM: 3;
+  REASONING_EFFORT_HIGH: 4;
+}
+
+export const ReasoningEffort: ReasoningEffortMap;
 
