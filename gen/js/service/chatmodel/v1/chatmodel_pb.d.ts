@@ -32,6 +32,36 @@ export namespace Image {
   }
 }
 
+export class Audio extends jspb.Message {
+  getData(): Uint8Array | string;
+  getData_asU8(): Uint8Array;
+  getData_asB64(): string;
+  setData(value: Uint8Array | string): void;
+
+  getMimeType(): string;
+  setMimeType(value: string): void;
+
+  getTranscript(): string;
+  setTranscript(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): Audio.AsObject;
+  static toObject(includeInstance: boolean, msg: Audio): Audio.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: Audio, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): Audio;
+  static deserializeBinaryFromReader(message: Audio, reader: jspb.BinaryReader): Audio;
+}
+
+export namespace Audio {
+  export type AsObject = {
+    data: Uint8Array | string,
+    mimeType: string,
+    transcript: string,
+  }
+}
+
 export class ContentPart extends jspb.Message {
   hasText(): boolean;
   clearText(): void;
@@ -42,6 +72,11 @@ export class ContentPart extends jspb.Message {
   clearImage(): void;
   getImage(): Image | undefined;
   setImage(value?: Image): void;
+
+  hasAudio(): boolean;
+  clearAudio(): void;
+  getAudio(): Audio | undefined;
+  setAudio(value?: Audio): void;
 
   getPartCase(): ContentPart.PartCase;
   serializeBinary(): Uint8Array;
@@ -58,12 +93,14 @@ export namespace ContentPart {
   export type AsObject = {
     text: string,
     image?: Image.AsObject,
+    audio?: Audio.AsObject,
   }
 
   export enum PartCase {
     PART_NOT_SET = 0,
     TEXT = 1,
     IMAGE = 2,
+    AUDIO = 3,
   }
 }
 
@@ -300,6 +337,30 @@ export namespace ReasoningParams {
   }
 }
 
+export class AudioOutputParams extends jspb.Message {
+  getVoice(): string;
+  setVoice(value: string): void;
+
+  getMimeType(): string;
+  setMimeType(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): AudioOutputParams.AsObject;
+  static toObject(includeInstance: boolean, msg: AudioOutputParams): AudioOutputParams.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: AudioOutputParams, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): AudioOutputParams;
+  static deserializeBinaryFromReader(message: AudioOutputParams, reader: jspb.BinaryReader): AudioOutputParams;
+}
+
+export namespace AudioOutputParams {
+  export type AsObject = {
+    voice: string,
+    mimeType: string,
+  }
+}
+
 export class ResponseFormat extends jspb.Message {
   hasJsonObject(): boolean;
   clearJsonObject(): void;
@@ -408,6 +469,11 @@ export class ChatRequest extends jspb.Message {
   getReasoning(): ReasoningParams | undefined;
   setReasoning(value?: ReasoningParams): void;
 
+  hasAudioOutput(): boolean;
+  clearAudioOutput(): void;
+  getAudioOutput(): AudioOutputParams | undefined;
+  setAudioOutput(value?: AudioOutputParams): void;
+
   hasExtra(): boolean;
   clearExtra(): void;
   getExtra(): google_protobuf_struct_pb.Struct | undefined;
@@ -433,6 +499,7 @@ export namespace ChatRequest {
     sampling?: SamplingParams.AsObject,
     responseFormat?: ResponseFormat.AsObject,
     reasoning?: ReasoningParams.AsObject,
+    audioOutput?: AudioOutputParams.AsObject,
     extra?: google_protobuf_struct_pb.Struct.AsObject,
   }
 }
@@ -492,6 +559,11 @@ export class ChatResponse extends jspb.Message {
   getUsage(): Usage | undefined;
   setUsage(value?: Usage): void;
 
+  hasAudioDelta(): boolean;
+  clearAudioDelta(): void;
+  getAudioDelta(): AudioDelta | undefined;
+  setAudioDelta(value?: AudioDelta): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ChatResponse.AsObject;
   static toObject(includeInstance: boolean, msg: ChatResponse): ChatResponse.AsObject;
@@ -510,6 +582,37 @@ export namespace ChatResponse {
     toolCallDeltasList: Array<ToolCallDelta.AsObject>,
     finishReason: FinishReasonMap[keyof FinishReasonMap],
     usage?: Usage.AsObject,
+    audioDelta?: AudioDelta.AsObject,
+  }
+}
+
+export class AudioDelta extends jspb.Message {
+  getData(): Uint8Array | string;
+  getData_asU8(): Uint8Array;
+  getData_asB64(): string;
+  setData(value: Uint8Array | string): void;
+
+  getMimeType(): string;
+  setMimeType(value: string): void;
+
+  getTranscriptDelta(): string;
+  setTranscriptDelta(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): AudioDelta.AsObject;
+  static toObject(includeInstance: boolean, msg: AudioDelta): AudioDelta.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: AudioDelta, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): AudioDelta;
+  static deserializeBinaryFromReader(message: AudioDelta, reader: jspb.BinaryReader): AudioDelta;
+}
+
+export namespace AudioDelta {
+  export type AsObject = {
+    data: Uint8Array | string,
+    mimeType: string,
+    transcriptDelta: string,
   }
 }
 
@@ -541,6 +644,15 @@ export class ModelInfo extends jspb.Message {
   getMaxOutputTokens(): number;
   setMaxOutputTokens(value: number): void;
 
+  getSupportsAudioInput(): boolean;
+  setSupportsAudioInput(value: boolean): void;
+
+  getSupportsAudioOutput(): boolean;
+  setSupportsAudioOutput(value: boolean): void;
+
+  getSupportsAudioStreaming(): boolean;
+  setSupportsAudioStreaming(value: boolean): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ModelInfo.AsObject;
   static toObject(includeInstance: boolean, msg: ModelInfo): ModelInfo.AsObject;
@@ -562,6 +674,9 @@ export namespace ModelInfo {
     supportsReasoning: boolean,
     isDefault: boolean,
     maxOutputTokens: number,
+    supportsAudioInput: boolean,
+    supportsAudioOutput: boolean,
+    supportsAudioStreaming: boolean,
   }
 }
 
