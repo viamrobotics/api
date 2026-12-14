@@ -105,6 +105,9 @@ message Audio {
   string mime_type = 2;
   // Optional transcription of the audio or text that goes with it.
   string transcript = 3;
+  // Codec, sample rate and channel count of data, in the form audio components use. Lets a clip
+  // recorded by an AudioIn be passed in directly. Takes precedence over mime_type when set.
+  common.v1.AudioInfo audio_info = 4;
 }
 
 // ContentPart is one piece of a message's content.
@@ -215,6 +218,10 @@ message AudioOutputParams {
   // MIME type of the returned audio, such as "audio/wav" or "audio/pcm". Empty means the model's
   // default format.
   string mime_type = 2;
+  // Requested codec, sample rate and channel count, for example to match an AudioOut's
+  // properties. Takes precedence over mime_type when set. Implementations that cannot produce
+  // it return an error rather than a different format.
+  common.v1.AudioInfo audio_info = 3;
 }
 
 // ResponseFormat constrains the shape of the model's reply.
@@ -293,6 +300,9 @@ message AudioDelta {
   string mime_type = 2;
   // Text to append to the transcript of the spoken reply.
   string transcript_delta = 3;
+  // Codec, sample rate and channel count of data, ready to pass to an AudioOut. Set on the first
+  // fragment. Implementations should always set it so clients need not infer it from mime_type.
+  common.v1.AudioInfo audio_info = 4;
 }
 
 // ModelInfo describes a model the service can serve.
