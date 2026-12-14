@@ -44,6 +44,11 @@ export class Audio extends jspb.Message {
   getTranscript(): string;
   setTranscript(value: string): void;
 
+  hasAudioInfo(): boolean;
+  clearAudioInfo(): void;
+  getAudioInfo(): common_v1_common_pb.AudioInfo | undefined;
+  setAudioInfo(value?: common_v1_common_pb.AudioInfo): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Audio.AsObject;
   static toObject(includeInstance: boolean, msg: Audio): Audio.AsObject;
@@ -59,6 +64,7 @@ export namespace Audio {
     data: Uint8Array | string,
     mimeType: string,
     transcript: string,
+    audioInfo?: common_v1_common_pb.AudioInfo.AsObject,
   }
 }
 
@@ -344,6 +350,11 @@ export class AudioOutputParams extends jspb.Message {
   getMimeType(): string;
   setMimeType(value: string): void;
 
+  hasAudioInfo(): boolean;
+  clearAudioInfo(): void;
+  getAudioInfo(): common_v1_common_pb.AudioInfo | undefined;
+  setAudioInfo(value?: common_v1_common_pb.AudioInfo): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): AudioOutputParams.AsObject;
   static toObject(includeInstance: boolean, msg: AudioOutputParams): AudioOutputParams.AsObject;
@@ -358,6 +369,7 @@ export namespace AudioOutputParams {
   export type AsObject = {
     voice: string,
     mimeType: string,
+    audioInfo?: common_v1_common_pb.AudioInfo.AsObject,
   }
 }
 
@@ -598,6 +610,11 @@ export class AudioDelta extends jspb.Message {
   getTranscriptDelta(): string;
   setTranscriptDelta(value: string): void;
 
+  hasAudioInfo(): boolean;
+  clearAudioInfo(): void;
+  getAudioInfo(): common_v1_common_pb.AudioInfo | undefined;
+  setAudioInfo(value?: common_v1_common_pb.AudioInfo): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): AudioDelta.AsObject;
   static toObject(includeInstance: boolean, msg: AudioDelta): AudioDelta.AsObject;
@@ -613,6 +630,7 @@ export namespace AudioDelta {
     data: Uint8Array | string,
     mimeType: string,
     transcriptDelta: string,
+    audioInfo?: common_v1_common_pb.AudioInfo.AsObject,
   }
 }
 
