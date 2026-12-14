@@ -355,6 +355,10 @@ message RemoteConfig {
 
   // A string with which to prefix all resource names fetched from this remote.
   string prefix = 11;
+
+  // forward_caller is set by app when this machine's credential has member access on the
+  // remote. Calls proxied directly to the remote then carry the caller chain.
+  bool forward_caller = 12;
 }
 
 // RemoteAuth specifies how to authenticate against a remote. If no credentials are
