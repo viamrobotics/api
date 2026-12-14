@@ -97,11 +97,22 @@ message Image {
   string mime_type = 2;
 }
 
+// Audio is a clip of audio passed to or returned by an audio-capable model.
+message Audio {
+  // Encoded audio bytes.
+  bytes data = 1;
+  // MIME type of data, such as "audio/wav" or "audio/mpeg".
+  string mime_type = 2;
+  // Optional transcription of the audio or text that goes with it.
+  string transcript = 3;
+}
+
 // ContentPart is one piece of a message's content.
 message ContentPart {
   oneof part {
     string text = 1;
     Image image = 2;
+    Audio audio = 3;
   }
 }
 
@@ -196,6 +207,16 @@ message ReasoningParams {
   optional uint32 budget_tokens = 3;
 }
 
+// AudioOutputParams ask an audio-capable model to speak its reply. The reply then streams as
+// ChatResponse.audio_delta in addition to any text.
+message AudioOutputParams {
+  // Voice to speak with. Empty means the model's default voice.
+  string voice = 1;
+  // MIME type of the returned audio, such as "audio/wav" or "audio/pcm". Empty means the model's
+  // default format.
+  string mime_type = 2;
+}
+
 // ResponseFormat constrains the shape of the model's reply.
 message ResponseFormat {
   oneof format {
@@ -230,6 +251,8 @@ message ChatRequest {
   SamplingParams sampling = 6;
   ResponseFormat response_format = 7;
   ReasoningParams reasoning = 8;
+  // Set to have the model reply with audio. Unset means a text-only reply.
+  AudioOutputParams audio_output = 9;
   // Additional arguments to the method
   google.protobuf.Struct extra = 99;
 }
@@ -259,6 +282,17 @@ message ChatResponse {
   FinishReason finish_reason = 5;
   // Set on the last chunk only.
   Usage usage = 6;
+  // Audio to append to the assistant's spoken reply, when the request set audio_output.
+  AudioDelta audio_delta = 7;
+}
+
+// AudioDelta is a fragment of a spoken reply. Concatenate data in order to get the full clip.
+message AudioDelta {
+  bytes data = 1;
+  // MIME type of data. Set on the first fragment.
+  string mime_type = 2;
+  // Text to append to the transcript of the spoken reply.
+  string transcript_delta = 3;
 }
 
 // ModelInfo describes a model the service can serve.
@@ -278,6 +312,12 @@ message ModelInfo {
   // Maximum number of tokens the model can generate in one reply. Zero means unknown or bounded
   // only by context_length.
   uint32 max_output_tokens = 9;
+  // Whether messages may include audio content parts.
+  bool supports_audio_input = 10;
+  // Whether the model can reply with audio (ChatRequest.audio_output).
+  bool supports_audio_output = 11;
+  // Whether audio replies stream incrementally rather than arriving in one final audio_delta.
+  bool supports_audio_streaming = 12;
 }
 
 message ListModelsRequest {
