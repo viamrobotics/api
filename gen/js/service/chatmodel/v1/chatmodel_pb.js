@@ -862,7 +862,8 @@ proto.viam.service.chatmodel.v1.Audio.toObject = function(includeInstance, msg) 
   var f, obj = {
     data: msg.getData_asB64(),
     mimeType: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    transcript: jspb.Message.getFieldWithDefault(msg, 3, "")
+    transcript: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    audioInfo: (f = msg.getAudioInfo()) && common_v1_common_pb.AudioInfo.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -910,6 +911,11 @@ proto.viam.service.chatmodel.v1.Audio.deserializeBinaryFromReader = function(msg
     case 3:
       var value = /** @type {string} */ (reader.readString());
       msg.setTranscript(value);
+      break;
+    case 4:
+      var value = new common_v1_common_pb.AudioInfo;
+      reader.readMessage(value,common_v1_common_pb.AudioInfo.deserializeBinaryFromReader);
+      msg.setAudioInfo(value);
       break;
     default:
       reader.skipField();
@@ -959,6 +965,14 @@ proto.viam.service.chatmodel.v1.Audio.serializeBinaryToWriter = function(message
     writer.writeString(
       3,
       f
+    );
+  }
+  f = message.getAudioInfo();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      common_v1_common_pb.AudioInfo.serializeBinaryToWriter
     );
   }
 };
@@ -1039,6 +1053,43 @@ proto.viam.service.chatmodel.v1.Audio.prototype.getTranscript = function() {
  */
 proto.viam.service.chatmodel.v1.Audio.prototype.setTranscript = function(value) {
   return jspb.Message.setProto3StringField(this, 3, value);
+};
+
+
+/**
+ * optional viam.common.v1.AudioInfo audio_info = 4;
+ * @return {?proto.viam.common.v1.AudioInfo}
+ */
+proto.viam.service.chatmodel.v1.Audio.prototype.getAudioInfo = function() {
+  return /** @type{?proto.viam.common.v1.AudioInfo} */ (
+    jspb.Message.getWrapperField(this, common_v1_common_pb.AudioInfo, 4));
+};
+
+
+/**
+ * @param {?proto.viam.common.v1.AudioInfo|undefined} value
+ * @return {!proto.viam.service.chatmodel.v1.Audio} returns this
+*/
+proto.viam.service.chatmodel.v1.Audio.prototype.setAudioInfo = function(value) {
+  return jspb.Message.setWrapperField(this, 4, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.viam.service.chatmodel.v1.Audio} returns this
+ */
+proto.viam.service.chatmodel.v1.Audio.prototype.clearAudioInfo = function() {
+  return this.setAudioInfo(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.viam.service.chatmodel.v1.Audio.prototype.hasAudioInfo = function() {
+  return jspb.Message.getField(this, 4) != null;
 };
 
 
@@ -3026,7 +3077,8 @@ proto.viam.service.chatmodel.v1.AudioOutputParams.prototype.toObject = function(
 proto.viam.service.chatmodel.v1.AudioOutputParams.toObject = function(includeInstance, msg) {
   var f, obj = {
     voice: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    mimeType: jspb.Message.getFieldWithDefault(msg, 2, "")
+    mimeType: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    audioInfo: (f = msg.getAudioInfo()) && common_v1_common_pb.AudioInfo.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -3071,6 +3123,11 @@ proto.viam.service.chatmodel.v1.AudioOutputParams.deserializeBinaryFromReader = 
       var value = /** @type {string} */ (reader.readString());
       msg.setMimeType(value);
       break;
+    case 3:
+      var value = new common_v1_common_pb.AudioInfo;
+      reader.readMessage(value,common_v1_common_pb.AudioInfo.deserializeBinaryFromReader);
+      msg.setAudioInfo(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -3114,6 +3171,14 @@ proto.viam.service.chatmodel.v1.AudioOutputParams.serializeBinaryToWriter = func
       f
     );
   }
+  f = message.getAudioInfo();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      common_v1_common_pb.AudioInfo.serializeBinaryToWriter
+    );
+  }
 };
 
 
@@ -3150,6 +3215,43 @@ proto.viam.service.chatmodel.v1.AudioOutputParams.prototype.getMimeType = functi
  */
 proto.viam.service.chatmodel.v1.AudioOutputParams.prototype.setMimeType = function(value) {
   return jspb.Message.setProto3StringField(this, 2, value);
+};
+
+
+/**
+ * optional viam.common.v1.AudioInfo audio_info = 3;
+ * @return {?proto.viam.common.v1.AudioInfo}
+ */
+proto.viam.service.chatmodel.v1.AudioOutputParams.prototype.getAudioInfo = function() {
+  return /** @type{?proto.viam.common.v1.AudioInfo} */ (
+    jspb.Message.getWrapperField(this, common_v1_common_pb.AudioInfo, 3));
+};
+
+
+/**
+ * @param {?proto.viam.common.v1.AudioInfo|undefined} value
+ * @return {!proto.viam.service.chatmodel.v1.AudioOutputParams} returns this
+*/
+proto.viam.service.chatmodel.v1.AudioOutputParams.prototype.setAudioInfo = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.viam.service.chatmodel.v1.AudioOutputParams} returns this
+ */
+proto.viam.service.chatmodel.v1.AudioOutputParams.prototype.clearAudioInfo = function() {
+  return this.setAudioInfo(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.viam.service.chatmodel.v1.AudioOutputParams.prototype.hasAudioInfo = function() {
+  return jspb.Message.getField(this, 3) != null;
 };
 
 
@@ -4843,7 +4945,8 @@ proto.viam.service.chatmodel.v1.AudioDelta.toObject = function(includeInstance, 
   var f, obj = {
     data: msg.getData_asB64(),
     mimeType: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    transcriptDelta: jspb.Message.getFieldWithDefault(msg, 3, "")
+    transcriptDelta: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    audioInfo: (f = msg.getAudioInfo()) && common_v1_common_pb.AudioInfo.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -4891,6 +4994,11 @@ proto.viam.service.chatmodel.v1.AudioDelta.deserializeBinaryFromReader = functio
     case 3:
       var value = /** @type {string} */ (reader.readString());
       msg.setTranscriptDelta(value);
+      break;
+    case 4:
+      var value = new common_v1_common_pb.AudioInfo;
+      reader.readMessage(value,common_v1_common_pb.AudioInfo.deserializeBinaryFromReader);
+      msg.setAudioInfo(value);
       break;
     default:
       reader.skipField();
@@ -4940,6 +5048,14 @@ proto.viam.service.chatmodel.v1.AudioDelta.serializeBinaryToWriter = function(me
     writer.writeString(
       3,
       f
+    );
+  }
+  f = message.getAudioInfo();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      common_v1_common_pb.AudioInfo.serializeBinaryToWriter
     );
   }
 };
@@ -5020,6 +5136,43 @@ proto.viam.service.chatmodel.v1.AudioDelta.prototype.getTranscriptDelta = functi
  */
 proto.viam.service.chatmodel.v1.AudioDelta.prototype.setTranscriptDelta = function(value) {
   return jspb.Message.setProto3StringField(this, 3, value);
+};
+
+
+/**
+ * optional viam.common.v1.AudioInfo audio_info = 4;
+ * @return {?proto.viam.common.v1.AudioInfo}
+ */
+proto.viam.service.chatmodel.v1.AudioDelta.prototype.getAudioInfo = function() {
+  return /** @type{?proto.viam.common.v1.AudioInfo} */ (
+    jspb.Message.getWrapperField(this, common_v1_common_pb.AudioInfo, 4));
+};
+
+
+/**
+ * @param {?proto.viam.common.v1.AudioInfo|undefined} value
+ * @return {!proto.viam.service.chatmodel.v1.AudioDelta} returns this
+*/
+proto.viam.service.chatmodel.v1.AudioDelta.prototype.setAudioInfo = function(value) {
+  return jspb.Message.setWrapperField(this, 4, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.viam.service.chatmodel.v1.AudioDelta} returns this
+ */
+proto.viam.service.chatmodel.v1.AudioDelta.prototype.clearAudioInfo = function() {
+  return this.setAudioInfo(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.viam.service.chatmodel.v1.AudioDelta.prototype.hasAudioInfo = function() {
+  return jspb.Message.getField(this, 4) != null;
 };
 
 
