@@ -72,7 +72,9 @@ service MotionService {
 
   // StreamMove runs one Cartesian streaming session on one arm for the life of the stream.
   // The first request must be Init; every later request is an Update. See StreamMoveRequest.
-  rpc StreamMove(stream StreamMoveRequest) returns (stream StreamMoveResponse);
+  rpc StreamMove(stream StreamMoveRequest) returns (stream StreamMoveResponse) {
+    option (common.v1.safety_heartbeat_monitored) = true;
+  }
 
   // DoCommand sends/receives arbitrary commands
   rpc DoCommand(common.v1.DoCommandRequest) returns (common.v1.DoCommandResponse) {
