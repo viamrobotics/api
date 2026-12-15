@@ -5,6 +5,7 @@ import * as jspb from "google-protobuf";
 import * as common_v1_common_pb from "../../common/v1/common_pb";
 import * as google_protobuf_duration_pb from "google-protobuf/google/protobuf/duration_pb";
 import * as google_protobuf_struct_pb from "google-protobuf/google/protobuf/struct_pb";
+import * as robot_v1_robot_pb from "../../robot/v1/robot_pb";
 import * as tagger_v1_tagger_pb from "../../tagger/v1/tagger_pb";
 
 export class RobotConfig extends jspb.Message {
@@ -528,6 +529,11 @@ export class ServiceConfig extends jspb.Message {
   getLogConfiguration(): LogConfiguration | undefined;
   setLogConfiguration(value?: LogConfiguration): void;
 
+  hasFrame(): boolean;
+  clearFrame(): void;
+  getFrame(): Frame | undefined;
+  setFrame(value?: Frame): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ServiceConfig.AsObject;
   static toObject(includeInstance: boolean, msg: ServiceConfig): ServiceConfig.AsObject;
@@ -549,6 +555,7 @@ export namespace ServiceConfig {
     api: string,
     serviceConfigsList: Array<ResourceLevelServiceConfig.AsObject>,
     logConfiguration?: LogConfiguration.AsObject,
+    frame?: Frame.AsObject,
   }
 }
 
@@ -689,15 +696,20 @@ export namespace AuthConfig {
 }
 
 export class UserPermission extends jspb.Message {
-  hasUser(): boolean;
-  clearUser(): void;
-  getUser(): User | undefined;
-  setUser(value?: User): void;
+  clearUsersList(): void;
+  getUsersList(): Array<User>;
+  setUsersList(value: Array<User>): void;
+  addUsers(value?: User, index?: number): User;
 
   clearPermissionsList(): void;
   getPermissionsList(): Array<Permission>;
   setPermissionsList(value: Array<Permission>): void;
   addPermissions(value?: Permission, index?: number): Permission;
+
+  hasUser(): boolean;
+  clearUser(): void;
+  getUser(): User | undefined;
+  setUser(value?: User): void;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): UserPermission.AsObject;
@@ -711,8 +723,9 @@ export class UserPermission extends jspb.Message {
 
 export namespace UserPermission {
   export type AsObject = {
-    user?: User.AsObject,
+    usersList: Array<User.AsObject>,
     permissionsList: Array<Permission.AsObject>,
+    user?: User.AsObject,
   }
 }
 
@@ -1203,6 +1216,9 @@ export class RemoteConfig extends jspb.Message {
   getPrefix(): string;
   setPrefix(value: string): void;
 
+  getForwardCaller(): boolean;
+  setForwardCaller(value: boolean): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): RemoteConfig.AsObject;
   static toObject(includeInstance: boolean, msg: RemoteConfig): RemoteConfig.AsObject;
@@ -1226,6 +1242,7 @@ export namespace RemoteConfig {
     serviceConfigsList: Array<ResourceLevelServiceConfig.AsObject>,
     secret: string,
     prefix: string,
+    forwardCaller: boolean,
   }
 }
 
@@ -1307,6 +1324,19 @@ export class AgentInfo extends jspb.Message {
   setPlatformTagsList(value: Array<string>): void;
   addPlatformTags(value: string, index?: number): string;
 
+  clearModuleVersionsList(): void;
+  getModuleVersionsList(): Array<ModuleVersionInfo>;
+  setModuleVersionsList(value: Array<ModuleVersionInfo>): void;
+  addModuleVersions(value?: ModuleVersionInfo, index?: number): ModuleVersionInfo;
+
+  hasViamServerUptime(): boolean;
+  clearViamServerUptime(): void;
+  getViamServerUptime(): google_protobuf_duration_pb.Duration | undefined;
+  setViamServerUptime(value?: google_protobuf_duration_pb.Duration): void;
+
+  getReconfigureBlocked(): boolean;
+  setReconfigureBlocked(value: boolean): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): AgentInfo.AsObject;
   static toObject(includeInstance: boolean, msg: AgentInfo): AgentInfo.AsObject;
@@ -1326,6 +1356,55 @@ export namespace AgentInfo {
     gitRevision: string,
     platform: string,
     platformTagsList: Array<string>,
+    moduleVersionsList: Array<ModuleVersionInfo.AsObject>,
+    viamServerUptime?: google_protobuf_duration_pb.Duration.AsObject,
+    reconfigureBlocked: boolean,
+  }
+}
+
+export class ModuleVersionInfo extends jspb.Message {
+  getModuleId(): string;
+  setModuleId(value: string): void;
+
+  getModuleName(): string;
+  setModuleName(value: string): void;
+
+  getRunningVersion(): string;
+  setRunningVersion(value: string): void;
+
+  hasRunningFor(): boolean;
+  clearRunningFor(): void;
+  getRunningFor(): google_protobuf_duration_pb.Duration | undefined;
+  setRunningFor(value?: google_protobuf_duration_pb.Duration): void;
+
+  getState(): robot_v1_robot_pb.ModuleStatus.StateMap[keyof robot_v1_robot_pb.ModuleStatus.StateMap];
+  setState(value: robot_v1_robot_pb.ModuleStatus.StateMap[keyof robot_v1_robot_pb.ModuleStatus.StateMap]): void;
+
+  getConsecutiveFailures(): number;
+  setConsecutiveFailures(value: number): void;
+
+  getReadyCount(): number;
+  setReadyCount(value: number): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ModuleVersionInfo.AsObject;
+  static toObject(includeInstance: boolean, msg: ModuleVersionInfo): ModuleVersionInfo.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: ModuleVersionInfo, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ModuleVersionInfo;
+  static deserializeBinaryFromReader(message: ModuleVersionInfo, reader: jspb.BinaryReader): ModuleVersionInfo;
+}
+
+export namespace ModuleVersionInfo {
+  export type AsObject = {
+    moduleId: string,
+    moduleName: string,
+    runningVersion: string,
+    runningFor?: google_protobuf_duration_pb.Duration.AsObject,
+    state: robot_v1_robot_pb.ModuleStatus.StateMap[keyof robot_v1_robot_pb.ModuleStatus.StateMap],
+    consecutiveFailures: number,
+    readyCount: number,
   }
 }
 
@@ -1619,6 +1698,11 @@ export class MaintenanceConfig extends jspb.Message {
   getMaintenanceAllowedKey(): string;
   setMaintenanceAllowedKey(value: string): void;
 
+  hasFollowPart(): boolean;
+  clearFollowPart(): void;
+  getFollowPart(): FollowPartRef | undefined;
+  setFollowPart(value?: FollowPartRef): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): MaintenanceConfig.AsObject;
   static toObject(includeInstance: boolean, msg: MaintenanceConfig): MaintenanceConfig.AsObject;
@@ -1633,6 +1717,33 @@ export namespace MaintenanceConfig {
   export type AsObject = {
     sensorName?: common_v1_common_pb.ResourceName.AsObject,
     maintenanceAllowedKey: string,
+    followPart?: FollowPartRef.AsObject,
+  }
+}
+
+export class FollowPartRef extends jspb.Message {
+  getAddress(): string;
+  setAddress(value: string): void;
+
+  hasAuth(): boolean;
+  clearAuth(): void;
+  getAuth(): RemoteAuth | undefined;
+  setAuth(value?: RemoteAuth): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): FollowPartRef.AsObject;
+  static toObject(includeInstance: boolean, msg: FollowPartRef): FollowPartRef.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: FollowPartRef, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): FollowPartRef;
+  static deserializeBinaryFromReader(message: FollowPartRef, reader: jspb.BinaryReader): FollowPartRef;
+}
+
+export namespace FollowPartRef {
+  export type AsObject = {
+    address: string,
+    auth?: RemoteAuth.AsObject,
   }
 }
 

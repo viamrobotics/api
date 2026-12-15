@@ -38,6 +38,8 @@ type AudioOutServiceClient interface {
 	GetStatus(ctx context.Context, in *v1.GetStatusRequest, opts ...grpc.CallOption) (*v1.GetStatusResponse, error)
 	// GetGeometries returns the geometries of the component in their current configuration
 	GetGeometries(ctx context.Context, in *v1.GetGeometriesRequest, opts ...grpc.CallOption) (*v1.GetGeometriesResponse, error)
+	// Get3DModels returns the 3D models of the component
+	Get3DModels(ctx context.Context, in *v1.Get3DModelsRequest, opts ...grpc.CallOption) (*v1.Get3DModelsResponse, error)
 }
 
 type audioOutServiceClient struct {
@@ -127,6 +129,15 @@ func (c *audioOutServiceClient) GetGeometries(ctx context.Context, in *v1.GetGeo
 	return out, nil
 }
 
+func (c *audioOutServiceClient) Get3DModels(ctx context.Context, in *v1.Get3DModelsRequest, opts ...grpc.CallOption) (*v1.Get3DModelsResponse, error) {
+	out := new(v1.Get3DModelsResponse)
+	err := c.cc.Invoke(ctx, "/viam.component.audioout.v1.AudioOutService/Get3DModels", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AudioOutServiceServer is the server API for AudioOutService service.
 // All implementations must embed UnimplementedAudioOutServiceServer
 // for forward compatibility
@@ -146,6 +157,8 @@ type AudioOutServiceServer interface {
 	GetStatus(context.Context, *v1.GetStatusRequest) (*v1.GetStatusResponse, error)
 	// GetGeometries returns the geometries of the component in their current configuration
 	GetGeometries(context.Context, *v1.GetGeometriesRequest) (*v1.GetGeometriesResponse, error)
+	// Get3DModels returns the 3D models of the component
+	Get3DModels(context.Context, *v1.Get3DModelsRequest) (*v1.Get3DModelsResponse, error)
 	mustEmbedUnimplementedAudioOutServiceServer()
 }
 
@@ -170,6 +183,9 @@ func (UnimplementedAudioOutServiceServer) GetStatus(context.Context, *v1.GetStat
 }
 func (UnimplementedAudioOutServiceServer) GetGeometries(context.Context, *v1.GetGeometriesRequest) (*v1.GetGeometriesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetGeometries not implemented")
+}
+func (UnimplementedAudioOutServiceServer) Get3DModels(context.Context, *v1.Get3DModelsRequest) (*v1.Get3DModelsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Get3DModels not implemented")
 }
 func (UnimplementedAudioOutServiceServer) mustEmbedUnimplementedAudioOutServiceServer() {}
 
@@ -300,6 +316,24 @@ func _AudioOutService_GetGeometries_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AudioOutService_Get3DModels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.Get3DModelsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AudioOutServiceServer).Get3DModels(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/viam.component.audioout.v1.AudioOutService/Get3DModels",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AudioOutServiceServer).Get3DModels(ctx, req.(*v1.Get3DModelsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AudioOutService_ServiceDesc is the grpc.ServiceDesc for AudioOutService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -326,6 +360,10 @@ var AudioOutService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetGeometries",
 			Handler:    _AudioOutService_GetGeometries_Handler,
+		},
+		{
+			MethodName: "Get3DModels",
+			Handler:    _AudioOutService_Get3DModels_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

@@ -68,6 +68,15 @@ type InputControllerServiceGetGeometries = {
   readonly responseType: typeof common_v1_common_pb.GetGeometriesResponse;
 };
 
+type InputControllerServiceGet3DModels = {
+  readonly methodName: string;
+  readonly service: typeof InputControllerService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof common_v1_common_pb.Get3DModelsRequest;
+  readonly responseType: typeof common_v1_common_pb.Get3DModelsResponse;
+};
+
 export class InputControllerService {
   static readonly serviceName: string;
   static readonly GetControls: InputControllerServiceGetControls;
@@ -77,6 +86,7 @@ export class InputControllerService {
   static readonly DoCommand: InputControllerServiceDoCommand;
   static readonly GetStatus: InputControllerServiceGetStatus;
   static readonly GetGeometries: InputControllerServiceGetGeometries;
+  static readonly Get3DModels: InputControllerServiceGet3DModels;
 }
 
 export type ServiceError = { message: string, code: number; metadata: grpc.Metadata }
@@ -165,6 +175,15 @@ export class InputControllerServiceClient {
   getGeometries(
     requestMessage: common_v1_common_pb.GetGeometriesRequest,
     callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.GetGeometriesResponse|null) => void
+  ): UnaryResponse;
+  get3DModels(
+    requestMessage: common_v1_common_pb.Get3DModelsRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.Get3DModelsResponse|null) => void
+  ): UnaryResponse;
+  get3DModels(
+    requestMessage: common_v1_common_pb.Get3DModelsRequest,
+    callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.Get3DModelsResponse|null) => void
   ): UnaryResponse;
 }
 

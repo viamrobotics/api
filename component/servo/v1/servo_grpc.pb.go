@@ -38,6 +38,8 @@ type ServoServiceClient interface {
 	GetStatus(ctx context.Context, in *v1.GetStatusRequest, opts ...grpc.CallOption) (*v1.GetStatusResponse, error)
 	// GetGeometries returns the geometries of the component in their current configuration
 	GetGeometries(ctx context.Context, in *v1.GetGeometriesRequest, opts ...grpc.CallOption) (*v1.GetGeometriesResponse, error)
+	// Get3DModels returns the 3D models of the component
+	Get3DModels(ctx context.Context, in *v1.Get3DModelsRequest, opts ...grpc.CallOption) (*v1.Get3DModelsResponse, error)
 }
 
 type servoServiceClient struct {
@@ -111,6 +113,15 @@ func (c *servoServiceClient) GetGeometries(ctx context.Context, in *v1.GetGeomet
 	return out, nil
 }
 
+func (c *servoServiceClient) Get3DModels(ctx context.Context, in *v1.Get3DModelsRequest, opts ...grpc.CallOption) (*v1.Get3DModelsResponse, error) {
+	out := new(v1.Get3DModelsResponse)
+	err := c.cc.Invoke(ctx, "/viam.component.servo.v1.ServoService/Get3DModels", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ServoServiceServer is the server API for ServoService service.
 // All implementations must embed UnimplementedServoServiceServer
 // for forward compatibility
@@ -130,6 +141,8 @@ type ServoServiceServer interface {
 	GetStatus(context.Context, *v1.GetStatusRequest) (*v1.GetStatusResponse, error)
 	// GetGeometries returns the geometries of the component in their current configuration
 	GetGeometries(context.Context, *v1.GetGeometriesRequest) (*v1.GetGeometriesResponse, error)
+	// Get3DModels returns the 3D models of the component
+	Get3DModels(context.Context, *v1.Get3DModelsRequest) (*v1.Get3DModelsResponse, error)
 	mustEmbedUnimplementedServoServiceServer()
 }
 
@@ -157,6 +170,9 @@ func (UnimplementedServoServiceServer) GetStatus(context.Context, *v1.GetStatusR
 }
 func (UnimplementedServoServiceServer) GetGeometries(context.Context, *v1.GetGeometriesRequest) (*v1.GetGeometriesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetGeometries not implemented")
+}
+func (UnimplementedServoServiceServer) Get3DModels(context.Context, *v1.Get3DModelsRequest) (*v1.Get3DModelsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Get3DModels not implemented")
 }
 func (UnimplementedServoServiceServer) mustEmbedUnimplementedServoServiceServer() {}
 
@@ -297,6 +313,24 @@ func _ServoService_GetGeometries_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ServoService_Get3DModels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.Get3DModelsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ServoServiceServer).Get3DModels(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/viam.component.servo.v1.ServoService/Get3DModels",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ServoServiceServer).Get3DModels(ctx, req.(*v1.Get3DModelsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ServoService_ServiceDesc is the grpc.ServiceDesc for ServoService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -331,6 +365,10 @@ var ServoService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetGeometries",
 			Handler:    _ServoService_GetGeometries_Handler,
+		},
+		{
+			MethodName: "Get3DModels",
+			Handler:    _ServoService_Get3DModels_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

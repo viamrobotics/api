@@ -59,6 +59,15 @@ type CameraServiceGetGeometries = {
   readonly responseType: typeof common_v1_common_pb.GetGeometriesResponse;
 };
 
+type CameraServiceGet3DModels = {
+  readonly methodName: string;
+  readonly service: typeof CameraService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof common_v1_common_pb.Get3DModelsRequest;
+  readonly responseType: typeof common_v1_common_pb.Get3DModelsResponse;
+};
+
 export class CameraService {
   static readonly serviceName: string;
   static readonly GetImages: CameraServiceGetImages;
@@ -67,6 +76,7 @@ export class CameraService {
   static readonly DoCommand: CameraServiceDoCommand;
   static readonly GetStatus: CameraServiceGetStatus;
   static readonly GetGeometries: CameraServiceGetGeometries;
+  static readonly Get3DModels: CameraServiceGet3DModels;
 }
 
 export type ServiceError = { message: string, code: number; metadata: grpc.Metadata }
@@ -154,6 +164,15 @@ export class CameraServiceClient {
   getGeometries(
     requestMessage: common_v1_common_pb.GetGeometriesRequest,
     callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.GetGeometriesResponse|null) => void
+  ): UnaryResponse;
+  get3DModels(
+    requestMessage: common_v1_common_pb.Get3DModelsRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.Get3DModelsResponse|null) => void
+  ): UnaryResponse;
+  get3DModels(
+    requestMessage: common_v1_common_pb.Get3DModelsRequest,
+    callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.Get3DModelsResponse|null) => void
   ): UnaryResponse;
 }
 

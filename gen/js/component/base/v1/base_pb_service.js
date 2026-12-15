@@ -92,6 +92,15 @@ BaseService.GetGeometries = {
   responseType: common_v1_common_pb.GetGeometriesResponse
 };
 
+BaseService.Get3DModels = {
+  methodName: "Get3DModels",
+  service: BaseService,
+  requestStream: false,
+  responseStream: false,
+  requestType: common_v1_common_pb.Get3DModelsRequest,
+  responseType: common_v1_common_pb.Get3DModelsResponse
+};
+
 BaseService.GetProperties = {
   methodName: "GetProperties",
   service: BaseService,
@@ -361,6 +370,37 @@ BaseServiceClient.prototype.getGeometries = function getGeometries(requestMessag
     callback = arguments[1];
   }
   var client = grpc.unary(BaseService.GetGeometries, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
+BaseServiceClient.prototype.get3DModels = function get3DModels(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(BaseService.Get3DModels, {
     request: requestMessage,
     host: this.serviceHost,
     metadata: metadata,

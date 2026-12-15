@@ -56,6 +56,11 @@ service MovementSensorService {
     option (google.api.http) = {get: "/viam/api/v1/component/movementsensor/{name}/geometries"};
   }
 
+  // Get3DModels returns the 3D models of the component
+  rpc Get3DModels(common.v1.Get3DModelsRequest) returns (common.v1.Get3DModelsResponse) {
+    option (google.api.http) = {get: "/viam/api/v1/component/movementsensor/{name}/3d_models"};
+  }
+
   // GetReadings returns the readings of a sensor of the underlying robot.
   rpc GetReadings(common.v1.GetReadingsRequest) returns (common.v1.GetReadingsResponse) {
     option (google.api.http) = {get: "/viam/api/v1/component/movementsensor/{name}/readings"};
