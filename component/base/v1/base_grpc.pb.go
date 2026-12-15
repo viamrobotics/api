@@ -46,6 +46,8 @@ type BaseServiceClient interface {
 	GetStatus(ctx context.Context, in *v1.GetStatusRequest, opts ...grpc.CallOption) (*v1.GetStatusResponse, error)
 	// GetGeometries returns the geometries of the component in their current configuration
 	GetGeometries(ctx context.Context, in *v1.GetGeometriesRequest, opts ...grpc.CallOption) (*v1.GetGeometriesResponse, error)
+	// Get3DModels returns the 3D models of the component
+	Get3DModels(ctx context.Context, in *v1.Get3DModelsRequest, opts ...grpc.CallOption) (*v1.Get3DModelsResponse, error)
 	// GetProperties returns the properties of a base in its current configuration
 	GetProperties(ctx context.Context, in *GetPropertiesRequest, opts ...grpc.CallOption) (*GetPropertiesResponse, error)
 }
@@ -139,6 +141,15 @@ func (c *baseServiceClient) GetGeometries(ctx context.Context, in *v1.GetGeometr
 	return out, nil
 }
 
+func (c *baseServiceClient) Get3DModels(ctx context.Context, in *v1.Get3DModelsRequest, opts ...grpc.CallOption) (*v1.Get3DModelsResponse, error) {
+	out := new(v1.Get3DModelsResponse)
+	err := c.cc.Invoke(ctx, "/viam.component.base.v1.BaseService/Get3DModels", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseServiceClient) GetProperties(ctx context.Context, in *GetPropertiesRequest, opts ...grpc.CallOption) (*GetPropertiesResponse, error) {
 	out := new(GetPropertiesResponse)
 	err := c.cc.Invoke(ctx, "/viam.component.base.v1.BaseService/GetProperties", in, out, opts...)
@@ -175,6 +186,8 @@ type BaseServiceServer interface {
 	GetStatus(context.Context, *v1.GetStatusRequest) (*v1.GetStatusResponse, error)
 	// GetGeometries returns the geometries of the component in their current configuration
 	GetGeometries(context.Context, *v1.GetGeometriesRequest) (*v1.GetGeometriesResponse, error)
+	// Get3DModels returns the 3D models of the component
+	Get3DModels(context.Context, *v1.Get3DModelsRequest) (*v1.Get3DModelsResponse, error)
 	// GetProperties returns the properties of a base in its current configuration
 	GetProperties(context.Context, *GetPropertiesRequest) (*GetPropertiesResponse, error)
 	mustEmbedUnimplementedBaseServiceServer()
@@ -210,6 +223,9 @@ func (UnimplementedBaseServiceServer) GetStatus(context.Context, *v1.GetStatusRe
 }
 func (UnimplementedBaseServiceServer) GetGeometries(context.Context, *v1.GetGeometriesRequest) (*v1.GetGeometriesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetGeometries not implemented")
+}
+func (UnimplementedBaseServiceServer) Get3DModels(context.Context, *v1.Get3DModelsRequest) (*v1.Get3DModelsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Get3DModels not implemented")
 }
 func (UnimplementedBaseServiceServer) GetProperties(context.Context, *GetPropertiesRequest) (*GetPropertiesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetProperties not implemented")
@@ -389,6 +405,24 @@ func _BaseService_GetGeometries_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseService_Get3DModels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.Get3DModelsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseServiceServer).Get3DModels(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/viam.component.base.v1.BaseService/Get3DModels",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseServiceServer).Get3DModels(ctx, req.(*v1.Get3DModelsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseService_GetProperties_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetPropertiesRequest)
 	if err := dec(in); err != nil {
@@ -449,6 +483,10 @@ var BaseService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetGeometries",
 			Handler:    _BaseService_GetGeometries_Handler,
+		},
+		{
+			MethodName: "Get3DModels",
+			Handler:    _BaseService_Get3DModels_Handler,
 		},
 		{
 			MethodName: "GetProperties",

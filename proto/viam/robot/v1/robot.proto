@@ -425,6 +425,12 @@ message GetMachineStatusResponse {
   repeated JobStatus job_statuses = 4;
   repeated ModuleStatus modules = 5;
   repeated PackageStatus packages = 6;
+  MaintenanceStatus maintenance_status = 7;
+}
+
+message MaintenanceStatus {
+  bool allowed = 1;
+  string reason = 2;
 }
 
 message JobStatus {
@@ -536,6 +542,9 @@ message ModuleStatus {
   // Resets to zero when the module enters the ready state or is reconfigured.
   // Useful for detecting modules stuck in a restart loop (like a python module with a syntax error)
   uint32 consecutive_failures = 5;
+
+  // package version the running process started from. Set only while READY.
+  string version = 6;
 }
 
 message PackageStatus {

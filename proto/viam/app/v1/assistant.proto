@@ -1,0 +1,325 @@
+syntax = "proto3";
+
+package viam.app.v1;
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "go.viam.com/api/app/v1";
+
+// The App assistant is the chat on the web app and on Viam mobile. Its RPCs are on AppService.
+// The server owns the transcript. Auth is the caller's existing app credential.
+//
+// A turn runs on the server to the end even when the client disconnects, as when a phone app goes
+// to the background. The client reopens the conversation with GetAssistantConversation, which says
+// whether a turn is still running and shows the steps stored so far.
+//
+// A failed assistant RPC carries an AssistantError in its gRPC status details. Clients branch on
+// its reason, never on the status message.
+
+// The ids the client is open on. Every field is optional. A tool is enabled when the fields it
+// requires are set. Further into a machine or fragment, the client sets more of them.
+message AssistantConversationContext {
+  string organization_id = 1;
+  string location_id = 2;
+  // The machine. Named robot to match the rest of viam.app.v1.
+  string robot_id = 3;
+  string part_id = 4;
+  string fragment_id = 5;
+  // A Viam-hosted inline module (namespace:name), for a chat on that module's own page. Its
+  // organization pays. It cannot be combined with a location, machine, part or fragment.
+  string inline_module_id = 6;
+}
+
+message StreamAssistantTurnRequest {
+  // Empty creates a conversation. The first response returns the id.
+  string conversation_id = 1;
+  AssistantConversationContext context = 2;
+  oneof input {
+    string user_message = 3;
+    AssistantClientToolResult client_tool_result = 4;
+  }
+  // A model id from ListAssistantModels. The conversation keeps it for later turns. Empty keeps the
+  // conversation's model; a new conversation then uses the default.
+  string model = 5;
+  // Tools this caller defines and runs, such as taking a photo. The model is offered them beside
+  // the server's tools, and the server sends client_tool when it calls one. Send them on every
+  // request, including client_tool_result: the server does not keep them. Empty offers none.
+  repeated AssistantClientToolDefinition client_tools = 6;
+  // Guidance the server adds to the model's instructions, such as when to use the caller's tools.
+  // It cannot change the server's rules. At most 32 KiB.
+  string client_instructions = 7;
+}
+
+// A tool the caller defines. At most 64 tools, 256 KiB in all. A definition that is malformed or
+// that reuses a server tool's name fails the request with INVALID_ARGUMENT and
+// ASSISTANT_ERROR_REASON_INVALID_CLIENT_TOOLS. What the tool returns is shown to the model as
+// untrusted tool output.
+message AssistantClientToolDefinition {
+  // Letters, digits, "_" and "-", at most 64 characters.
+  string name = 1;
+  // What the tool does and when to use it, as the model reads it. At most 16 KiB.
+  string description = 2;
+  // A JSON Schema object for the tool's input. At most 32 KiB.
+  string input_schema_json = 3;
+  // Optional label for the tool's steps in a conversation's transcript, such as "Took a photo".
+  string title = 4;
+}
+
+// Result of a client tool the caller ran after a client_tool response.
+message AssistantClientToolResult {
+  string tool_use_id = 1;
+  string content = 2;
+  bool is_error = 3;
+}
+
+// One event of a turn. The stream ends on complete or on client_tool. A client that disconnects
+// does not stop the turn.
+message StreamAssistantTurnResponse {
+  oneof event {
+    AssistantConversationStarted conversation = 1;
+    AssistantTextDelta text_delta = 2;
+    // A backend tool running inside this turn, such as "Reading logs".
+    AssistantToolStatus tool_status = 3;
+    // A call to one of the request's client_tools, from the model or from a tool-chain subagent.
+    // The caller runs it and sends client_tool_result.
+    AssistantClientTool client_tool = 4;
+    AssistantTurnComplete complete = 5;
+    // The model that served the turn and the organization's AI cost this month. Sent after the
+    // model ran, before complete or client_tool.
+    AssistantTurnUsage usage = 6;
+    // A backend tool from an earlier tool_status finished.
+    AssistantToolResult tool_result = 7;
+  }
+}
+
+message AssistantConversationStarted {
+  string conversation_id = 1;
+}
+
+message AssistantTextDelta {
+  // Display only. The server stores the finished text.
+  string text = 1;
+  // The text block the delta belongs to, counting from 0 in this stream. A new index starts a new
+  // block. A block that a tool_status follows is narration; complete names the answer's blocks.
+  uint32 block_index = 2;
+}
+
+message AssistantToolStatus {
+  string tool_name = 1;
+  string label = 2;
+  // Matches the tool_result that follows.
+  string tool_use_id = 3;
+}
+
+// A finished tool call: its input and what it returned.
+message AssistantToolResult {
+  string tool_use_id = 1;
+  string tool_name = 2;
+  // The marker text once the call finished, such as "Read the machine's logs" or "Couldn't read the
+  // machine's logs".
+  string label = 3;
+  // The input the model passed, as JSON.
+  string input_json = 4;
+  // What the tool returned, usually JSON. Cut to 64 KiB; truncated is then true.
+  string content = 5;
+  bool truncated = 6;
+  bool is_error = 7;
+}
+
+message AssistantClientTool {
+  string tool_use_id = 1;
+  string name = 2;
+  string input_json = 3;
+}
+
+message AssistantTurnComplete {
+  AssistantStopReason stop_reason = 1;
+  // The first text block of the final answer. Blocks before it are narration between tool calls,
+  // and blocks from it on are the answer. Unset when this stream sent no answer text.
+  optional uint32 answer_block_index = 2;
+}
+
+enum AssistantStopReason {
+  ASSISTANT_STOP_REASON_UNSPECIFIED = 0;
+  // The model finished its answer.
+  ASSISTANT_STOP_REASON_END_TURN = 1;
+  // The answer was cut off at the model's output limit.
+  ASSISTANT_STOP_REASON_MAX_TOKENS = 2;
+  // The conversation no longer fits the model's context. Offer a new conversation.
+  ASSISTANT_STOP_REASON_CONTEXT_WINDOW_EXCEEDED = 3;
+  // StopAssistantTurn stopped the turn. The steps it finished are kept.
+  ASSISTANT_STOP_REASON_STOPPED = 4;
+}
+
+message AssistantTurnUsage {
+  // The model that served the turn's last call. It differs from the requested model when the
+  // provider fell back to another one.
+  string served_model = 1;
+  // Month-to-date USD of AI usage for the organization that pays for this conversation, after the
+  // tier's credit. Unset when the caller may not see that organization's billing.
+  optional double organization_month_cost_usd = 2;
+}
+
+message ListAssistantConversationsRequest {
+  // Optional filter. Empty lists the caller's conversations.
+  string organization_id = 1;
+  // The most conversations to return. 0 means 50; more than 100 is treated as 100.
+  uint32 page_size = 2;
+  // next_page_token from the previous page. Empty starts at the newest conversation.
+  string page_token = 3;
+  // Optional filter: only conversations opened on this machine.
+  string robot_id = 4;
+  // Optional filter: only conversations opened on this fragment.
+  string fragment_id = 5;
+  // Optional filter: only conversations opened on this inline module's page.
+  string inline_module_id = 6;
+}
+
+message AssistantConversationListItem {
+  string conversation_id = 1;
+  string title = 2;
+  google.protobuf.Timestamp updated_at = 3;
+  // A turn is running in this conversation.
+  bool running = 4;
+}
+
+message ListAssistantConversationsResponse {
+  // Newest updated_at first. A conversation updated while the caller pages can move to the front.
+  repeated AssistantConversationListItem conversations = 1;
+  // Pass as page_token for the next page. Empty on the last page.
+  string next_page_token = 2;
+}
+
+message StopAssistantTurnRequest {
+  string conversation_id = 1;
+}
+
+message StopAssistantTurnResponse {}
+
+message GetAssistantConversationRequest {
+  string conversation_id = 1;
+}
+
+// Who wrote a transcript message.
+enum AssistantMessageRole {
+  ASSISTANT_MESSAGE_ROLE_UNSPECIFIED = 0;
+  ASSISTANT_MESSAGE_ROLE_USER = 1;
+  ASSISTANT_MESSAGE_ROLE_ASSISTANT = 2;
+}
+
+// One user message, or the assistant's whole reply to one.
+message AssistantTranscriptMessage {
+  AssistantMessageRole role = 1;
+  // What the user typed, or the assistant's final answer. Empty while the reply is unfinished.
+  string text = 2;
+  // When the message was sent. For a reply, when its last step was stored.
+  google.protobuf.Timestamp created_at = 3;
+  // A reply's narration and tool calls, in order, before its answer.
+  repeated AssistantTranscriptStep steps = 4;
+  // How long the reply took, from the user's message to the answer. Unset while the reply is
+  // unfinished, and for a reply stored without times.
+  google.protobuf.Duration worked_for = 5;
+}
+
+message AssistantTranscriptStep {
+  oneof step {
+    // Text the assistant wrote between tool calls.
+    string narration = 1;
+    // A tool call that has no result yet: still running, or waiting on the client.
+    AssistantToolStatus tool = 2;
+    // A tool call that finished, whether the server or the client ran it.
+    AssistantToolResult tool_result = 3;
+  }
+}
+
+message GetAssistantConversationResponse {
+  repeated AssistantTranscriptMessage messages = 1;
+  // Set when the conversation is waiting on the client to run a tool. Only set while running is
+  // false: a client that reopens the conversation runs it and sends client_tool_result.
+  AssistantClientTool open_client_tool = 2;
+  // The context stored with the conversation. Empty fields were never set.
+  AssistantConversationContext context = 3;
+  // The model id the conversation uses. Empty means the default.
+  string model = 4;
+  // A turn is running. Its steps so far are in messages. Poll until it is false; a new message
+  // sent meanwhile fails with ASSISTANT_ERROR_REASON_TURN_RUNNING.
+  bool running = 5;
+  // How the last finished turn ended. Unspecified while a turn runs or before the first one ends.
+  AssistantStopReason stop_reason = 6;
+}
+
+message ListAssistantModelsRequest {
+  // The organization whose assistant settings apply.
+  string organization_id = 1;
+}
+
+message AssistantModel {
+  // Pass this as StreamAssistantTurnRequest.model.
+  string id = 1;
+  string label = 2;
+  string description = 3;
+}
+
+message ListAssistantModelsResponse {
+  repeated AssistantModel models = 1;
+  // The id a conversation uses until the caller picks another.
+  string default_model = 2;
+}
+
+message SubmitAssistantFeedbackRequest {
+  string conversation_id = 1;
+  AssistantFeedbackGrade grade = 2;
+  // What went right or wrong. Required.
+  string comment = 3;
+}
+
+enum AssistantFeedbackGrade {
+  ASSISTANT_FEEDBACK_GRADE_UNSPECIFIED = 0;
+  ASSISTANT_FEEDBACK_GRADE_POSITIVE = 1;
+  ASSISTANT_FEEDBACK_GRADE_NEGATIVE = 2;
+}
+
+message SubmitAssistantFeedbackResponse {}
+
+message GetAssistantUsageRequest {
+  // The context whose paying organization to report, as on StreamAssistantTurnRequest.
+  AssistantConversationContext context = 1;
+}
+
+message GetAssistantUsageResponse {
+  // Month-to-date USD of AI usage for the organization that pays for this context, after the
+  // tier's credit. Unset when the caller may not see that organization's billing.
+  optional double organization_month_cost_usd = 1;
+}
+
+// The gRPC status detail of a failed assistant RPC.
+message AssistantError {
+  AssistantErrorReason reason = 1;
+}
+
+enum AssistantErrorReason {
+  ASSISTANT_ERROR_REASON_UNSPECIFIED = 0;
+  // The conversation no longer fits the model's context. Offer a new conversation.
+  ASSISTANT_ERROR_REASON_CONVERSATION_TOO_LONG = 1;
+  // A turn is still running in the conversation. Poll GetAssistantConversation until running is
+  // false, then send again.
+  ASSISTANT_ERROR_REASON_TURN_RUNNING = 2;
+  // Another request changed the conversation first. Reload it with GetAssistantConversation.
+  ASSISTANT_ERROR_REASON_CONVERSATION_CHANGED = 3;
+  // The model could not finish the turn. What its tools did is stored. Send the same input again.
+  ASSISTANT_ERROR_REASON_TURN_FAILED = 4;
+  // This deployment has no assistant.
+  ASSISTANT_ERROR_REASON_ASSISTANT_UNAVAILABLE = 5;
+  // The context names no organization, machine or fragment to bill the turn to.
+  ASSISTANT_ERROR_REASON_NO_BILLING_ORGANIZATION = 6;
+  // model is not an id from ListAssistantModels.
+  ASSISTANT_ERROR_REASON_UNKNOWN_MODEL = 7;
+  // client_tool_result answers no tool the conversation is waiting on.
+  ASSISTANT_ERROR_REASON_NO_CLIENT_TOOL_WAITING = 8;
+  // The request has neither a user_message nor a client_tool_result, or the message is empty.
+  ASSISTANT_ERROR_REASON_EMPTY_INPUT = 9;
+  // A client_tools definition is malformed, too large, or reuses a server tool's name, or
+  // client_instructions is too large.
+  ASSISTANT_ERROR_REASON_INVALID_CLIENT_TOOLS = 10;
+}

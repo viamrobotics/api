@@ -64,6 +64,11 @@ service BaseService {
     option (google.api.http) = {get: "/viam/api/v1/component/base/{name}/geometries"};
   }
 
+  // Get3DModels returns the 3D models of the component
+  rpc Get3DModels(common.v1.Get3DModelsRequest) returns (common.v1.Get3DModelsResponse) {
+    option (google.api.http) = {get: "/viam/api/v1/component/base/{name}/3d_models"};
+  }
+
   // GetProperties returns the properties of a base in its current configuration
   rpc GetProperties(GetPropertiesRequest) returns (GetPropertiesResponse) {
     option (google.api.http) = {get: "/viam/api/v1/component/base/{name}/properties"};

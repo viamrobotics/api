@@ -4,6 +4,7 @@
 import * as jspb from "google-protobuf";
 import * as app_mltraining_v1_ml_training_pb from "../../app/mltraining/v1/ml_training_pb";
 import * as app_packages_v1_packages_pb from "../../app/packages/v1/packages_pb";
+import * as app_v1_assistant_pb from "../../app/v1/assistant_pb";
 import * as common_v1_common_pb from "../../common/v1/common_pb";
 import * as google_protobuf_struct_pb from "google-protobuf/google/protobuf/struct_pb";
 import * as google_protobuf_timestamp_pb from "google-protobuf/google/protobuf/timestamp_pb";
@@ -5464,6 +5465,54 @@ export namespace MLModelMetadata {
   }
 }
 
+export class FileVersion extends jspb.Message {
+  getVersion(): string;
+  setVersion(value: string): void;
+
+  hasCreatedOn(): boolean;
+  clearCreatedOn(): void;
+  getCreatedOn(): google_protobuf_timestamp_pb.Timestamp | undefined;
+  setCreatedOn(value?: google_protobuf_timestamp_pb.Timestamp): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): FileVersion.AsObject;
+  static toObject(includeInstance: boolean, msg: FileVersion): FileVersion.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: FileVersion, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): FileVersion;
+  static deserializeBinaryFromReader(message: FileVersion, reader: jspb.BinaryReader): FileVersion;
+}
+
+export namespace FileVersion {
+  export type AsObject = {
+    version: string,
+    createdOn?: google_protobuf_timestamp_pb.Timestamp.AsObject,
+  }
+}
+
+export class FileMetadata extends jspb.Message {
+  clearVersionsList(): void;
+  getVersionsList(): Array<FileVersion>;
+  setVersionsList(value: Array<FileVersion>): void;
+  addVersions(value?: FileVersion, index?: number): FileVersion;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): FileMetadata.AsObject;
+  static toObject(includeInstance: boolean, msg: FileMetadata): FileMetadata.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: FileMetadata, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): FileMetadata;
+  static deserializeBinaryFromReader(message: FileMetadata, reader: jspb.BinaryReader): FileMetadata;
+}
+
+export namespace FileMetadata {
+  export type AsObject = {
+    versionsList: Array<FileVersion.AsObject>,
+  }
+}
+
 export class MLTrainingVersion extends jspb.Message {
   getVersion(): string;
   setVersion(value: string): void;
@@ -5663,6 +5712,11 @@ export class RegistryItem extends jspb.Message {
   getMlTrainingMetadata(): MLTrainingMetadata | undefined;
   setMlTrainingMetadata(value?: MLTrainingMetadata): void;
 
+  hasFileMetadata(): boolean;
+  clearFileMetadata(): void;
+  getFileMetadata(): FileMetadata | undefined;
+  setFileMetadata(value?: FileMetadata): void;
+
   hasCreatedAt(): boolean;
   clearCreatedAt(): void;
   getCreatedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
@@ -5711,6 +5765,7 @@ export namespace RegistryItem {
     moduleMetadata?: ModuleMetadata.AsObject,
     mlModelMetadata?: MLModelMetadata.AsObject,
     mlTrainingMetadata?: MLTrainingMetadata.AsObject,
+    fileMetadata?: FileMetadata.AsObject,
     createdAt?: google_protobuf_timestamp_pb.Timestamp.AsObject,
     updatedAt?: google_protobuf_timestamp_pb.Timestamp.AsObject,
     deprecatedStatus?: DeprecatedStatus.AsObject,
@@ -5722,6 +5777,7 @@ export namespace RegistryItem {
     MODULE_METADATA = 11,
     ML_MODEL_METADATA = 12,
     ML_TRAINING_METADATA = 18,
+    FILE_METADATA = 20,
   }
 }
 
@@ -6555,6 +6611,11 @@ export class Model extends jspb.Message {
   setSupportedHardwareList(value: Array<string>): void;
   addSupportedHardware(value: string, index?: number): string;
 
+  clearApisList(): void;
+  getApisList(): Array<string>;
+  setApisList(value: Array<string>): void;
+  addApis(value: string, index?: number): string;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Model.AsObject;
   static toObject(includeInstance: boolean, msg: Model): Model.AsObject;
@@ -6572,6 +6633,7 @@ export namespace Model {
     markdownDocumentation: string,
     description: string,
     supportedHardwareList: Array<string>,
+    apisList: Array<string>,
   }
 }
 

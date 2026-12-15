@@ -1514,7 +1514,7 @@ var file_component_board_v1_board_proto_rawDesc = []byte{
 	0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x15, 0x0a, 0x11, 0x50, 0x4f, 0x57, 0x45, 0x52, 0x5f, 0x4d,
 	0x4f, 0x44, 0x45, 0x5f, 0x4e, 0x4f, 0x52, 0x4d, 0x41, 0x4c, 0x10, 0x01, 0x12, 0x1b, 0x0a, 0x17,
 	0x50, 0x4f, 0x57, 0x45, 0x52, 0x5f, 0x4d, 0x4f, 0x44, 0x45, 0x5f, 0x4f, 0x46, 0x46, 0x4c, 0x49,
-	0x4e, 0x45, 0x5f, 0x44, 0x45, 0x45, 0x50, 0x10, 0x02, 0x32, 0xfb, 0x11, 0x0a, 0x0c, 0x42, 0x6f,
+	0x4e, 0x45, 0x5f, 0x44, 0x45, 0x45, 0x50, 0x10, 0x02, 0x32, 0x8b, 0x13, 0x0a, 0x0c, 0x42, 0x6f,
 	0x61, 0x72, 0x64, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x12, 0x8e, 0x01, 0x0a, 0x07, 0x53,
 	0x65, 0x74, 0x47, 0x50, 0x49, 0x4f, 0x12, 0x27, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x63, 0x6f,
 	0x6d, 0x70, 0x6f, 0x6e, 0x65, 0x6e, 0x74, 0x2e, 0x62, 0x6f, 0x61, 0x72, 0x64, 0x2e, 0x76, 0x31,
@@ -1658,7 +1658,16 @@ var file_component_board_v1_board_proto_rawDesc = []byte{
 	0x36, 0x82, 0xd3, 0xe4, 0x93, 0x02, 0x30, 0x12, 0x2e, 0x2f, 0x76, 0x69, 0x61, 0x6d, 0x2f, 0x61,
 	0x70, 0x69, 0x2f, 0x76, 0x31, 0x2f, 0x63, 0x6f, 0x6d, 0x70, 0x6f, 0x6e, 0x65, 0x6e, 0x74, 0x2f,
 	0x62, 0x6f, 0x61, 0x72, 0x64, 0x2f, 0x7b, 0x6e, 0x61, 0x6d, 0x65, 0x7d, 0x2f, 0x67, 0x65, 0x6f,
-	0x6d, 0x65, 0x74, 0x72, 0x69, 0x65, 0x73, 0x42, 0x41, 0x0a, 0x1b, 0x63, 0x6f, 0x6d, 0x2e, 0x76,
+	0x6d, 0x65, 0x74, 0x72, 0x69, 0x65, 0x73, 0x12, 0x8d, 0x01, 0x0a, 0x0b, 0x47, 0x65, 0x74, 0x33,
+	0x44, 0x4d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x12, 0x22, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e, 0x63,
+	0x6f, 0x6d, 0x6d, 0x6f, 0x6e, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x33, 0x44, 0x4d, 0x6f,
+	0x64, 0x65, 0x6c, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x23, 0x2e, 0x76, 0x69,
+	0x61, 0x6d, 0x2e, 0x63, 0x6f, 0x6d, 0x6d, 0x6f, 0x6e, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74,
+	0x33, 0x44, 0x4d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
+	0x22, 0x35, 0x82, 0xd3, 0xe4, 0x93, 0x02, 0x2f, 0x12, 0x2d, 0x2f, 0x76, 0x69, 0x61, 0x6d, 0x2f,
+	0x61, 0x70, 0x69, 0x2f, 0x76, 0x31, 0x2f, 0x63, 0x6f, 0x6d, 0x70, 0x6f, 0x6e, 0x65, 0x6e, 0x74,
+	0x2f, 0x62, 0x6f, 0x61, 0x72, 0x64, 0x2f, 0x7b, 0x6e, 0x61, 0x6d, 0x65, 0x7d, 0x2f, 0x33, 0x64,
+	0x5f, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x42, 0x41, 0x0a, 0x1b, 0x63, 0x6f, 0x6d, 0x2e, 0x76,
 	0x69, 0x61, 0x6d, 0x2e, 0x63, 0x6f, 0x6d, 0x70, 0x6f, 0x6e, 0x65, 0x6e, 0x74, 0x2e, 0x62, 0x6f,
 	0x61, 0x72, 0x64, 0x2e, 0x76, 0x31, 0x5a, 0x22, 0x67, 0x6f, 0x2e, 0x76, 0x69, 0x61, 0x6d, 0x2e,
 	0x63, 0x6f, 0x6d, 0x2f, 0x61, 0x70, 0x69, 0x2f, 0x63, 0x6f, 0x6d, 0x70, 0x6f, 0x6e, 0x65, 0x6e,
@@ -1712,9 +1721,11 @@ var file_component_board_v1_board_proto_goTypes = []any{
 	(*v1.DoCommandRequest)(nil),              // 28: viam.common.v1.DoCommandRequest
 	(*v1.GetStatusRequest)(nil),              // 29: viam.common.v1.GetStatusRequest
 	(*v1.GetGeometriesRequest)(nil),          // 30: viam.common.v1.GetGeometriesRequest
-	(*v1.DoCommandResponse)(nil),             // 31: viam.common.v1.DoCommandResponse
-	(*v1.GetStatusResponse)(nil),             // 32: viam.common.v1.GetStatusResponse
-	(*v1.GetGeometriesResponse)(nil),         // 33: viam.common.v1.GetGeometriesResponse
+	(*v1.Get3DModelsRequest)(nil),            // 31: viam.common.v1.Get3DModelsRequest
+	(*v1.DoCommandResponse)(nil),             // 32: viam.common.v1.DoCommandResponse
+	(*v1.GetStatusResponse)(nil),             // 33: viam.common.v1.GetStatusResponse
+	(*v1.GetGeometriesResponse)(nil),         // 34: viam.common.v1.GetGeometriesResponse
+	(*v1.Get3DModelsResponse)(nil),           // 35: viam.common.v1.Get3DModelsResponse
 }
 var file_component_board_v1_board_proto_depIdxs = []int32{
 	24, // 0: viam.component.board.v1.Status.analogs:type_name -> viam.component.board.v1.Status.AnalogsEntry
@@ -1746,22 +1757,24 @@ var file_component_board_v1_board_proto_depIdxs = []int32{
 	20, // 26: viam.component.board.v1.BoardService.StreamTicks:input_type -> viam.component.board.v1.StreamTicksRequest
 	22, // 27: viam.component.board.v1.BoardService.SetPowerMode:input_type -> viam.component.board.v1.SetPowerModeRequest
 	30, // 28: viam.component.board.v1.BoardService.GetGeometries:input_type -> viam.common.v1.GetGeometriesRequest
-	3,  // 29: viam.component.board.v1.BoardService.SetGPIO:output_type -> viam.component.board.v1.SetGPIOResponse
-	5,  // 30: viam.component.board.v1.BoardService.GetGPIO:output_type -> viam.component.board.v1.GetGPIOResponse
-	7,  // 31: viam.component.board.v1.BoardService.PWM:output_type -> viam.component.board.v1.PWMResponse
-	9,  // 32: viam.component.board.v1.BoardService.SetPWM:output_type -> viam.component.board.v1.SetPWMResponse
-	11, // 33: viam.component.board.v1.BoardService.PWMFrequency:output_type -> viam.component.board.v1.PWMFrequencyResponse
-	13, // 34: viam.component.board.v1.BoardService.SetPWMFrequency:output_type -> viam.component.board.v1.SetPWMFrequencyResponse
-	31, // 35: viam.component.board.v1.BoardService.DoCommand:output_type -> viam.common.v1.DoCommandResponse
-	32, // 36: viam.component.board.v1.BoardService.GetStatus:output_type -> viam.common.v1.GetStatusResponse
-	15, // 37: viam.component.board.v1.BoardService.ReadAnalogReader:output_type -> viam.component.board.v1.ReadAnalogReaderResponse
-	17, // 38: viam.component.board.v1.BoardService.WriteAnalog:output_type -> viam.component.board.v1.WriteAnalogResponse
-	19, // 39: viam.component.board.v1.BoardService.GetDigitalInterruptValue:output_type -> viam.component.board.v1.GetDigitalInterruptValueResponse
-	21, // 40: viam.component.board.v1.BoardService.StreamTicks:output_type -> viam.component.board.v1.StreamTicksResponse
-	23, // 41: viam.component.board.v1.BoardService.SetPowerMode:output_type -> viam.component.board.v1.SetPowerModeResponse
-	33, // 42: viam.component.board.v1.BoardService.GetGeometries:output_type -> viam.common.v1.GetGeometriesResponse
-	29, // [29:43] is the sub-list for method output_type
-	15, // [15:29] is the sub-list for method input_type
+	31, // 29: viam.component.board.v1.BoardService.Get3DModels:input_type -> viam.common.v1.Get3DModelsRequest
+	3,  // 30: viam.component.board.v1.BoardService.SetGPIO:output_type -> viam.component.board.v1.SetGPIOResponse
+	5,  // 31: viam.component.board.v1.BoardService.GetGPIO:output_type -> viam.component.board.v1.GetGPIOResponse
+	7,  // 32: viam.component.board.v1.BoardService.PWM:output_type -> viam.component.board.v1.PWMResponse
+	9,  // 33: viam.component.board.v1.BoardService.SetPWM:output_type -> viam.component.board.v1.SetPWMResponse
+	11, // 34: viam.component.board.v1.BoardService.PWMFrequency:output_type -> viam.component.board.v1.PWMFrequencyResponse
+	13, // 35: viam.component.board.v1.BoardService.SetPWMFrequency:output_type -> viam.component.board.v1.SetPWMFrequencyResponse
+	32, // 36: viam.component.board.v1.BoardService.DoCommand:output_type -> viam.common.v1.DoCommandResponse
+	33, // 37: viam.component.board.v1.BoardService.GetStatus:output_type -> viam.common.v1.GetStatusResponse
+	15, // 38: viam.component.board.v1.BoardService.ReadAnalogReader:output_type -> viam.component.board.v1.ReadAnalogReaderResponse
+	17, // 39: viam.component.board.v1.BoardService.WriteAnalog:output_type -> viam.component.board.v1.WriteAnalogResponse
+	19, // 40: viam.component.board.v1.BoardService.GetDigitalInterruptValue:output_type -> viam.component.board.v1.GetDigitalInterruptValueResponse
+	21, // 41: viam.component.board.v1.BoardService.StreamTicks:output_type -> viam.component.board.v1.StreamTicksResponse
+	23, // 42: viam.component.board.v1.BoardService.SetPowerMode:output_type -> viam.component.board.v1.SetPowerModeResponse
+	34, // 43: viam.component.board.v1.BoardService.GetGeometries:output_type -> viam.common.v1.GetGeometriesResponse
+	35, // 44: viam.component.board.v1.BoardService.Get3DModels:output_type -> viam.common.v1.Get3DModelsResponse
+	30, // [30:45] is the sub-list for method output_type
+	15, // [15:30] is the sub-list for method input_type
 	15, // [15:15] is the sub-list for extension type_name
 	15, // [15:15] is the sub-list for extension extendee
 	0,  // [0:15] is the sub-list for field type_name

@@ -68,6 +68,33 @@ type GripperServiceGoToInputs = {
   readonly responseType: typeof component_gripper_v1_gripper_pb.GoToInputsResponse;
 };
 
+type GripperServiceSetPercentOpen = {
+  readonly methodName: string;
+  readonly service: typeof GripperService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof component_gripper_v1_gripper_pb.SetPercentOpenRequest;
+  readonly responseType: typeof component_gripper_v1_gripper_pb.SetPercentOpenResponse;
+};
+
+type GripperServiceGetPercentOpen = {
+  readonly methodName: string;
+  readonly service: typeof GripperService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof component_gripper_v1_gripper_pb.GetPercentOpenRequest;
+  readonly responseType: typeof component_gripper_v1_gripper_pb.GetPercentOpenResponse;
+};
+
+type GripperServiceGetProperties = {
+  readonly methodName: string;
+  readonly service: typeof GripperService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof component_gripper_v1_gripper_pb.GetPropertiesRequest;
+  readonly responseType: typeof component_gripper_v1_gripper_pb.GetPropertiesResponse;
+};
+
 type GripperServiceDoCommand = {
   readonly methodName: string;
   readonly service: typeof GripperService;
@@ -95,6 +122,15 @@ type GripperServiceGetGeometries = {
   readonly responseType: typeof common_v1_common_pb.GetGeometriesResponse;
 };
 
+type GripperServiceGet3DModels = {
+  readonly methodName: string;
+  readonly service: typeof GripperService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof common_v1_common_pb.Get3DModelsRequest;
+  readonly responseType: typeof common_v1_common_pb.Get3DModelsResponse;
+};
+
 type GripperServiceGetKinematics = {
   readonly methodName: string;
   readonly service: typeof GripperService;
@@ -113,9 +149,13 @@ export class GripperService {
   static readonly IsHoldingSomething: GripperServiceIsHoldingSomething;
   static readonly GetCurrentInputs: GripperServiceGetCurrentInputs;
   static readonly GoToInputs: GripperServiceGoToInputs;
+  static readonly SetPercentOpen: GripperServiceSetPercentOpen;
+  static readonly GetPercentOpen: GripperServiceGetPercentOpen;
+  static readonly GetProperties: GripperServiceGetProperties;
   static readonly DoCommand: GripperServiceDoCommand;
   static readonly GetStatus: GripperServiceGetStatus;
   static readonly GetGeometries: GripperServiceGetGeometries;
+  static readonly Get3DModels: GripperServiceGet3DModels;
   static readonly GetKinematics: GripperServiceGetKinematics;
 }
 
@@ -214,6 +254,33 @@ export class GripperServiceClient {
     requestMessage: component_gripper_v1_gripper_pb.GoToInputsRequest,
     callback: (error: ServiceError|null, responseMessage: component_gripper_v1_gripper_pb.GoToInputsResponse|null) => void
   ): UnaryResponse;
+  setPercentOpen(
+    requestMessage: component_gripper_v1_gripper_pb.SetPercentOpenRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: component_gripper_v1_gripper_pb.SetPercentOpenResponse|null) => void
+  ): UnaryResponse;
+  setPercentOpen(
+    requestMessage: component_gripper_v1_gripper_pb.SetPercentOpenRequest,
+    callback: (error: ServiceError|null, responseMessage: component_gripper_v1_gripper_pb.SetPercentOpenResponse|null) => void
+  ): UnaryResponse;
+  getPercentOpen(
+    requestMessage: component_gripper_v1_gripper_pb.GetPercentOpenRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: component_gripper_v1_gripper_pb.GetPercentOpenResponse|null) => void
+  ): UnaryResponse;
+  getPercentOpen(
+    requestMessage: component_gripper_v1_gripper_pb.GetPercentOpenRequest,
+    callback: (error: ServiceError|null, responseMessage: component_gripper_v1_gripper_pb.GetPercentOpenResponse|null) => void
+  ): UnaryResponse;
+  getProperties(
+    requestMessage: component_gripper_v1_gripper_pb.GetPropertiesRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: component_gripper_v1_gripper_pb.GetPropertiesResponse|null) => void
+  ): UnaryResponse;
+  getProperties(
+    requestMessage: component_gripper_v1_gripper_pb.GetPropertiesRequest,
+    callback: (error: ServiceError|null, responseMessage: component_gripper_v1_gripper_pb.GetPropertiesResponse|null) => void
+  ): UnaryResponse;
   doCommand(
     requestMessage: common_v1_common_pb.DoCommandRequest,
     metadata: grpc.Metadata,
@@ -240,6 +307,15 @@ export class GripperServiceClient {
   getGeometries(
     requestMessage: common_v1_common_pb.GetGeometriesRequest,
     callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.GetGeometriesResponse|null) => void
+  ): UnaryResponse;
+  get3DModels(
+    requestMessage: common_v1_common_pb.Get3DModelsRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.Get3DModelsResponse|null) => void
+  ): UnaryResponse;
+  get3DModels(
+    requestMessage: common_v1_common_pb.Get3DModelsRequest,
+    callback: (error: ServiceError|null, responseMessage: common_v1_common_pb.Get3DModelsResponse|null) => void
   ): UnaryResponse;
   getKinematics(
     requestMessage: common_v1_common_pb.GetKinematicsRequest,
