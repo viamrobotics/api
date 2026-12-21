@@ -3,7 +3,7 @@ module go.viam.com/api
 go 1.25.0
 
 require (
-	github.com/grpc-ecosystem/grpc-gateway/v2 v2.27.2
+	github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0
 	github.com/srikrsna/protoc-gen-gotag v0.6.2
 	go.opentelemetry.io/proto/otlp v1.9.0
 	google.golang.org/genproto/googleapis/api v0.0.0-20260526163538-3dc84a4a5aaa
