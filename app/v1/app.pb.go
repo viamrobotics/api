@@ -7063,14 +7063,15 @@ type APIKey struct {
 	Key       string                 `protobuf:"bytes,2,opt,name=key,proto3" json:"key,omitempty"`
 	Name      string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
 	CreatedOn *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=created_on,json=createdOn,proto3" json:"created_on,omitempty"`
-	// Unset when the key was created automatically, as a machine's default key is, or before creators were recorded.
+	// Unset when the key was created automatically, as a machine's default key is, when its creator has been deleted,
+	// or before creators were recorded.
 	//
 	// Types that are assignable to CreatedBy:
 	//
 	//	*APIKey_CreatedByUserId
 	//	*APIKey_CreatedByApiKeyId
 	CreatedBy isAPIKey_CreatedBy `protobuf_oneof:"created_by"`
-	// When the key last authenticated a request, accurate to a day. Unset when no use has been recorded.
+	// When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
 	LastUsed *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=last_used,json=lastUsed,proto3,oneof" json:"last_used,omitempty"`
 }
 
