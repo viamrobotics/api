@@ -529,6 +529,11 @@ export class ServiceConfig extends jspb.Message {
   getLogConfiguration(): LogConfiguration | undefined;
   setLogConfiguration(value?: LogConfiguration): void;
 
+  hasFrame(): boolean;
+  clearFrame(): void;
+  getFrame(): Frame | undefined;
+  setFrame(value?: Frame): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ServiceConfig.AsObject;
   static toObject(includeInstance: boolean, msg: ServiceConfig): ServiceConfig.AsObject;
@@ -550,6 +555,7 @@ export namespace ServiceConfig {
     api: string,
     serviceConfigsList: Array<ResourceLevelServiceConfig.AsObject>,
     logConfiguration?: LogConfiguration.AsObject,
+    frame?: Frame.AsObject,
   }
 }
 
@@ -1210,6 +1216,9 @@ export class RemoteConfig extends jspb.Message {
   getPrefix(): string;
   setPrefix(value: string): void;
 
+  getForwardCaller(): boolean;
+  setForwardCaller(value: boolean): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): RemoteConfig.AsObject;
   static toObject(includeInstance: boolean, msg: RemoteConfig): RemoteConfig.AsObject;
@@ -1233,6 +1242,7 @@ export namespace RemoteConfig {
     serviceConfigsList: Array<ResourceLevelServiceConfig.AsObject>,
     secret: string,
     prefix: string,
+    forwardCaller: boolean,
   }
 }
 

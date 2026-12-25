@@ -1511,6 +1511,9 @@ export class ModuleStatus extends jspb.Message {
   getConsecutiveFailures(): number;
   setConsecutiveFailures(value: number): void;
 
+  getVersion(): string;
+  setVersion(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ModuleStatus.AsObject;
   static toObject(includeInstance: boolean, msg: ModuleStatus): ModuleStatus.AsObject;
@@ -1528,6 +1531,7 @@ export namespace ModuleStatus {
     lastUpdated?: google_protobuf_timestamp_pb.Timestamp.AsObject,
     error: string,
     consecutiveFailures: number,
+    version: string,
   }
 
   export interface StateMap {
@@ -1569,6 +1573,9 @@ export class PackageStatus extends jspb.Message {
   getTotalBytes(): number;
   setTotalBytes(value: number): void;
 
+  getConsecutiveFailures(): number;
+  setConsecutiveFailures(value: number): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): PackageStatus.AsObject;
   static toObject(includeInstance: boolean, msg: PackageStatus): PackageStatus.AsObject;
@@ -1589,6 +1596,7 @@ export namespace PackageStatus {
     version: string,
     bytesDownloaded: number,
     totalBytes: number,
+    consecutiveFailures: number,
   }
 
   export interface StateMap {

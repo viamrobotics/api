@@ -4781,7 +4781,8 @@ proto.viam.app.v1.ServiceConfig.toObject = function(includeInstance, msg) {
     api: jspb.Message.getFieldWithDefault(msg, 9, ""),
     serviceConfigsList: jspb.Message.toObjectList(msg.getServiceConfigsList(),
     proto.viam.app.v1.ResourceLevelServiceConfig.toObject, includeInstance),
-    logConfiguration: (f = msg.getLogConfiguration()) && proto.viam.app.v1.LogConfiguration.toObject(includeInstance, f)
+    logConfiguration: (f = msg.getLogConfiguration()) && proto.viam.app.v1.LogConfiguration.toObject(includeInstance, f),
+    frame: (f = msg.getFrame()) && proto.viam.app.v1.Frame.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -4856,6 +4857,11 @@ proto.viam.app.v1.ServiceConfig.deserializeBinaryFromReader = function(msg, read
       var value = new proto.viam.app.v1.LogConfiguration;
       reader.readMessage(value,proto.viam.app.v1.LogConfiguration.deserializeBinaryFromReader);
       msg.setLogConfiguration(value);
+      break;
+    case 12:
+      var value = new proto.viam.app.v1.Frame;
+      reader.readMessage(value,proto.viam.app.v1.Frame.deserializeBinaryFromReader);
+      msg.setFrame(value);
       break;
     default:
       reader.skipField();
@@ -4950,6 +4956,14 @@ proto.viam.app.v1.ServiceConfig.serializeBinaryToWriter = function(message, writ
       11,
       f,
       proto.viam.app.v1.LogConfiguration.serializeBinaryToWriter
+    );
+  }
+  f = message.getFrame();
+  if (f != null) {
+    writer.writeMessage(
+      12,
+      f,
+      proto.viam.app.v1.Frame.serializeBinaryToWriter
     );
   }
 };
@@ -5191,6 +5205,43 @@ proto.viam.app.v1.ServiceConfig.prototype.clearLogConfiguration = function() {
  */
 proto.viam.app.v1.ServiceConfig.prototype.hasLogConfiguration = function() {
   return jspb.Message.getField(this, 11) != null;
+};
+
+
+/**
+ * optional Frame frame = 12;
+ * @return {?proto.viam.app.v1.Frame}
+ */
+proto.viam.app.v1.ServiceConfig.prototype.getFrame = function() {
+  return /** @type{?proto.viam.app.v1.Frame} */ (
+    jspb.Message.getWrapperField(this, proto.viam.app.v1.Frame, 12));
+};
+
+
+/**
+ * @param {?proto.viam.app.v1.Frame|undefined} value
+ * @return {!proto.viam.app.v1.ServiceConfig} returns this
+*/
+proto.viam.app.v1.ServiceConfig.prototype.setFrame = function(value) {
+  return jspb.Message.setWrapperField(this, 12, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.viam.app.v1.ServiceConfig} returns this
+ */
+proto.viam.app.v1.ServiceConfig.prototype.clearFrame = function() {
+  return this.setFrame(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.viam.app.v1.ServiceConfig.prototype.hasFrame = function() {
+  return jspb.Message.getField(this, 12) != null;
 };
 
 
@@ -9572,7 +9623,8 @@ proto.viam.app.v1.RemoteConfig.toObject = function(includeInstance, msg) {
     serviceConfigsList: jspb.Message.toObjectList(msg.getServiceConfigsList(),
     proto.viam.app.v1.ResourceLevelServiceConfig.toObject, includeInstance),
     secret: jspb.Message.getFieldWithDefault(msg, 10, ""),
-    prefix: jspb.Message.getFieldWithDefault(msg, 11, "")
+    prefix: jspb.Message.getFieldWithDefault(msg, 11, ""),
+    forwardCaller: jspb.Message.getBooleanFieldWithDefault(msg, 12, false)
   };
 
   if (includeInstance) {
@@ -9657,6 +9709,10 @@ proto.viam.app.v1.RemoteConfig.deserializeBinaryFromReader = function(msg, reade
     case 11:
       var value = /** @type {string} */ (reader.readString());
       msg.setPrefix(value);
+      break;
+    case 12:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setForwardCaller(value);
       break;
     default:
       reader.skipField();
@@ -9766,6 +9822,13 @@ proto.viam.app.v1.RemoteConfig.serializeBinaryToWriter = function(message, write
   if (f.length > 0) {
     writer.writeString(
       11,
+      f
+    );
+  }
+  f = message.getForwardCaller();
+  if (f) {
+    writer.writeBool(
+      12,
       f
     );
   }
@@ -10063,6 +10126,24 @@ proto.viam.app.v1.RemoteConfig.prototype.getPrefix = function() {
  */
 proto.viam.app.v1.RemoteConfig.prototype.setPrefix = function(value) {
   return jspb.Message.setProto3StringField(this, 11, value);
+};
+
+
+/**
+ * optional bool forward_caller = 12;
+ * @return {boolean}
+ */
+proto.viam.app.v1.RemoteConfig.prototype.getForwardCaller = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 12, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.viam.app.v1.RemoteConfig} returns this
+ */
+proto.viam.app.v1.RemoteConfig.prototype.setForwardCaller = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 12, value);
 };
 
 

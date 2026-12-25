@@ -3017,6 +3017,22 @@ export class APIKey extends jspb.Message {
   getCreatedOn(): google_protobuf_timestamp_pb.Timestamp | undefined;
   setCreatedOn(value?: google_protobuf_timestamp_pb.Timestamp): void;
 
+  hasCreatedByUserId(): boolean;
+  clearCreatedByUserId(): void;
+  getCreatedByUserId(): string;
+  setCreatedByUserId(value: string): void;
+
+  hasCreatedByApiKeyId(): boolean;
+  clearCreatedByApiKeyId(): void;
+  getCreatedByApiKeyId(): string;
+  setCreatedByApiKeyId(value: string): void;
+
+  hasLastUsed(): boolean;
+  clearLastUsed(): void;
+  getLastUsed(): google_protobuf_timestamp_pb.Timestamp | undefined;
+  setLastUsed(value?: google_protobuf_timestamp_pb.Timestamp): void;
+
+  getCreatedByCase(): APIKey.CreatedByCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): APIKey.AsObject;
   static toObject(includeInstance: boolean, msg: APIKey): APIKey.AsObject;
@@ -3033,6 +3049,15 @@ export namespace APIKey {
     key: string,
     name: string,
     createdOn?: google_protobuf_timestamp_pb.Timestamp.AsObject,
+    createdByUserId: string,
+    createdByApiKeyId: string,
+    lastUsed?: google_protobuf_timestamp_pb.Timestamp.AsObject,
+  }
+
+  export enum CreatedByCase {
+    CREATED_BY_NOT_SET = 0,
+    CREATED_BY_USER_ID = 5,
+    CREATED_BY_API_KEY_ID = 6,
   }
 }
 

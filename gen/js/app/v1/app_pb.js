@@ -30,6 +30,7 @@ goog.object.extend(proto, google_protobuf_timestamp_pb);
 var tagger_v1_tagger_pb = require('../../tagger/v1/tagger_pb.js');
 goog.object.extend(proto, tagger_v1_tagger_pb);
 goog.exportSymbol('proto.viam.app.v1.APIKey', null, global);
+goog.exportSymbol('proto.viam.app.v1.APIKey.CreatedByCase', null, global);
 goog.exportSymbol('proto.viam.app.v1.APIKeyWithAuthorizations', null, global);
 goog.exportSymbol('proto.viam.app.v1.AddFavoriteMachineRequest', null, global);
 goog.exportSymbol('proto.viam.app.v1.AddFavoriteMachineResponse', null, global);
@@ -2792,7 +2793,7 @@ if (goog.DEBUG && !COMPILED) {
  * @constructor
  */
 proto.viam.app.v1.APIKey = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.viam.app.v1.APIKey.oneofGroups_);
 };
 goog.inherits(proto.viam.app.v1.APIKey, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
@@ -27821,6 +27822,32 @@ proto.viam.app.v1.GetRobotAPIKeysRequest.prototype.setRobotId = function(value) 
 
 
 
+/**
+ * Oneof group definitions for this message. Each group defines the field
+ * numbers belonging to that group. When of these fields' value is set, all
+ * other fields in the group are cleared. During deserialization, if multiple
+ * fields are encountered for a group, only the last value seen will be kept.
+ * @private {!Array<!Array<number>>}
+ * @const
+ */
+proto.viam.app.v1.APIKey.oneofGroups_ = [[5,6]];
+
+/**
+ * @enum {number}
+ */
+proto.viam.app.v1.APIKey.CreatedByCase = {
+  CREATED_BY_NOT_SET: 0,
+  CREATED_BY_USER_ID: 5,
+  CREATED_BY_API_KEY_ID: 6
+};
+
+/**
+ * @return {proto.viam.app.v1.APIKey.CreatedByCase}
+ */
+proto.viam.app.v1.APIKey.prototype.getCreatedByCase = function() {
+  return /** @type {proto.viam.app.v1.APIKey.CreatedByCase} */(jspb.Message.computeOneofCase(this, proto.viam.app.v1.APIKey.oneofGroups_[0]));
+};
+
 
 
 if (jspb.Message.GENERATE_TO_OBJECT) {
@@ -27855,7 +27882,10 @@ proto.viam.app.v1.APIKey.toObject = function(includeInstance, msg) {
     id: jspb.Message.getFieldWithDefault(msg, 1, ""),
     key: jspb.Message.getFieldWithDefault(msg, 2, ""),
     name: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    createdOn: (f = msg.getCreatedOn()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f)
+    createdOn: (f = msg.getCreatedOn()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    createdByUserId: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    createdByApiKeyId: jspb.Message.getFieldWithDefault(msg, 6, ""),
+    lastUsed: (f = msg.getLastUsed()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -27908,6 +27938,19 @@ proto.viam.app.v1.APIKey.deserializeBinaryFromReader = function(msg, reader) {
       var value = new google_protobuf_timestamp_pb.Timestamp;
       reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
       msg.setCreatedOn(value);
+      break;
+    case 5:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setCreatedByUserId(value);
+      break;
+    case 6:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setCreatedByApiKeyId(value);
+      break;
+    case 7:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setLastUsed(value);
       break;
     default:
       reader.skipField();
@@ -27963,6 +28006,28 @@ proto.viam.app.v1.APIKey.serializeBinaryToWriter = function(message, writer) {
   if (f != null) {
     writer.writeMessage(
       4,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = /** @type {string} */ (jspb.Message.getField(message, 5));
+  if (f != null) {
+    writer.writeString(
+      5,
+      f
+    );
+  }
+  f = /** @type {string} */ (jspb.Message.getField(message, 6));
+  if (f != null) {
+    writer.writeString(
+      6,
+      f
+    );
+  }
+  f = message.getLastUsed();
+  if (f != null) {
+    writer.writeMessage(
+      7,
       f,
       google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
     );
@@ -28058,6 +28123,115 @@ proto.viam.app.v1.APIKey.prototype.clearCreatedOn = function() {
  */
 proto.viam.app.v1.APIKey.prototype.hasCreatedOn = function() {
   return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * optional string created_by_user_id = 5;
+ * @return {string}
+ */
+proto.viam.app.v1.APIKey.prototype.getCreatedByUserId = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 5, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.viam.app.v1.APIKey} returns this
+ */
+proto.viam.app.v1.APIKey.prototype.setCreatedByUserId = function(value) {
+  return jspb.Message.setOneofField(this, 5, proto.viam.app.v1.APIKey.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.viam.app.v1.APIKey} returns this
+ */
+proto.viam.app.v1.APIKey.prototype.clearCreatedByUserId = function() {
+  return jspb.Message.setOneofField(this, 5, proto.viam.app.v1.APIKey.oneofGroups_[0], undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.viam.app.v1.APIKey.prototype.hasCreatedByUserId = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional string created_by_api_key_id = 6;
+ * @return {string}
+ */
+proto.viam.app.v1.APIKey.prototype.getCreatedByApiKeyId = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 6, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.viam.app.v1.APIKey} returns this
+ */
+proto.viam.app.v1.APIKey.prototype.setCreatedByApiKeyId = function(value) {
+  return jspb.Message.setOneofField(this, 6, proto.viam.app.v1.APIKey.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.viam.app.v1.APIKey} returns this
+ */
+proto.viam.app.v1.APIKey.prototype.clearCreatedByApiKeyId = function() {
+  return jspb.Message.setOneofField(this, 6, proto.viam.app.v1.APIKey.oneofGroups_[0], undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.viam.app.v1.APIKey.prototype.hasCreatedByApiKeyId = function() {
+  return jspb.Message.getField(this, 6) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp last_used = 7;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.viam.app.v1.APIKey.prototype.getLastUsed = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 7));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.viam.app.v1.APIKey} returns this
+*/
+proto.viam.app.v1.APIKey.prototype.setLastUsed = function(value) {
+  return jspb.Message.setWrapperField(this, 7, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.viam.app.v1.APIKey} returns this
+ */
+proto.viam.app.v1.APIKey.prototype.clearLastUsed = function() {
+  return this.setLastUsed(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.viam.app.v1.APIKey.prototype.hasLastUsed = function() {
+  return jspb.Message.getField(this, 7) != null;
 };
 
 
