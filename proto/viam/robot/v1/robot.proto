@@ -399,6 +399,9 @@ message RestartModuleRequest {
     string module_id = 1;
     string module_name = 2;
   }
+  // force, when true, restarts the module even if the machine's maintenance sensor is currently
+  // blocking reconfigures.
+  bool force = 3;
 }
 
 message RestartModuleResponse {}
